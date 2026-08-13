@@ -7,9 +7,7 @@ export function SiteHeader() {
         <Link className="site-brand" href="/es" aria-label="MarketingCalc, inicio">
           MarketingCalc
         </Link>
-        <nav className="site-nav" aria-label="Navegación principal">
-          <Link href="/es">Inicio</Link>
-        </nav>
+        <span className="site-header__context">Herramientas de marketing</span>
       </div>
     </header>
   );

@@ -151,7 +151,7 @@ La definición humana y la implementación deberán revisarse juntas. No se acep
 
 JavaScript usa coma flotante binaria; puede producir artefactos en operaciones decimales. Para ratios simples, conservar precisión completa internamente y redondear al presentar suele ser suficiente. Para agregaciones monetarias, facturación o persistencia, se evaluará usar enteros en unidad mínima o una librería decimal.
 
-**Decisión pendiente:** establecer en Phase 1 una política numérica común tras definir monedas, límites de entrada y precisión esperada. No añadir una librería decimal sin casos que la necesiten.
+La política numérica común está aceptada en el ADR 002: porcentajes fraccionales en dominio, sin redondeo intermedio y sin librería decimal hasta demostrar un caso que la necesite.
 
 ### Validación
 

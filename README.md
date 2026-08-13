@@ -1,6 +1,6 @@
 # MarketingCalc
 
-MarketingCalc será una plataforma gratuita de herramientas rápidas y transparentes para tomar decisiones de marketing digital. El repositorio se encuentra en **Phase 1 — Project Foundation**; todavía no implementa calculadoras.
+MarketingCalc será una plataforma gratuita de herramientas rápidas y transparentes para tomar decisiones de marketing digital. El repositorio se encuentra en **Phase 2 — Design System**; todavía no implementa calculadoras.
 
 ## Requisitos
 
@@ -37,6 +37,8 @@ npx playwright install chromium
 - App Router y Server Components por defecto.
 - Prefijo de idioma desde la primera ruta pública: `/es`.
 - La futura lógica de dominio vivirá fuera de React y Next.js.
+- Sistema visual propio y pequeño con primitivas `Button`, `Field` y `Metric`.
+- Tema claro; shadcn/ui no se inicializa mientras HTML nativo sea suficiente.
 - Sin base de datos, API, autenticación, analytics ni publicidad en esta fase.
 
 Las decisiones de producto y arquitectura están en [`docs/`](docs/), y las decisiones técnicas cerradas en [`docs/adr/`](docs/adr/).

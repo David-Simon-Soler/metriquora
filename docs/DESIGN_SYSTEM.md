@@ -164,17 +164,117 @@ Objetivo mínimo: WCAG 2.2 nivel AA en las rutas principales.
 
 **Decisión para el MVP:** implementar únicamente tema claro, con tokens semánticos que permitan evaluar un tema oscuro en una fase futura. No se incluye selector de tema.
 
-## Tokens iniciales a definir en Phase 2
+## Especificación de tokens — Phase 2
 
-- colores semánticos por tema;
-- escala de espacio;
-- tipografía y alturas de línea;
-- radios y bordes;
-- sombras limitadas;
-- anchos máximos y breakpoints;
-- capas/z-index con una escala pequeña;
-- duración y easing de movimiento;
-- tamaños mínimos de interacción;
-- formatos de datos para resultados.
+Los valores se centralizan en `globals.css` como propiedades semánticas y se exponen a Tailwind CSS 4 mediante `@theme inline` cuando deben estar disponibles como utilities. Los componentes no contienen colores hexadecimales.
 
-Los tokens deben describir intención (`color-error`, `space-section`) más que un valor visual (`red-500`, `24px`) en la capa de consumo.
+### Color
+
+| Token | Valor inicial | Uso |
+| --- | --- | --- |
+| `background` | `#f7f8fa` | Fondo general de la aplicación |
+| `surface` | `#ffffff` | Herramientas, header y footer |
+| `surface-muted` | `#f0f3f6` | Resultados y controles secundarios |
+| `foreground` | `#172033` | Texto principal |
+| `foreground-muted` | `#536174` | Ayuda y texto secundario |
+| `border` | `#d9e0e8` | Divisiones discretas |
+| `border-strong` | `#aeb9c8` | Controles y límites relevantes |
+| `primary` | `#27469c` | Acción principal e identidad funcional |
+| `primary-hover` | `#1f397f` | Hover de acciones primarias |
+| `accent` | `#e4ebff` | Selección o énfasis de baja intensidad |
+| `success` | `#1f6b4a` | Resultado favorable con contexto |
+| `warning` | `#7b5500` | Precaución con explicación textual |
+| `danger` | `#a13d3d` | Error o resultado crítico |
+| `focus` | `#3157d5` | Indicador de foco |
+
+`primary-foreground` es blanco para texto sobre la acción principal. La paleta evita colores muy saturados y los estados nunca dependen solo del color. Los contrastes de texto y controles deberán revalidarse si cambia cualquier valor.
+
+### Tipografía
+
+Se utiliza una sola pila local: Arial, Helvetica y `ui-sans-serif`/`system-ui` como fallback. No se descarga una fuente web en esta fase, evitando una solicitud y una dependencia visual antes de cerrar la identidad.
+
+| Rol | Escala | Regla principal |
+| --- | --- | --- |
+| Display/title | `clamp(2.5rem, 7vw, 5rem)` | Peso 700, line-height `0.98` |
+| H1 | `clamp(2.25rem, 5vw, 3.75rem)` | Reservado para páginas de herramienta |
+| H2 | `clamp(1.75rem, 3vw, 2.5rem)` | Line-height `1.12` |
+| H3 | `1.25rem` | Line-height `1.3` |
+| Body | `1rem` | Line-height `1.65` |
+| Small | `0.875rem` | Navegación y texto secundario |
+| Label | `0.8125rem` | Peso 700 |
+| Metric | `clamp(3.5rem, 9vw, 6rem)` | Números tabulares, valor y unidad separados |
+| Helper | `0.8125rem` | Line-height `1.5` |
+
+Las métricas usan `font-variant-numeric: tabular-nums` para reducir saltos visuales. No se incorpora una segunda familia monoespaciada hasta que una fórmula o tabla demuestre necesitarla.
+
+### Spacing
+
+La escala base usa múltiplos de 4 px: `4`, `8`, `12`, `16`, `20`, `24`, `32`, `40`, `48` y `64` px. `space-section` es fluido entre `64` y `112` px. El espacio dentro de un campo es menor que el espacio entre grupos, y el espacio de sección es siempre mayor que el del componente.
+
+### Radios, bordes y sombras
+
+- `radius-sm`: 6 px, para foco y detalles pequeños.
+- `radius-md`: 10 px, para inputs y botones.
+- `radius-lg`: 14 px, para el contenedor de herramienta.
+- borde normal: 1 px; la jerarquía se obtiene por color, no acumulando bordes gruesos.
+- sombra de superficie: `none`. El sistema se apoya en contraste de superficie y borde; no necesita elevación decorativa.
+
+### Focus e interacción
+
+- outline de foco: 3 px con `focus` y offset de 3 px;
+- altura mínima de controles: 48 px, por encima del objetivo táctil de 44 px;
+- hover solo se aplica en dispositivos que lo soportan;
+- inputs conservan un indicador visible mediante el contenedor con `:focus-within`;
+- `prefers-reduced-motion` desactiva el scroll suave; no existen animaciones en Phase 2.
+
+### Container y anchuras
+
+- container general: máximo 72 rem;
+- lectura editorial: máximo 44 rem;
+- herramienta: máximo 64 rem;
+- gutters: `clamp(1rem, 4vw, 2rem)`;
+- el preview de herramienta cambia a dos columnas desde 56 rem, no desde un breakpoint de dispositivo fijo.
+
+### Breakpoints conceptuales
+
+| Nombre | Anchura | Objetivo |
+| --- | --- | --- |
+| XS | 30 rem / 480 px | Ajustes de header y botón móvil |
+| MD | 48 rem / 768 px | Composición de headings y secciones |
+| LG | 64 rem / 1024 px | Layout de escritorio amplio |
+| XL | 90 rem / 1440 px | Validación de container máximo |
+
+Se validan además 320 y 375 px aunque no definan un breakpoint propio. La herramienta permanece en una columna hasta que ambas áreas disponen de ancho suficiente.
+
+### Estados de formulario
+
+| Estado | Tratamiento |
+| --- | --- |
+| Default | Superficie blanca y borde fuerte |
+| Focus | Borde `focus` más outline visible |
+| Invalid | Borde y mensaje `danger`, `aria-invalid` y descripción asociada |
+| Disabled | Superficie muted, menor énfasis y cursor no disponible |
+| Read-only | Apariencia legible y foco disponible para la página de prueba |
+
+`Field` asocia label, unidad accesible, ayuda y error mediante `htmlFor` y `aria-describedby`. La unidad visual no forma parte del valor editable.
+
+### Estados de métrica
+
+- `neutral`: valor sin valoración contextual; opción por defecto.
+- `success`: favorable solo cuando el dominio aporta un criterio válido.
+- `warning`: requiere atención, acompañado por interpretación.
+- `danger`: crítico o inválido, acompañado por texto explícito.
+
+En todos los estados permanecen label, valor, unidad e interpretación. MarketingCalc no asignará colores favorables o desfavorables basándose únicamente en que un número sea alto o bajo.
+
+## Primitivas aprobadas
+
+- `Button`: una acción primaria, sin sistema de variantes prematuro.
+- `Field`: composición accesible de label, input, unidad, ayuda y error.
+- `Metric`: label, valor, unidad, interpretación y tono semántico opcional.
+
+Container y Section permanecen como clases de layout sobre elementos semánticos; convertirlos en componentes no aportaría comportamiento ni evitaría repetición material en este momento.
+
+## Decisión sobre shadcn/ui
+
+No se inicializa en Phase 2. Las tres primitivas necesarias utilizan HTML nativo y no requieren Radix, gestión de overlays, focus traps ni comportamiento compuesto. Inicializar shadcn añadiría `components.json`, utilidades y dependencias antes de existir un componente que se beneficie de ellas. La decisión se revisará si aparecen diálogos, selects complejos u otras interacciones accesibles difíciles de mantener con HTML nativo.
