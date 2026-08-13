@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Calculadora CPM: coste por mil impre
 const structuredData = { "@context": "https://schema.org", "@type": "WebApplication", applicationCategory: "BusinessApplication", description: "Calculadora gratuita de coste por mil impresiones.", isAccessibleForFree: true, name: "Calculadora CPM de MarketingCalc", offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, operatingSystem: "Cualquier navegador web moderno" };
 
 export default function CpmPage() {
-  return <main className="calculator-page"><article>
+  return <main className="calculator-page calculator-page--metric-focus"><article>
     <header className="calculator-page__header site-container"><nav className="breadcrumb" aria-label="Migas de pan"><ol><li><Link href="/es">Inicio</Link></li><li aria-current="page">Calculadora CPM</li></ol></nav><p className="eyebrow">Herramienta gratuita</p><h1>Calculadora CPM</h1><p className="calculator-page__summary">Obtén el coste medio de cada 1.000 impresiones de una campaña publicitaria.</p></header>
     <section className="calculator-section site-container" aria-label="Calculadora CPM"><CpmCalculator /></section>
     <div className="calculator-content site-container">

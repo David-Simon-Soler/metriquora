@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Calculadora de tasa de conversión",
 const structuredData = { "@context": "https://schema.org", "@type": "WebApplication", applicationCategory: "BusinessApplication", description: "Calculadora gratuita de tasa de conversión sobre clics.", isAccessibleForFree: true, name: "Calculadora de tasa de conversión de MarketingCalc", offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, operatingSystem: "Cualquier navegador web moderno" };
 
 export default function ConversionRatePage() {
-  return <main className="calculator-page"><article>
+  return <main className="calculator-page calculator-page--metric-focus"><article>
     <header className="calculator-page__header site-container"><nav className="breadcrumb" aria-label="Migas de pan"><ol><li><Link href="/es">Inicio</Link></li><li aria-current="page">Tasa de conversión</li></ol></nav><p className="eyebrow">Herramienta gratuita</p><h1>Calculadora de tasa de conversión</h1><p className="calculator-page__summary">Calcula qué porcentaje de los clics de una campaña terminó en una conversión.</p></header>
     <section className="calculator-section site-container" aria-label="Calculadora de tasa de conversión"><ConversionRateCalculator /></section>
     <div className="calculator-content site-container">

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const structuredData = { "@context": "https://schema.org", "@type": "WebApplication", applicationCategory: "BusinessApplication", description: "Calculadora gratuita de coste por clic.", isAccessibleForFree: true, name: "Calculadora CPC de MarketingCalc", offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, operatingSystem: "Cualquier navegador web moderno" };
 
 export default function CpcPage() {
-  return <main className="calculator-page"><article>
+  return <main className="calculator-page calculator-page--metric-focus"><article>
     <header className="calculator-page__header site-container"><nav className="breadcrumb" aria-label="Migas de pan"><ol><li><Link href="/es">Inicio</Link></li><li aria-current="page">Calculadora CPC</li></ol></nav><p className="eyebrow">Herramienta gratuita</p><h1>Calculadora CPC</h1><p className="calculator-page__summary">Calcula cuánto cuesta de media cada clic conseguido con tu inversión publicitaria.</p></header>
     <section className="calculator-section site-container" aria-label="Calculadora CPC"><CpcCalculator /></section>
     <div className="calculator-content site-container">
