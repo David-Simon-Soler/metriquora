@@ -4,6 +4,8 @@
 
 Este documento define principios y reglas iniciales. No especifica componentes finales, pantallas ni una identidad de marca cerrada. Los valores concretos deberán comprobarse con prototipos y tests de accesibilidad.
 
+**Dirección aprobada posterior a Phase 10:** el nombre definitivo será Metriquora. `BRAND.md` y `VISUAL_DIRECTION.md` especifican la futura identidad; los tokens descritos como Phase 2 más abajo continúan documentando la UI implementada y no deben interpretarse como la paleta final. La migración visual se realizará en una fase separada.
+
 ## Principios visuales
 
 1. **La herramienta es el foco.** El formulario y el resultado aparecen pronto y dominan la jerarquía.
@@ -164,6 +166,8 @@ Objetivo mínimo: WCAG 2.2 nivel AA en las rutas principales.
 
 **Decisión para el MVP:** implementar únicamente tema claro, con tokens semánticos que permitan evaluar un tema oscuro en una fase futura. No se incluye selector de tema.
 
+**Dirección Metriquora:** se mantiene sin dark mode global. La homepage puede combinar hero oscuro y secciones claras; las calculadoras seguirán predominantemente claras y el resultado podrá usar una superficie oscura. El contraste no se resolverá invirtiendo automáticamente los tokens.
+
 ## Especificación de tokens — Phase 2
 
 Los valores se centralizan en `globals.css` como propiedades semánticas y se exponen a Tailwind CSS 4 mediante `@theme inline` cuando deben estar disponibles como utilities. Los componentes no contienen colores hexadecimales.
@@ -278,3 +282,14 @@ Container y Section permanecen como clases de layout sobre elementos semánticos
 ## Decisión sobre shadcn/ui
 
 No se inicializa en Phase 2. Las tres primitivas necesarias utilizan HTML nativo y no requieren Radix, gestión de overlays, focus traps ni comportamiento compuesto. Inicializar shadcn añadiría `components.json`, utilidades y dependencias antes de existir un componente que se beneficie de ellas. La decisión se revisará si aparecen diálogos, selects complejos u otras interacciones accesibles difíciles de mantener con HTML nativo.
+
+## Gate de implementación del rebranding
+
+Antes de sustituir los tokens Phase 2:
+
+1. aprobar prototipos de homepage, calculadora y simulador en 320 px y escritorio;
+2. mapear la paleta de `BRAND.md` a roles semánticos y validar contraste en cada estado;
+3. medir el WOFF2 real de DM Sans y confirmar estrategia `next/font`;
+4. comparar JS, CSS, fuente y CLS con el baseline de Phase 10;
+5. preservar primitivas, semántica, foco, errores y orden del contenido;
+6. ejecutar la auditoría de migración de `REBRANDING_AUDIT.md` sin reemplazo masivo ciego.

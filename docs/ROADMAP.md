@@ -258,6 +258,48 @@ El sitemap válido, los canonicals absolutos y la configuración efectiva de Sea
 - calidad automática completa y decisiones pendientes documentadas;
 - no se ha desplegado ni activado analytics, publicidad o cookies.
 
+## Phase 10.5 — Metriquora Brand Direction
+
+**Objetivo:** formalizar el nombre definitivo y una dirección visual implementable antes de modificar producción.
+
+**Estado:** completada como especificación documental.
+
+**Entregables:**
+
+- propósito, personalidad, voz, naming y restricciones de Metriquora;
+- paleta base con ratios de contraste medidos y tokens semánticos propuestos;
+- requisitos de wordmark, monograma M+Q, favicon, app icon e identidad social;
+- dirección diferenciada para homepage, calculadoras y simulador;
+- estrategia DM Sans/`next/font`, movimiento mínimo y responsive;
+- presupuestos de JS, CSS, fuente, imágenes y Core Web Vitals;
+- principios de SEO, accesibilidad y AdSense readiness;
+- inventario completo del rebranding sin reemplazar todavía la marca visible.
+
+**Criterios de finalización:**
+
+- no cambia UI, rutas, dominio, metadata de producción ni fórmulas;
+- referencias visuales se traducen a principios, no a copias;
+- combinaciones inaccesibles del verde quedan prohibidas;
+- la siguiente fase puede implementar sin decidir identidad sobre la marcha;
+- no se añade ninguna dependencia o asset provisional.
+
+## Phase 10.6 — Metriquora Visual Rebrand Implementation
+
+**Objetivo:** aplicar la especificación aprobada a shell, homepage, calculadoras y simulador manteniendo arquitectura y baseline.
+
+**Entregables previstos:**
+
+- tokens Metriquora y tipografía medida;
+- shell/homepage responsive con identidad propia;
+- superficies de calculadora y simulador actualizadas sin alterar dominio;
+- sustitución coordinada de marca visible, metadata relativa, JSON-LD, docs y tests;
+- assets definitivos aprobados o fallback textual explícito, nunca un logo provisional;
+- auditoría de contraste, reflow, teclado, HTML, SEO y performance contra baseline.
+
+**Dependencias:** aprobación de prototipos y assets de logo; `BRAND.md`, `VISUAL_DIRECTION.md` y `REBRANDING_AUDIT.md`.
+
+**Fuera de alcance:** DNS, Vercel, `SITE_URL` de producción, canonical, sitemap y deployment.
+
 ## Phase 11 — Domain, Deployment & SEO Activation
 
 **Objetivo:** desplegar de forma controlada con dominio definitivo y activar las señales SEO absolutas preparadas.

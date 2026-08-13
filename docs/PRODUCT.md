@@ -1,5 +1,11 @@
 # MarketingCalc — Definición de producto
 
+## Decisión de marca
+
+El nombre definitivo aprobado es **Metriquora** y el dominio adquirido es `metriquora.com`. El propósito, catálogo, modelo causal y arquitectura de producto no cambian con el rebranding. La producción conserva temporalmente el nombre anterior hasta ejecutar una migración visual y editorial coordinada; dominio, DNS y metadata absoluta permanecen fuera de alcance hasta Phase 11.
+
+La idea rectora de marca es «Entiende los números detrás de tus campañas». `BRAND.md` define nombre, voz y restricciones; `VISUAL_DIRECTION.md` define cómo diferenciar homepage, calculadoras y simulador sin comprometer utilidad.
+
 ## Propósito
 
 MarketingCalc es una plataforma web gratuita de calculadoras y herramientas para tomar decisiones de marketing digital y negocio. Su producto principal no es el contenido editorial: son herramientas rápidas, precisas, comprensibles y utilizables sin registro. El contenido explica, contextualiza y ayuda a interpretar cada cálculo.
