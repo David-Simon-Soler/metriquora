@@ -2,7 +2,7 @@
 
 ## Estado de este documento
 
-La arquitectura base está implementada con seis calculadoras públicas. Cada una conserva página de servidor, isla interactiva, parseo, dominio y formato. Phase 6 confirma que MarketingCalc comparte infraestructura y estado mecánico, no fórmulas ni formularios configurados.
+La arquitectura base está implementada con seis calculadoras públicas. Cada una conserva página de servidor, isla interactiva, parseo, dominio y formato. Phase 6 confirma que MarketingCalc comparte infraestructura y estado mecánico, no fórmulas ni formularios configurados. Phase 7 añade únicamente el dominio puro y el contrato documental del futuro simulador; todavía no existe ruta ni UI pública.
 
 ## Objetivos arquitectónicos
 
@@ -84,6 +84,10 @@ src/
       calculate.ts       # función pura
       validation.ts      # precondiciones de dominio
       types.ts           # entrada, valor y errores tipados
+    campaign-simulator/  # modelo predictivo cost-driven, sin UI
+      calculate.ts
+      validation.ts
+      types.ts
   content/
     calculators/         # texto editorial estructurado por herramienta/idioma
   lib/
@@ -117,6 +121,10 @@ Cada cálculo se expresa como una función pura con un contrato tipado:
 - política de redondeo aplicada solo donde el significado del cálculo lo requiera.
 
 Los valores monetarios y porcentajes no se convierten implícitamente. La UI puede mostrar `5 %`, pero el dominio debe documentar si recibe `5` o `0.05`; se recomienda una representación interna única y constructores/normalizadores en el límite.
+
+El simulador conserva `CalculationResult` para distinguir un escenario válido de errores de entrada o rango numérico. Dentro de un escenario válido, las métricas con denominador cero usan una segunda unión discriminada: `defined` con valor finito o `notApplicable` con motivo tipado. Así, por ejemplo, CPA no aplicable no elimina el beneficio y el resto de outputs válidos.
+
+Las calculadoras históricas modelan eventos observados como enteros. El simulador predictivo modela clics y conversiones esperados como valores continuos; compartir nombres no autoriza a compartir sus invariantes.
 
 ### Presentación
 

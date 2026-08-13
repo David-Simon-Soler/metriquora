@@ -106,13 +106,9 @@ No se fijan objetivos numéricos hasta disponer de una línea base real.
 
 Es la evolución diferencial de MarketingCalc. Conecta presupuesto, impresiones, CTR, CPC, conversión, ticket, margen y costes adicionales para derivar clics, conversiones, ingresos, costes, beneficio, CPA, CPC, ROAS, ROI, punto de equilibrio y margen final.
 
-Antes de implementarlo se deberá definir un modelo de datos sin contradicciones. Por ejemplo, impresiones + CTR derivan clics, mientras que presupuesto + CPC también pueden derivarlos; si el usuario introduce ambos caminos puede haber incoherencias. El producto deberá elegir entre:
+El modelo causal MVP está aceptado en el ADR 006 y se detalla en `CAMPAIGN_SIMULATOR_MODEL.md`. Será cost-driven: inversión publicitaria, CPC, tasa de conversión, ticket medio, margen bruto y costes adicionales son inputs; el resto se deriva. Impresiones, CPM y CTR pertenecen a un posible modo funnel-driven futuro y no se mezclarán como fuentes de verdad del mismo escenario.
 
-- un modo por modelo de entrada;
-- una variable como fuente de verdad y el resto como resultados;
-- o reconciliación explícita con advertencias.
-
-No se debe ocultar esta decisión con fórmulas implícitas.
+El simulador trabaja con clics y conversiones esperados continuos, sin redondeo intermedio. Esto no cambia las calculadoras históricas, donde clics, impresiones y conversiones siguen siendo conteos discretos observados. ROAS, CPA, ROI y break-even ROAS pueden ser no aplicables cuando su denominador conceptual es cero; nunca se sustituyen por valores ficticios.
 
 ## Diferenciadores
 

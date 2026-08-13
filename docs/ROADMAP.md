@@ -163,6 +163,8 @@
 
 **Objetivo:** construir el producto diferencial que conecta adquisición, conversión, margen y beneficio.
 
+**Estado actual:** definición causal, dominio puro y casos matemáticos completados. La ruta, formulario, contenido público, integración y E2E permanecen pendientes y no forman parte de la subfase de definición del modelo.
+
 **Entregables:**
 
 - modelo causal y fuentes de verdad de inputs documentados;
@@ -172,6 +174,8 @@
 - tests unitarios, de invariantes, integración y E2E;
 - visualización solo si mejora decisiones y cumple accesibilidad;
 - documentación y contenido de metodología.
+
+**Modelo aprobado:** el MVP será cost-driven con inversión, CPC, tasa de conversión, ticket medio, margen bruto y costes adicionales como fuentes de verdad. Impresiones, CPM y CTR solo podrán entrar mediante un modo funnel-driven futuro separado. Véanse ADR 006 y `CAMPAIGN_SIMULATOR_MODEL.md`.
 
 **Dependencias:** catálogo y motor estables; validación del modelo con especialistas/usuarios; decisión de precisión y unidades.
 
