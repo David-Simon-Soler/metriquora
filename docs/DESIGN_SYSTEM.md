@@ -4,7 +4,49 @@
 
 Este documento define principios y reglas iniciales. No especifica componentes finales, pantallas ni una identidad de marca cerrada. Los valores concretos deberán comprobarse con prototipos y tests de accesibilidad.
 
-**Dirección aprobada posterior a Phase 10:** el nombre definitivo será Metriquora. `BRAND.md` y `VISUAL_DIRECTION.md` especifican la futura identidad; los tokens descritos como Phase 2 más abajo continúan documentando la UI implementada y no deben interpretarse como la paleta final. La migración visual se realizará en una fase separada.
+**Dirección aprobada posterior a Phase 10:** el nombre definitivo será Metriquora. `BRAND.md` y `VISUAL_DIRECTION.md` especifican la identidad. Phase 10.6A implementa su foundation visual sin cambiar todavía la marca visible, el contenido, las rutas ni las superficies completas de homepage y herramientas. Los tokens Phase 2 se conservan más abajo como registro del sistema anterior.
+
+## Foundation implementada — Phase 10.6A
+
+### Tokens semánticos vigentes
+
+La fuente de verdad está en `globals.css`. La paleta se expresa mediante roles y mantiene los alias `background`, `surface-muted`, `primary`, `primary-hover`, `primary-foreground` y `accent` únicamente como puente para las superficies que se migrarán en subfases posteriores.
+
+| Token | Valor | Rol |
+| --- | --- | --- |
+| `page-background` | `#F2F2F2` | Canvas global claro |
+| `surface` | `#FFFFFF` | Formularios, cards y contenido |
+| `surface-subtle` | `#F2F2F2` | Separación y estados secundarios |
+| `surface-inverse` | `#0D0D0D` | Shell y futuras superficies de resultado |
+| `foreground` | `#0D0D0D` | Texto principal |
+| `foreground-muted` | `#545454` | Texto secundario; 7,57:1 sobre blanco |
+| `foreground-inverse` | `#FFFFFF` | Texto sobre negro/carbón |
+| `foreground-inverse-muted` | `#C8C8C8` | Texto secundario sobre negro |
+| `border` | `#D4D4D0` | Separación discreta |
+| `border-strong` | `#757570` | Límites de controles y cards |
+| `brand` | `#C6FF00` | Acción y acento, siempre con foreground oscuro |
+| `brand-foreground` | `#0D0D0D` | Texto e iconos sobre brand |
+| `focus` | `#526800` | Outline accesible sobre claro; 6,29:1 sobre blanco |
+| `success` | `#176B45` | Estado favorable con explicación textual |
+| `warning` | `#795200` | Precaución con explicación textual |
+| `danger` | `#A83232` | Error con mensaje asociado |
+
+El verde ácido no se usa para texto esencial sobre blanco. Los estados de métrica conservan número, etiqueta e interpretación y usan el color como refuerzo en el borde, no como único significado.
+
+### Tipografía
+
+DM Sans se evaluó con `next/font/google`, subset latino, variable upright y `display: swap`. El build restringido no pudo obtener `fonts.googleapis.com`; un segundo intento autorizado tampoco generó un artefacto reproducible porque Turbopack no pudo crear su proceso interno. La integración se retiró: se mantiene una sola pila `Arial, Helvetica, ui-sans-serif, system-ui, sans-serif`, sin solicitudes externas ni bytes de fuente nuevos.
+
+La condición para retomar DM Sans es disponer del WOFF2 variable latino desde una fuente oficial, con licencia/procedencia verificadas, o de un entorno de build reproducible que permita a `next/font/google` autoalojarlo. Debe seguir dentro del presupuesto de 100 KB. Métricas, resultados e inputs numéricos conservan `font-variant-numeric: tabular-nums`; no se introduce monospace.
+
+### Shell, primitivas y geometría
+
+- Header y footer usan `surface-inverse`, permanecen compactos y conservan la marca visible MarketingCalc. El wordmark textual tiene wrapper propio para poder insertar el futuro isotipo aprobado sin reestructurar el enlace.
+- `Button` usa brand acid con texto ink, borde y sombra de alto contraste, control mínimo de 48 px y disabled inequívoco.
+- `Field` conserva HTML y asociaciones accesibles; añade focus compuesto mediante outline de contraste y halo de marca, error separado y affixes subordinados.
+- `Metric` prioriza label, número tabular, unidad e interpretación mediante peso y ritmo. Un borde semántico de 4 px refuerza el tono sin recolorear el dato ni depender solo del color.
+- Las clases `data-geometry`, `data-grid`, `data-line`, `data-node`, `data-shape` y `data-connection` forman un vocabulario CSS decorativo y reutilizable. No contienen significado, logo, ilustración ni JavaScript; sus consumidores deberán ocultar decoración a tecnologías de asistencia.
+- Las transiciones duran 180 ms y se limitan a hover/focus. `prefers-reduced-motion: reduce` neutraliza transiciones y scroll suave no esenciales.
 
 ## Principios visuales
 
