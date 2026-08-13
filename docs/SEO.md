@@ -111,6 +111,10 @@ Solo se añadirá marcado que describa contenido visible y cumpla las políticas
 
 JSON-LD se generará desde datos fiables y se validará. El marcado no garantiza resultados enriquecidos. Se evitarán ratings, precios, autores o FAQs inventados.
 
+### Decisión para la calculadora ROAS
+
+La ruta `/es/roas-calculator` publica `WebApplication` porque ofrece una aplicación web gratuita y funcional. El JSON-LD describe nombre, categoría, compatibilidad, gratuidad y una oferta de 0 EUR, todos coherentes con el contenido visible. No se añade `FAQPage`: aunque hay preguntas visibles, no es necesario para representar la herramienta y su elegibilidad en buscadores es limitada. Tampoco se añade `BreadcrumbList` hasta disponer de URL absoluta y dominio definitivo.
+
 ## Sitemap
 
 El sitemap incluirá solo URLs canónicas, indexables y con estado correcto. Se generará desde el catálogo aprobado y las páginas editoriales publicadas. No incluirá:

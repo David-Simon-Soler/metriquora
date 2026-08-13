@@ -2,7 +2,7 @@
 
 ## Estado de este documento
 
-Esta es una arquitectura objetivo, no una instrucción para inicializar el proyecto en Phase 0. Las decisiones irreversibles o aún no validadas se identifican como pendientes.
+La arquitectura base está implementada. La calculadora ROAS valida por primera vez la separación entre página de servidor, isla interactiva, parseo, dominio y formato.
 
 ## Objetivos arquitectónicos
 
@@ -45,15 +45,15 @@ Formateo localizado para presentación
 
 El dominio no importa React, Next.js, APIs del navegador, componentes ni funciones de analytics.
 
-## Estructura futura orientativa
+## Estructura implementada y orientativa
 
 ```text
 src/
   app/
     layout.tsx
     page.tsx
-    calculators/
-      roas/
+    es/
+      roas-calculator/
         page.tsx
     sitemap.ts
     robots.ts
@@ -62,18 +62,16 @@ src/
     layout/              # cabecera, pie, navegación, contenedores
     calculator/          # shell, campos, resultado, fórmula, ejemplos
   domain/
-    calculations/
-      shared/            # tipos, errores, reglas numéricas, unidades
-      roas/
-        definition.ts    # contrato, variables y metadatos de dominio
-        calculate.ts     # función pura
-        validation.ts
-        fixtures.ts      # casos canónicos reutilizables
+    roas/
+      calculate.ts       # función pura
+      validation.ts      # precondiciones de dominio
+      types.ts           # entrada, valor y errores tipados
   content/
     calculators/         # texto editorial estructurado por herramienta/idioma
   lib/
+    parsing/             # texto de formulario a número normalizado
+    format/              # salida localizada para presentación
     seo/
-    format/
     analytics/           # solo cuando se apruebe e implemente
   styles/
 tests/
@@ -81,11 +79,11 @@ tests/
   integration/
   e2e/
 docs/
-  decisions/             # ADR cuando una decisión lo merezca
+  adr/                   # decisiones arquitectónicas
 public/
 ```
 
-Los nombres exactos se confirmarán al inicializar Next.js. Se evitarán capas vacías y abstracciones anticipadas.
+Se evitan capas vacías y abstracciones anticipadas. La página ROAS es un Server Component y solo `RoasCalculator` cruza el límite de cliente.
 
 ## Separación entre UI y dominio
 

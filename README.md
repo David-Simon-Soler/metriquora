@@ -1,6 +1,6 @@
 # MarketingCalc
 
-MarketingCalc será una plataforma gratuita de herramientas rápidas y transparentes para tomar decisiones de marketing digital. El repositorio se encuentra en **Phase 2 — Design System**; todavía no implementa calculadoras.
+MarketingCalc es una plataforma gratuita de herramientas rápidas y transparentes para tomar decisiones de marketing digital. **Phase 3** incorpora la primera herramienta funcional: la calculadora ROAS.
 
 ## Requisitos
 
@@ -14,7 +14,7 @@ npm ci
 npm run dev
 ```
 
-La raíz redirige a la landing provisional en [http://localhost:3000/es](http://localhost:3000/es).
+La raíz redirige a la portada en [http://localhost:3000/es](http://localhost:3000/es). La calculadora está en [http://localhost:3000/es/roas-calculator](http://localhost:3000/es/roas-calculator).
 
 ## Comandos de calidad
 
@@ -36,13 +36,14 @@ npx playwright install chromium
 
 - App Router y Server Components por defecto.
 - Prefijo de idioma desde la primera ruta pública: `/es`.
-- La futura lógica de dominio vivirá fuera de React y Next.js.
+- El cálculo ROAS (`ingresos atribuibles / inversión publicitaria`) vive en un dominio puro fuera de React y Next.js.
+- El parseo de entrada y el formato de salida para `es-ES` son capas independientes del dominio.
 - Sistema visual propio y pequeño con primitivas `Button`, `Field` y `Metric`.
 - Tema claro; shadcn/ui no se inicializa mientras HTML nativo sea suficiente.
-- Sin base de datos, API, autenticación, analytics ni publicidad en esta fase.
+- Sin base de datos, API, autenticación, analytics ni publicidad en esta fase. Los importes se procesan localmente.
 
 Las decisiones de producto y arquitectura están en [`docs/`](docs/), y las decisiones técnicas cerradas en [`docs/adr/`](docs/adr/).
 
 ## Estado SEO
 
-Existe metadata básica provisional. No se configuran `metadataBase`, canonical, sitemap ni datos estructurados hasta disponer de un dominio y contenido que los justifique.
+La página ROAS incluye metadata específica y marcado `WebApplication`. No se configuran `metadataBase`, canonical ni sitemap hasta disponer de un dominio definitivo.

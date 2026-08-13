@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithRef } from "react";
 
 type FieldUnit = {
   label: string;
@@ -7,7 +7,7 @@ type FieldUnit = {
 };
 
 type FieldProps = Omit<
-  ComponentPropsWithoutRef<"input">,
+  ComponentPropsWithRef<"input">,
   "aria-describedby" | "aria-invalid" | "id"
 > & {
   error?: string;

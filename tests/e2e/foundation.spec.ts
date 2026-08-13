@@ -12,7 +12,7 @@ test("redirects the root route to the Spanish landing page", async ({ page }) =>
   ).toBeVisible();
 });
 
-test("renders the provisional semantic shell", async ({ page }) => {
+test("renders the semantic shell and links to the ROAS calculator", async ({ page }) => {
   const browserErrors: string[] = [];
 
   page.on("console", (message) => {
@@ -25,13 +25,8 @@ test("renders the provisional semantic shell", async ({ page }) => {
   await expect(page.getByRole("banner")).toBeVisible();
   await expect(page.getByRole("main")).toBeVisible();
   await expect(page.getByRole("contentinfo")).toBeVisible();
-  await expect(page.getByLabel("Inversión publicitaria")).toHaveAttribute(
-    "aria-describedby",
-    /preview-ad-spend-unit.*preview-ad-spend-helper/,
-  );
-  await expect(page.getByLabel("Importe de ejemplo")).toHaveAttribute(
-    "aria-invalid",
-    "true",
-  );
+  await expect(
+    page.getByRole("link", { name: "Calcular ROAS" }),
+  ).toHaveAttribute("href", "/es/roas-calculator");
   expect(browserErrors).toEqual([]);
 });
