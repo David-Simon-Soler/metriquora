@@ -76,19 +76,14 @@ export default function CampaignProfitabilitySimulatorPage() {
           <section aria-labelledby="simulator-model">
             <p className="eyebrow">Modelo causal</p>
             <h2 id="simulator-model">Cómo funciona el modelo</h2>
-            <p className="causal-chain">
-              <span>Inversión</span>
-              <span aria-hidden="true">→</span>
-              <span>Clics</span>
-              <span aria-hidden="true">→</span>
-              <span>Conversiones</span>
-              <span aria-hidden="true">→</span>
-              <span>Ingresos</span>
-              <span aria-hidden="true">→</span>
-              <span>Margen</span>
-              <span aria-hidden="true">→</span>
-              <span>Beneficio</span>
-            </p>
+            <ol className="causal-chain">
+              <li>Inversión</li>
+              <li>Clics</li>
+              <li>Conversiones</li>
+              <li>Ingresos</li>
+              <li>Margen</li>
+              <li>Beneficio</li>
+            </ol>
             <p>
               El gasto y el CPC determinan los clics; la tasa de conversión
               determina conversiones esperadas; el ticket medio produce ingresos

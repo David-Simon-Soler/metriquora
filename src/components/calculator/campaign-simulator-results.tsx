@@ -46,7 +46,7 @@ export function CampaignSimulatorResults({
       </div>
 
       <section
-        className="simulator-metric-group"
+        className="simulator-metric-group simulator-metric-group--profitability"
         aria-labelledby="profitability-metrics-title"
       >
         <h3 id="profitability-metrics-title">Métricas de rentabilidad</h3>
@@ -106,7 +106,7 @@ export function CampaignSimulatorResults({
       </section>
 
       <section
-        className="simulator-metric-group"
+        className="simulator-metric-group simulator-metric-group--funnel"
         aria-labelledby="funnel-metrics-title"
       >
         <h3 id="funnel-metrics-title">Embudo estimado</h3>
@@ -127,7 +127,7 @@ export function CampaignSimulatorResults({
       </section>
 
       <section
-        className="simulator-metric-group"
+        className="simulator-metric-group simulator-metric-group--economics"
         aria-labelledby="economics-metrics-title"
       >
         <h3 id="economics-metrics-title">Economía del escenario</h3>

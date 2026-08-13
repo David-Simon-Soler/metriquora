@@ -193,103 +193,114 @@ export function CampaignProfitabilitySimulator() {
           <p>Todos los campos son obligatorios. El cálculo se ejecuta al enviar.</p>
         </div>
 
-        <div className="simulator-field-grid">
-          <Field
-            autoComplete="off"
-            error={state.errors.adSpend}
-            helperText="Importe que destinarás a publicidad."
-            id="simulator-ad-spend"
-            inputMode="decimal"
-            label="Inversión publicitaria"
-            name="adSpend"
-            onChange={(event) => handleChange("adSpend", event)}
-            placeholder="Ej. 1.000"
-            ref={adSpendRef}
-            spellCheck={false}
-            type="text"
-            unit={{ label: "euros", symbol: "€" }}
-            value={values.adSpend}
-          />
-          <Field
-            autoComplete="off"
-            error={state.errors.cpc}
-            helperText="Coste medio esperado de cada clic."
-            id="simulator-cpc"
-            inputMode="decimal"
-            label="CPC"
-            name="cpc"
-            onChange={(event) => handleChange("cpc", event)}
-            placeholder="Ej. 0,50"
-            ref={cpcRef}
-            spellCheck={false}
-            type="text"
-            unit={{ label: "euros por clic", symbol: "€ / clic" }}
-            value={values.cpc}
-          />
-          <Field
-            autoComplete="off"
-            error={state.errors.conversionRate}
-            helperText="Escribe 5 para representar un 5 %."
-            id="simulator-conversion-rate"
-            inputMode="decimal"
-            label="Tasa de conversión"
-            name="conversionRate"
-            onChange={(event) => handleChange("conversionRate", event)}
-            placeholder="Ej. 5"
-            ref={conversionRateRef}
-            spellCheck={false}
-            type="text"
-            unit={{ label: "porcentaje", symbol: "%" }}
-            value={values.conversionRate}
-          />
-          <Field
-            autoComplete="off"
-            error={state.errors.averageOrderValue}
-            helperText="Ingreso medio atribuible por conversión."
-            id="simulator-average-order-value"
-            inputMode="decimal"
-            label="Ticket medio"
-            name="averageOrderValue"
-            onChange={(event) => handleChange("averageOrderValue", event)}
-            placeholder="Ej. 50"
-            ref={averageOrderValueRef}
-            spellCheck={false}
-            type="text"
-            unit={{ label: "euros por conversión", symbol: "€" }}
-            value={values.averageOrderValue}
-          />
-          <Field
-            autoComplete="off"
-            error={state.errors.grossMargin}
-            helperText="Escribe 40 para representar un margen del 40 %."
-            id="simulator-gross-margin"
-            inputMode="decimal"
-            label="Margen bruto"
-            name="grossMargin"
-            onChange={(event) => handleChange("grossMargin", event)}
-            placeholder="Ej. 40"
-            ref={grossMarginRef}
-            spellCheck={false}
-            type="text"
-            unit={{ label: "porcentaje", symbol: "%" }}
-            value={values.grossMargin}
-          />
-          <Field
-            autoComplete="off"
-            error={state.errors.additionalCosts}
-            helperText="Agencia, creatividades, herramientas u otros costes directamente asociados a la campaña."
-            id="simulator-additional-costs"
-            inputMode="decimal"
-            label="Costes adicionales"
-            name="additionalCosts"
-            onChange={(event) => handleChange("additionalCosts", event)}
-            placeholder="Ej. 200"
-            ref={additionalCostsRef}
-            spellCheck={false}
-            type="text"
-            unit={{ label: "euros", symbol: "€" }}
-            value={values.additionalCosts}
-          />
+        <div className="simulator-input-groups">
+          <fieldset className="simulator-input-group">
+            <legend>Adquisición</legend>
+            <div className="simulator-field-grid">
+              <Field
+                autoComplete="off"
+                error={state.errors.adSpend}
+                helperText="Importe que destinarás a publicidad."
+                id="simulator-ad-spend"
+                inputMode="decimal"
+                label="Inversión publicitaria"
+                name="adSpend"
+                onChange={(event) => handleChange("adSpend", event)}
+                placeholder="Ej. 1.000"
+                ref={adSpendRef}
+                spellCheck={false}
+                type="text"
+                unit={{ label: "euros", symbol: "€" }}
+                value={values.adSpend}
+              />
+              <Field
+                autoComplete="off"
+                error={state.errors.cpc}
+                helperText="Coste medio esperado de cada clic."
+                id="simulator-cpc"
+                inputMode="decimal"
+                label="CPC"
+                name="cpc"
+                onChange={(event) => handleChange("cpc", event)}
+                placeholder="Ej. 0,50"
+                ref={cpcRef}
+                spellCheck={false}
+                type="text"
+                unit={{ label: "euros por clic", symbol: "€ / clic" }}
+                value={values.cpc}
+              />
+              <Field
+                autoComplete="off"
+                error={state.errors.conversionRate}
+                helperText="Escribe 5 para representar un 5 %."
+                id="simulator-conversion-rate"
+                inputMode="decimal"
+                label="Tasa de conversión"
+                name="conversionRate"
+                onChange={(event) => handleChange("conversionRate", event)}
+                placeholder="Ej. 5"
+                ref={conversionRateRef}
+                spellCheck={false}
+                type="text"
+                unit={{ label: "porcentaje", symbol: "%" }}
+                value={values.conversionRate}
+              />
+            </div>
+          </fieldset>
+
+          <fieldset className="simulator-input-group">
+            <legend>Economía</legend>
+            <div className="simulator-field-grid">
+              <Field
+                autoComplete="off"
+                error={state.errors.averageOrderValue}
+                helperText="Ingreso medio atribuible por conversión."
+                id="simulator-average-order-value"
+                inputMode="decimal"
+                label="Ticket medio"
+                name="averageOrderValue"
+                onChange={(event) => handleChange("averageOrderValue", event)}
+                placeholder="Ej. 50"
+                ref={averageOrderValueRef}
+                spellCheck={false}
+                type="text"
+                unit={{ label: "euros por conversión", symbol: "€" }}
+                value={values.averageOrderValue}
+              />
+              <Field
+                autoComplete="off"
+                error={state.errors.grossMargin}
+                helperText="Escribe 40 para representar un margen del 40 %."
+                id="simulator-gross-margin"
+                inputMode="decimal"
+                label="Margen bruto"
+                name="grossMargin"
+                onChange={(event) => handleChange("grossMargin", event)}
+                placeholder="Ej. 40"
+                ref={grossMarginRef}
+                spellCheck={false}
+                type="text"
+                unit={{ label: "porcentaje", symbol: "%" }}
+                value={values.grossMargin}
+              />
+              <Field
+                autoComplete="off"
+                error={state.errors.additionalCosts}
+                helperText="Agencia, creatividades, herramientas u otros costes directamente asociados a la campaña."
+                id="simulator-additional-costs"
+                inputMode="decimal"
+                label="Costes adicionales"
+                name="additionalCosts"
+                onChange={(event) => handleChange("additionalCosts", event)}
+                placeholder="Ej. 200"
+                ref={additionalCostsRef}
+                spellCheck={false}
+                type="text"
+                unit={{ label: "euros", symbol: "€" }}
+                value={values.additionalCosts}
+              />
+            </div>
+          </fieldset>
         </div>
 
         <Button type="submit">Simular campaña</Button>
