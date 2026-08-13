@@ -33,6 +33,21 @@ test("renders the semantic shell and links to all calculators", async ({ page })
   await expect(page.getByRole("banner")).toBeVisible();
   await expect(page.getByRole("main")).toBeVisible();
   await expect(page.getByRole("contentinfo")).toBeVisible();
+  const brandLink = page.getByRole("link", { name: "Metriquora", exact: true });
+  await expect(brandLink).toHaveAttribute("href", "/es");
+  await expect(brandLink.locator("img")).toHaveAttribute(
+    "src",
+    "/brand/metriquora-logo-horizontal.svg",
+  );
+  await expect(brandLink.locator("img")).toHaveAttribute("alt", "");
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+    "href",
+    /\/favicon\.ico/,
+  );
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+    "href",
+    /\/apple-icon\.png/,
+  );
   await expect(
     page.getByRole("link", { name: "Simular rentabilidad" }),
   ).toHaveAttribute("href", "/es/campaign-profitability-simulator");

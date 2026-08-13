@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 128" role="img" aria-labelledby="title desc">
+  <title id="title">Logo horizontal monocromático de Metriquora</title>
+  <desc id="desc">Isotipo y wordmark Metriquora en negro profundo.</desc>
+  <g fill="none" stroke="#0D0D0D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 108V18l40 40 40-40v62"/>
+    <circle cx="72" cy="82" r="23"/>
+    <path d="M72 82l40 40"/>
+  </g>
+  <g fill="#0D0D0D" fill-rule="evenodd" transform="translate(146 50)">
+    <path d="M0 28V0h5l7 12 7-12h5v28h-5V9l-7 11L5 9v19z"/>
+    <path transform="translate(6)" d="M36 0h22v5H42v6h14v5H42v7h16v5H36z"/>
+    <path transform="translate(13)" d="M68 0h25v5h-9v23h-6V5H68z"/>
+    <path transform="translate(19)" d="M104 28V0h12c8 0 12 4 12 10 0 4-2 8-7 9l8 9h-7l-7-8h-5v8zm6-13h6c4 0 6-2 6-5s-2-5-6-5h-6z"/>
+    <path transform="translate(25)" d="M141 0h6v28h-6z"/>
+    <path transform="translate(25)" d="M171 0c9 0 15 6 15 14 0 4-1 7-4 10l5 5-4 4-6-6-6 1c-9 0-15-6-15-14s6-14 15-14zm0 5c-5 0-9 4-9 9s4 9 9 9h2l-4-4 4-4 5 5c1-2 2-4 2-6 0-5-4-9-9-9z"/>
+    <path transform="translate(34)" d="M198 0h6v16c0 5 2 7 7 7s7-2 7-7V0h6v17c0 8-5 12-13 12s-13-4-13-12z"/>
+    <path transform="translate(41)" d="M250 0c9 0 15 6 15 14s-6 14-15 14-15-6-15-14 6-14 15-14zm0 5c-5 0-9 4-9 9s4 9 9 9 9-4 9-9-4-9-9-9z"/>
+    <path transform="translate(49)" d="M277 28V0h12c8 0 12 4 12 10 0 4-2 8-7 9l8 9h-7l-7-8h-5v8zm6-13h6c4 0 6-2 6-5s-2-5-6-5h-6z"/>
+    <path transform="translate(55)" d="M311 28 322 0h7l11 28h-6l-2-6h-13l-2 6zm10-11h9l-5-12z"/>
+  </g>
+</svg>

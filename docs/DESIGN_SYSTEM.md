@@ -41,7 +41,7 @@ La condición para retomar DM Sans es disponer del WOFF2 variable latino desde u
 
 ### Shell, primitivas y geometría
 
-- Header y footer usan `surface-inverse`, permanecen compactos y muestran la marca visible Metriquora. El wordmark textual tiene wrapper propio para poder insertar el futuro isotipo aprobado sin reestructurar el enlace.
+- Header y footer usan `surface-inverse` y permanecen compactos. El header muestra el logo horizontal aprobado con dimensiones explícitas; el footer conserva el wordmark textual para no repetir un logo demasiado pequeño.
 - `Button` usa brand acid con texto ink, borde y sombra de alto contraste, control mínimo de 48 px y disabled inequívoco.
 - `Field` conserva HTML y asociaciones accesibles; añade focus compuesto mediante outline de contraste y halo de marca, error separado y affixes subordinados.
 - `Metric` prioriza label, número tabular, unidad e interpretación mediante peso y ritmo. Un borde semántico de 4 px refuerza el tono sin recolorear el dato ni depender solo del color.
@@ -52,9 +52,17 @@ La condición para retomar DM Sans es disponer del WOFF2 variable latino desde u
 
 `/es` utiliza cuatro bloques: hero oscuro, simulador destacado, catálogo de seis calculadoras y relación entre métricas. La composición es HTML/CSS server-rendered, sin imágenes, SVG, fuentes o JavaScript cliente nuevos. El hero representa un escenario conceptual mediante ROAS, ROI y CPA dentro de un bloque `aria-hidden`; la propuesta y la relación entre datos existen también como texto accesible.
 
-El shell muestra el wordmark textual `METRIQUORA` y navegación real hacia calculadoras y simulador. No existe isotipo provisional: el wrapper del wordmark permite incorporar posteriormente el asset aprobado. En 320 px la navegación puede ocupar una segunda línea; desde 375 px permanece compacta en una línea.
+El shell muestra el logo horizontal aprobado y navegación real hacia calculadoras y simulador. El SVG se sirve directamente mediante `<img>` sin convertir el header en Client Component. En 320 px la navegación puede ocupar una segunda línea; desde 375 px permanece compacta en una línea.
 
-La metadata global, el `siteName` y los datos estructurados de las herramientas usan Metriquora desde Phase 10.6D. El dominio, canonical, sitemap y assets definitivos siguen aplazados hasta sus fases específicas.
+La metadata global, el `siteName` y los datos estructurados de las herramientas usan Metriquora desde Phase 10.6D. El dominio, canonical, sitemap e identidad social siguen aplazados hasta sus fases específicas.
+
+## Identidad integrada — Phase 10.6E-2
+
+Los cuatro masters viven en `public/brand/`; ningún preview, estudio o archivo de comparación se publica. `src/app/favicon.ico` y `src/app/apple-icon.png` usan las convenciones file-based de Next.js, por lo que el layout no declara manualmente iconos. El favicon contiene 16, 32 y 48 px y deriva de una variante óptica no pública; el Apple Touch Icon mide 180 px y deriva del isotipo maestro.
+
+El logo del header mide 32 px en desktop y 28 px hasta 480 px. Mantiene su ratio intrínseco, carga sin salto de layout y su enlace tiene un único nombre accesible. La integración añade sólo reglas CSS de tamaño, sin JavaScript, dependencias, manifest, imagen Open Graph o metadata absoluta.
+
+Medición Webpack frente al baseline de Phase 10.6D: el chunk específico del simulador permanece en 17.636 B raw / 4.971 B gzip; el CSS global pasa de 36.563 B raw / 7.011 B gzip a 36.522 B raw / 7.008 B gzip. El impacto cliente es 0 B de JavaScript y −3 B gzip de CSS.
 
 ## Principios visuales
 

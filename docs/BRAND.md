@@ -1,6 +1,6 @@
 # Metriquora — Especificación de marca
 
-Estado: dirección aprobada para la siguiente fase de implementación. Este documento no autoriza todavía reemplazos en producción, assets finales ni configuración de dominio.
+Estado: identidad aprobada e integrada localmente. Este documento no autoriza todavía configuración de dominio, deployment ni imagen Open Graph.
 
 ## Nombre y propósito
 
@@ -62,7 +62,7 @@ La voz es directa, sobria y didáctica. Habla en español natural, usa verbos de
 5. Una estimación siempre se reconoce como estimación.
 6. La identidad nunca rompe accesibilidad, rendimiento o indexabilidad.
 
-## Sistema de logo futuro
+## Sistema de logo
 
 ### Wordmark
 
@@ -80,17 +80,42 @@ Monograma geométrico basado en `M + Q`, simple y reconocible por silueta. Debe 
 
 No incluir barras ascendentes, velas bursátiles, monedas, flechas de crecimiento, órbitas, cerebros de IA ni otros clichés SaaS/data.
 
-### Entregables y ubicaciones previstas
+### Entregables y ubicaciones
 
-| Asset futuro | Formato/criterio | Ubicación propuesta |
+| Asset | Formato/criterio | Ubicación |
 | --- | --- | --- |
-| Logo horizontal | SVG optimizado, wordmark + isotipo, variantes clara/oscura/monocroma | `public/brand/metriquora-logo-*.svg` |
-| Isotipo | SVG optimizado, viewBox cuadrado y sin texto | `public/brand/metriquora-mark-*.svg` |
-| Favicon | ICO y/o SVG probado en 16, 32 y 48 px | `src/app/favicon.ico` o `src/app/icon.svg` |
-| App icon | PNG cuadrado con safe area, tamaños definidos al producirlo | `src/app/apple-icon.png` y assets de manifest solo si existe PWA |
+| Logo horizontal | SVG, wordmark convertido a geometría, variantes para oscuro y monocroma | `public/brand/metriquora-logo-horizontal*.svg` |
+| Isotipo | SVG cuadrado, variantes acid y monocroma | `public/brand/metriquora-mark*.svg` |
+| Favicon | ICO con frames 16, 32 y 48 px derivados del estudio óptico | `src/app/favicon.ico` |
+| Apple Touch Icon | PNG 180 × 180, fondo ink, isotipo acid y safe area | `src/app/apple-icon.png` |
 | Identidad social | 1200 × 630, texto legible y alto contraste | `src/app/opengraph-image.png` |
 
-No se ha creado ninguno de estos assets. Antes de incorporarlos se deben aprobar geometría, licencia/titularidad, tamaños, peso, contraste, variantes y comportamiento en fondos reales.
+Los cuatro SVG maestros, el favicon y el Apple Touch Icon se integraron en Phase 10.6E-2. La identidad social permanece pendiente de Phase 10.6E-3; no existe todavía `opengraph-image`.
+
+### Integración técnica
+
+- El header usa `metriquora-logo-horizontal.svg` sobre su superficie oscura a 32 px de alto en desktop y 28 px en mobile, sin aumentar su altura establecida.
+- El enlace conserva el nombre accesible único `Metriquora`; el `<img>` lleva `alt=""` para evitar un anuncio duplicado.
+- Se usa `<img>` con `width` y `height` explícitos porque el SVG pesa 1.608 B, no necesita transformación raster ni `srcset`, y servirlo directamente evita una canalización de optimización sin beneficio. El componente permanece de servidor y no añade JavaScript.
+- El footer conserva el wordmark textual y el tagline: repetir el horizontal a una altura menor reduciría su legibilidad y añadiría ruido sin una función nueva.
+- Los previews, comparaciones y ZIP maestros no se sirven desde `public/`.
+
+### Favicon y app icon
+
+El favicon no reduce directamente el master de 128 px. Usa el estudio óptico conservado fuera de `public/` en `docs/brand/metriquora-favicon-16-study.svg`: trazo de 1,75 px, coordenadas alineadas a la cuadrícula y más aire en la Q. La geometría maestra no cambia. Sus frames de 16, 32 y 48 px combinan el símbolo acid con fondo `#0D0D0D` para conservar contraste en chrome de navegador claro y oscuro.
+
+El Apple Touch Icon rasteriza el isotipo maestro a 132 × 132 dentro de un canvas opaco de 180 × 180, centrado sobre `#0D0D0D`. No se generan 192 ni 512 px porque el producto no declara manifest ni alcance PWA.
+
+La generación es reproducible con `rsvg-convert` para rasterizar los SVG y ImageMagick para componer el fondo, agrupar los tres frames ICO y producir el PNG indexado:
+
+```bash
+rsvg-convert --width SIZE --height SIZE --background-color '#0D0D0D' --output favicon-SIZE.png docs/brand/metriquora-favicon-16-study.svg
+magick favicon-16.png favicon-32.png favicon-48.png src/app/favicon.ico
+rsvg-convert --width 132 --height 132 --output apple-mark.png public/brand/metriquora-mark.svg
+magick -size 180x180 'xc:#0D0D0D' apple-mark.png -gravity center -composite -strip -colors 8 PNG8:src/app/apple-icon.png
+```
+
+`SIZE` se ejecuta con 16, 32 y 48. Pesos integrados: favicon 15.086 B; Apple Touch Icon 1.000 B; logo horizontal 1.608 B; horizontal mono 1.609 B; isotipo acid 445 B; isotipo mono 462 B. No se añadieron dependencias npm.
 
 ## Paleta base
 

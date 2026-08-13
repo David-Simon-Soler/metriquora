@@ -7,9 +7,17 @@ export function SiteHeader() {
         <Link
           className="site-brand"
           href="/es"
-          aria-label="Metriquora, inicio"
+          aria-label="Metriquora"
         >
-          <span className="site-brand__wordmark">METRIQUORA</span>
+          {/* The approved 1.6 KB SVG needs no image optimization pipeline. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            alt=""
+            className="site-brand__logo"
+            height="128"
+            src="/brand/metriquora-logo-horizontal.svg"
+            width="550"
+          />
         </Link>
         <nav className="site-header__nav" aria-label="Navegación principal">
           <Link href="/es#calculators">Calculadoras</Link>

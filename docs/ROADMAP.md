@@ -312,6 +312,18 @@ Formaliza tokens semánticos, shell, Button, Field, Metric, geometría CSS, moti
 
 Rediseña únicamente `/es` con hero, representación conceptual de métricas, simulador destacado, catálogo de calculadoras y relación entre métricas. El shell adopta el wordmark textual `METRIQUORA` y navegación real, sin isotipo provisional. La homepage continúa como Server Component, sin JS, fuentes, raster o dependencias nuevas; metadata, JSON-LD, dominio y páginas de herramientas permanecen pendientes de la migración coordinada.
 
+### Phase 10.6E-2 — Integración de identidad visual
+
+**Estado:** completada localmente.
+
+Integra los cuatro SVG maestros aprobados en `public/brand`, sustituye el wordmark textual del header por el logo horizontal, genera un favicon óptico con frames 16/32/48 px y un Apple Touch Icon de 180 px. La integración usa metadata file-based, mantiene el footer compacto, no añade JavaScript, dependencias, PWA, imagen Open Graph ni señales absolutas de dominio.
+
+### Phase 10.6E-3 — Identidad social
+
+**Estado:** pendiente.
+
+Preparará la imagen Open Graph definitiva y sus variantes sociales a partir de los masters aprobados, con validación de legibilidad, peso y metadata. No debe activar por sí sola dominio, canonical, sitemap, DNS o deployment.
+
 ## Phase 11 — Domain, Deployment & SEO Activation
 
 **Objetivo:** desplegar de forma controlada con dominio definitivo y activar las señales SEO absolutas preparadas.
