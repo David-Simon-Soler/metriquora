@@ -1052,6 +1052,88 @@ h4 {
   color: var(--foreground-muted);
 }
 
+/* ROAS is the reference composition for compact, single-metric calculators. */
+.calculator-page--roas .calculator-page__header {
+  padding-block: clamp(var(--space-8), 5vw, var(--space-12));
+}
+
+.calculator-page--roas .breadcrumb {
+  margin-bottom: var(--space-8);
+}
+
+.calculator-page--roas .calculator-page__summary {
+  margin-top: var(--space-5);
+}
+
+.calculator-page--roas .calculator-shell {
+  border-color: var(--foreground);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0.25rem 0 var(--brand);
+}
+
+.calculator-page--roas .calculator-result {
+  border-color: var(--border-strong);
+  background: var(--surface-inverse);
+  color: var(--foreground-inverse);
+}
+
+.calculator-page--roas .calculator-result > .type-label,
+.calculator-page--roas .calculator-result__empty,
+.calculator-page--roas .result-note {
+  color: var(--foreground-inverse-muted);
+}
+
+.calculator-page--roas .calculator-result__empty {
+  min-height: 12rem;
+}
+
+.calculator-page--roas .calculator-result__value .metric {
+  padding: var(--space-2) 0 var(--space-2) var(--space-5);
+  border-inline-start-color: var(--brand);
+  background: transparent;
+  color: var(--foreground-inverse);
+}
+
+.calculator-page--roas .calculator-result__value .metric__label,
+.calculator-page--roas .calculator-result__value .metric__description,
+.calculator-page--roas .metric-secondary {
+  color: var(--foreground-inverse-muted);
+}
+
+.calculator-page--roas .calculator-result__value .metric__value,
+.calculator-page--roas .calculator-result__value .metric__unit {
+  color: var(--brand);
+}
+
+.calculator-page--roas .metric-secondary,
+.calculator-page--roas .result-note {
+  border-color: color-mix(
+    in srgb,
+    var(--foreground-inverse) 28%,
+    transparent
+  );
+}
+
+.calculator-page--roas .metric-secondary strong {
+  color: var(--foreground-inverse);
+}
+
+.calculator-page--roas .calculator-content {
+  gap: clamp(var(--space-10), 7vw, var(--space-16));
+}
+
+.calculator-page--roas .calculator-content section:not(:first-child) {
+  padding-top: clamp(var(--space-8), 5vw, var(--space-10));
+  border-top: var(--border-width) solid var(--border);
+}
+
+.calculator-page--roas .calculator-content a {
+  color: var(--foreground);
+  font-weight: 700;
+  text-decoration-thickness: 0.125rem;
+  text-underline-offset: 0.2em;
+}
+
 .field-stack {
   display: grid;
   gap: var(--space-6);
