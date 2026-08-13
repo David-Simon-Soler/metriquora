@@ -1,0 +1,302 @@
+# MarketingCalc — Roadmap
+
+## Reglas del roadmap
+
+- Las fases expresan resultados, no fechas.
+- Una fase no comienza automáticamente al finalizar la anterior.
+- Los criterios de finalización son puertas de calidad, no listas aspiracionales.
+- Seguridad, accesibilidad, rendimiento y tests forman parte de cada entrega.
+- El alcance puede ajustarse con evidencia, registrando decisiones relevantes.
+
+## Phase 0 — Product Definition
+
+**Objetivo:** acordar el problema, alcance, principios, arquitectura y riesgos antes de escribir producción.
+
+**Entregables:**
+
+- `PRODUCT.md`, `ARCHITECTURE.md`, `SEO.md`, `DESIGN_SYSTEM.md` y `ROADMAP.md`;
+- lista de decisiones pendientes;
+- definición del MVP y propuesta de primera calculadora;
+- criterios iniciales de calidad.
+
+**Dependencias:** contexto de negocio y revisión de responsables del proyecto.
+
+**Criterios de finalización:**
+
+- documentos revisados sin contradicciones materiales;
+- idioma/mercado inicial, alcance de MVP y primera calculadora aprobados;
+- decisiones que deben posponerse identificadas;
+- autorización explícita para iniciar Phase 1.
+
+## Phase 1 — Project Foundation
+
+**Objetivo:** crear una base mínima, reproducible y desplegable sin construir todavía el catálogo.
+
+**Entregables:**
+
+- proyecto Next.js + TypeScript strict + Tailwind inicializado con versiones registradas;
+- linting, formato, type-check y tests configurados;
+- estructura mínima de carpetas y convenciones;
+- pipeline de CI para calidad básica;
+- preview/deployment de Vercel y variables documentadas, si se autoriza conexión externa;
+- shell semántico mínimo, metadata base y páginas de error esenciales;
+- ADR sobre framework de tests, política numérica, locale/rutas y host canónico;
+- README con ejecución y comandos.
+
+**Dependencias:** Phase 0 aprobada; repositorio Git y destino de despliegue definidos; dominio no es imprescindible para preview.
+
+**Criterios de finalización:**
+
+- instalación reproducible;
+- build, lint, type-check y test pasan localmente y en CI;
+- preview carga sin errores de consola;
+- TypeScript strict no se relaja;
+- no se han incorporado base de datos, auth, analytics ni paquetes sin uso;
+- decisiones de URL que afectan rutas públicas están aprobadas.
+
+## Phase 2 — Design System
+
+**Objetivo:** convertir las bases visuales en tokens y patrones accesibles suficientes para una calculadora.
+
+**Entregables:**
+
+- tokens de color, tipografía, espacio, radio, borde, foco y movimiento;
+- layout responsive base;
+- primitivas necesarias para formulario, feedback y resultado;
+- estados documentados y ejemplos internos;
+- estrategia de tema implementada según la decisión aprobada.
+
+**Dependencias:** Foundation; identidad básica y decisión light/dark.
+
+**Criterios de finalización:**
+
+- patrones probados en móvil y escritorio;
+- contraste, foco, teclado, zoom y reflow revisados;
+- no hay componentes especulativos sin uso previsto en la primera calculadora;
+- tokens evitan colores y espaciados arbitrarios repetidos.
+
+## Phase 3 — First Calculator
+
+**Objetivo:** publicar el patrón completo de valor con ROAS Calculator, sujeto a confirmación.
+
+**Entregables:**
+
+- definición de fórmula, unidades, límites y ejemplos;
+- función pura, validación y tests unitarios;
+- formulario y resultado accesibles;
+- página con fórmula, ejemplo, interpretación y limitaciones;
+- metadata, canonical, Open Graph y enlaces internos pertinentes;
+- pruebas de integración/E2E y presupuesto de rendimiento.
+
+**Dependencias:** Foundation y Design System; fórmula y copy revisados; URL aprobada.
+
+**Criterios de finalización:**
+
+- casos canónicos y límites pasan;
+- no aparecen resultados inválidos ni unidades ambiguas;
+- recorrido completo funciona con teclado y en móvil;
+- página prerenderizada, indexable y con metadata válida;
+- objetivos de rendimiento de laboratorio acordados se cumplen;
+- revisión humana confirma claridad y corrección.
+
+## Phase 4 — Shared Calculation Engine
+
+**Objetivo:** extraer únicamente los patrones compartidos demostrados por la primera herramienta y preparar la segunda.
+
+**Entregables:**
+
+- contratos comunes mínimos para inputs, resultados, errores y unidades;
+- normalización, formateo y política numérica consolidados;
+- patrón reusable de pruebas y fixtures;
+- componentes compartidos extraídos sin acoplar el dominio a la UI;
+- documentación para añadir una calculadora.
+
+**Dependencias:** First Calculator terminada y revisión de sus fricciones; idealmente prototipo de una segunda fórmula para probar la abstracción.
+
+**Criterios de finalización:**
+
+- primera calculadora mantiene comportamiento y tests;
+- una segunda calculadora puede usar los contratos sin excepciones artificiales;
+- no existe un motor dinámico más complejo que las fórmulas;
+- dominio continúa sin imports de React/Next.
+
+## Phase 5 — Calculator Expansion
+
+**Objetivo:** ampliar el catálogo con calidad uniforme y aprendizaje incremental.
+
+**Entregables:**
+
+- lote priorizado de CPA, CPC, CTR, Conversion Rate y/o Break-even ROAS;
+- páginas completas, lógica probada y contenido original;
+- índice de calculadoras y navegación por relaciones;
+- registro declarativo solo si ya reduce duplicación;
+- sitemap actualizado con herramientas publicadas.
+
+**Dependencias:** motor compartido; research de intención; capacidad editorial y de revisión.
+
+**Criterios de finalización:**
+
+- cada URL aporta una tarea diferenciada;
+- todas las fórmulas tienen definición, límites, referencias cuando proceda y tests;
+- internal linking y sitemap no incluyen páginas incompletas;
+- accesibilidad y rendimiento se mantienen en todo el lote;
+- no hay canibalización evidente entre páginas.
+
+## Phase 6 — Campaign Profitability Simulator
+
+**Objetivo:** construir el producto diferencial que conecta adquisición, conversión, margen y beneficio.
+
+**Entregables:**
+
+- modelo causal y fuentes de verdad de inputs documentados;
+- simulador base con presupuesto, impresiones/alcance del modelo, CTR, CPC, conversión, ticket, margen y costes;
+- métricas derivadas con desglose y supuestos;
+- manejo de variables redundantes e incoherentes;
+- tests unitarios, de invariantes, integración y E2E;
+- visualización solo si mejora decisiones y cumple accesibilidad;
+- documentación y contenido de metodología.
+
+**Dependencias:** catálogo y motor estables; validación del modelo con especialistas/usuarios; decisión de precisión y unidades.
+
+**Criterios de finalización:**
+
+- no existen dos fuentes de verdad silenciosas para una misma variable;
+- resultados se reconcilian con casos manuales revisados;
+- escenarios extremos y divisiones por cero tienen tratamiento definido;
+- usuario entiende qué introduce, qué se deriva y qué se supone;
+- rendimiento y accesibilidad siguen dentro de objetivos.
+
+Comparación de escenarios, sensibilidad y recomendaciones pueden convertirse en subfases posteriores; no son requisito del primer simulador.
+
+## Phase 7 — SEO & Content
+
+**Objetivo:** reforzar descubrimiento, comprensión y autoridad sin convertir el sitio en contenido masivo.
+
+**Entregables:**
+
+- research de intenciones y mapa keyword→URL revisado;
+- metodología y plantilla editorial;
+- mejoras de contenido basadas en dudas reales;
+- structured data válido donde corresponda;
+- breadcrumbs, sitemap, robots, canonicals y Open Graph auditados;
+- proceso de revisión, actualización, consolidación y retirada.
+
+**Dependencias:** herramientas publicadas; dominio/host definitivo; capacidad editorial; acceso a datos SEO cuando existan.
+
+**Criterios de finalización:**
+
+- cada página indexable tiene utilidad singular y contenido revisado;
+- no hay páginas placeholder, duplicadas o generadas por variaciones;
+- Search Console puede configurarse y sitemap es válido;
+- schema refleja contenido visible y supera validación;
+- existe responsable/proceso de actualización.
+
+## Phase 8 — Analytics
+
+**Objetivo:** medir uso y adquisición con minimización de datos para guiar producto y crecimiento.
+
+**Entregables:**
+
+- plan de medición con preguntas, eventos, propiedades y propietarios;
+- evaluación y elección de proveedor;
+- gestión de consentimiento y documentación de privacidad según mercado;
+- capa desacoplada de instrumentación;
+- dashboard de usuarios, sesiones, landing pages, herramientas, cálculos, navegación interna, país y dispositivo;
+- QA contra eventos duplicados y datos sensibles.
+
+**Dependencias:** flujos estables; revisión legal/privacidad; proveedor y presupuesto aprobados.
+
+**Criterios de finalización:**
+
+- cada evento responde una pregunta de producto;
+- inputs y resultados financieros no se recopilan;
+- consentimiento y política son coherentes con la implementación;
+- métricas se validan en entorno controlado;
+- scripts no degradan de forma material los Core Web Vitals.
+
+## Phase 9 — AdSense Readiness
+
+**Objetivo:** preparar elegibilidad y layout publicitario sin activar anuncios ni perjudicar la herramienta.
+
+**Entregables:**
+
+- auditoría de políticas vigentes de AdSense y calidad del sitio;
+- páginas legales, identidad, navegación y contenido revisados;
+- ubicaciones potenciales diseñadas con espacio reservado;
+- presupuesto de rendimiento y plan de consentimiento;
+- criterios go/no-go basados en tráfico, UX y cumplimiento.
+
+**Dependencias:** sitio con contenido original suficiente, tráfico real, analytics y revisión de políticas actuales.
+
+**Criterios de finalización:**
+
+- la herramienta sigue visible y usable sin interferencias;
+- ubicaciones no se confunden con controles ni inducen clics;
+- no hay layout shifts previstos;
+- privacidad/consentimiento están resueltos;
+- existe aprobación explícita separada antes de integrar AdSense.
+
+## Phase 10 — Launch
+
+**Objetivo:** lanzar de forma controlada un producto observable, rastreable y recuperable.
+
+**Entregables:**
+
+- dominio, DNS, canonical y redirects definitivos;
+- checklist de producción, seguridad, accesibilidad, rendimiento y SEO;
+- monitorización de disponibilidad y errores adecuada al alcance;
+- sitemap enviado y herramientas de webmaster configuradas;
+- plan de rollback y responsables;
+- comunicación de lanzamiento para portfolio/GitHub/LinkedIn basada en hechos.
+
+**Dependencias:** alcance de lanzamiento aprobado; QA; dominio; producción; políticas legales necesarias.
+
+**Criterios de finalización:**
+
+- recorridos críticos pasan en producción y dispositivos representativos;
+- no hay errores críticos de consola, rastreo o metadata;
+- métricas y alertas esenciales funcionan;
+- rollback está probado o documentado;
+- primera revisión post-lanzamiento está calendarizada por el equipo.
+
+## Phase 11 — Iteration & Growth
+
+**Objetivo:** mejorar utilidad, alcance y sostenibilidad con evidencia real.
+
+**Entregables:**
+
+- cadencia de revisión de producto, SEO, rendimiento y contenido;
+- backlog priorizado por impacto, confianza y esfuerzo;
+- experimentos con hipótesis y criterios de éxito;
+- mejoras de herramientas existentes y nuevas calculadoras justificadas;
+- evaluación de escenarios SaaS, idiomas, AdSense o integraciones cuando haya señales.
+
+**Dependencias:** datos suficientes y confiables; feedback de usuarios; capacidad de mantenimiento.
+
+**Criterios de finalización:**
+
+- fase continua: cada ciclo termina con aprendizaje documentado;
+- decisiones de expansión citan evidencia, no solo volumen potencial;
+- calidad técnica y editorial no cae al crecer el catálogo;
+- páginas sin valor se mejoran, consolidan o retiran;
+- cualquier evolución SaaS tiene problema recurrente, usuario y modelo de valor validados.
+
+## Puertas de decisión principales
+
+Antes de Phase 1:
+
+1. idioma y mercado inicial;
+2. ROAS como primera calculadora y alcance de una sola herramienta en MVP;
+3. Next.js App Router + TypeScript strict + Tailwind + uso selectivo de shadcn/ui;
+4. estrategia de rutas de locale y slugs;
+5. creación o ubicación del repositorio Git y política de CI.
+
+Durante Phase 1:
+
+1. versiones concretas tras revisar soporte vigente;
+2. framework de tests y E2E;
+3. política de precisión, dinero, porcentajes y locale;
+4. dominio/host canónico y trailing slash si ya se conocen;
+5. tema claro único o selector claro/oscuro en el MVP.
+
+No requieren decisión inicial: base de datos, autenticación, proveedor de analytics, AdSense, librería de gráficos o modelo SaaS.
