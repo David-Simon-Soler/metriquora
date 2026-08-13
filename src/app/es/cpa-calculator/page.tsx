@@ -35,7 +35,7 @@ const structuredData = {
 
 export default function CpaCalculatorPage() {
   return (
-    <main className="calculator-page">
+    <main className="calculator-page calculator-page--metric-focus">
       <article>
         <header className="calculator-page__header site-container">
           <nav className="breadcrumb" aria-label="Migas de pan">

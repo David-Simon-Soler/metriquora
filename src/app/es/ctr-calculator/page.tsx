@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Calculadora CTR: tasa de clics", des
 const structuredData = { "@context": "https://schema.org", "@type": "WebApplication", applicationCategory: "BusinessApplication", description: "Calculadora gratuita de tasa de clics.", isAccessibleForFree: true, name: "Calculadora CTR de MarketingCalc", offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, operatingSystem: "Cualquier navegador web moderno" };
 
 export default function CtrPage() {
-  return <main className="calculator-page"><article>
+  return <main className="calculator-page calculator-page--metric-focus"><article>
     <header className="calculator-page__header site-container"><nav className="breadcrumb" aria-label="Migas de pan"><ol><li><Link href="/es">Inicio</Link></li><li aria-current="page">Calculadora CTR</li></ol></nav><p className="eyebrow">Herramienta gratuita</p><h1>Calculadora CTR</h1><p className="calculator-page__summary">Calcula qué proporción de las impresiones de un anuncio terminó en un clic.</p></header>
     <section className="calculator-section site-container" aria-label="Calculadora CTR"><CtrCalculator /></section>
     <div className="calculator-content site-container">
