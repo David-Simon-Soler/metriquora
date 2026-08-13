@@ -70,7 +70,7 @@ No se presupone conocimiento financiero avanzado. La interfaz debe servir tanto 
 | LTV Calculator | Estimar valor de vida del cliente con supuestos explícitos | Media |
 | LTV:CAC Calculator | Evaluar relación entre valor y adquisición | Media |
 | Break-even ROAS Calculator | Hallar el ROAS mínimo según margen y costes | Alta |
-| Campaign Profitability Simulator | Modelar el sistema completo de una campaña | Producto diferencial |
+| Campaign Profitability Simulator | Modelar el sistema completo de una campaña | Publicado, v1 cost-driven |
 
 La prioridad definitiva debe combinar demanda de búsqueda, valor para el usuario, complejidad, relación con otras herramientas y aprendizaje obtenido de analítica. El volumen de búsqueda no será el único criterio.
 
@@ -87,7 +87,7 @@ El MVP de producto valida que una calculadora individual puede ser útil, encont
 - tests de la lógica de cálculo y comprobaciones básicas de accesibilidad y rendimiento;
 - aviso claro de que la herramienta es informativa y depende de los datos introducidos.
 
-Quedan fuera del MVP: cuentas, base de datos, persistencia, sincronización, pagos, recomendaciones automatizadas, comparador de escenarios, publicidad y el simulador completo.
+Quedan fuera del MVP inicial: cuentas, base de datos, persistencia, sincronización, pagos, recomendaciones automatizadas, comparador de escenarios y publicidad. El simulador cost-driven se incorpora posteriormente como producto diferencial, sin esas capacidades avanzadas.
 
 ### Métricas de validación del MVP
 
@@ -109,6 +109,8 @@ Es la evolución diferencial de MarketingCalc. Conecta presupuesto, impresiones,
 El modelo causal MVP está aceptado en el ADR 006 y se detalla en `CAMPAIGN_SIMULATOR_MODEL.md`. Será cost-driven: inversión publicitaria, CPC, tasa de conversión, ticket medio, margen bruto y costes adicionales son inputs; el resto se deriva. Impresiones, CPM y CTR pertenecen a un posible modo funnel-driven futuro y no se mezclarán como fuentes de verdad del mismo escenario.
 
 El simulador trabaja con clics y conversiones esperados continuos, sin redondeo intermedio. Esto no cambia las calculadoras históricas, donde clics, impresiones y conversiones siguen siendo conteos discretos observados. ROAS, CPA, ROI y break-even ROAS pueden ser no aplicables cuando su denominador conceptual es cero; nunca se sustituyen por valores ficticios.
+
+La primera versión pública vive en `/es/campaign-profitability-simulator`. Mantiene los seis inputs aprobados, cálculo local bajo acción explícita y una presentación agrupada de beneficio, rentabilidad, embudo estimado y economía del escenario.
 
 ## Diferenciadores
 

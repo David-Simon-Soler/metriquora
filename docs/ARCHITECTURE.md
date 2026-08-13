@@ -2,7 +2,7 @@
 
 ## Estado de este documento
 
-La arquitectura base está implementada con seis calculadoras públicas. Cada una conserva página de servidor, isla interactiva, parseo, dominio y formato. Phase 6 confirma que MarketingCalc comparte infraestructura y estado mecánico, no fórmulas ni formularios configurados. Phase 7 añade únicamente el dominio puro y el contrato documental del futuro simulador; todavía no existe ruta ni UI pública.
+La arquitectura base está implementada con seis calculadoras públicas y un simulador cost-driven. Cada herramienta conserva página de servidor, isla interactiva, parseo, dominio y formato. Phase 6 confirma que MarketingCalc comparte infraestructura y estado mecánico, no fórmulas ni formularios configurados. Phase 7 fijó el dominio puro del simulador y Phase 8 publica su primera UI sin cambiar el modelo causal.
 
 ## Objetivos arquitectónicos
 
@@ -61,6 +61,7 @@ src/
       cpm-calculator/
       ctr-calculator/
       conversion-rate-calculator/
+      campaign-profitability-simulator/
       roas-calculator/
         page.tsx
     sitemap.ts
@@ -105,7 +106,7 @@ docs/
 public/
 ```
 
-Se evitan capas vacías y abstracciones anticipadas. Las seis páginas son Server Components; únicamente su formulario cruza por separado el límite de cliente. Cada ruta incluye la isla interactiva de su herramienta. `useCalculatorState` comparte solo las transiciones mecánicas de error y resultado observadas en seis UIs; parsing, foco, mensajes, campos y dominio permanecen explícitos.
+Se evitan capas vacías y abstracciones anticipadas. Las siete páginas de herramienta son Server Components; únicamente su formulario cruza por separado el límite de cliente. Cada ruta incluye la isla interactiva de su herramienta. `useCalculatorState` comparte solo las transiciones mecánicas de error y resultado; parsing, foco, mensajes, campos y dominio permanecen explícitos. El simulador reutiliza este hook, pero conserva formulario y presentación propios por su mayor número de inputs y grupos de resultados.
 
 ## Separación entre UI y dominio
 
@@ -125,6 +126,8 @@ Los valores monetarios y porcentajes no se convierten implícitamente. La UI pue
 El simulador conserva `CalculationResult` para distinguir un escenario válido de errores de entrada o rango numérico. Dentro de un escenario válido, las métricas con denominador cero usan una segunda unión discriminada: `defined` con valor finito o `notApplicable` con motivo tipado. Así, por ejemplo, CPA no aplicable no elimina el beneficio y el resto de outputs válidos.
 
 Las calculadoras históricas modelan eventos observados como enteros. El simulador predictivo modela clics y conversiones esperados como valores continuos; compartir nombres no autoriza a compartir sus invariantes.
+
+La UI recibe porcentajes humanos y los normaliza en el límite con `parseEsPercentage`: `5` se convierte en `0.05` antes de invocar el dominio. Este adaptador reutiliza el parser `es-ES`; no añade reglas matemáticas ni redondeo.
 
 ### Presentación
 

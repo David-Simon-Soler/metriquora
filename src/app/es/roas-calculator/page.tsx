@@ -110,7 +110,12 @@ export default function RoasCalculatorPage() {
               ROI evalúa el retorno respecto al coste y suele incorporar beneficio
               y otros gastos. Por eso no deben utilizarse como si fueran la misma
               métrica. Si quieres medir el coste medio de cada acción conseguida,
-              utiliza la <Link href="/es/cpa-calculator">calculadora CPA</Link>.
+              utiliza la <Link href="/es/cpa-calculator">calculadora CPA</Link>. Si
+              quieres combinar ROAS, margen y costes, prueba el{" "}
+              <Link href="/es/campaign-profitability-simulator">
+                simulador de rentabilidad
+              </Link>
+              .
             </p>
           </section>
 

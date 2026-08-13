@@ -130,7 +130,12 @@ export default function CpaCalculatorPage() {
               objetivo. Para observar qué parte de los clics convierte, consulta
               la <Link href="/es/conversion-rate-calculator">tasa de conversión</Link>.
               Para analizar los ingresos generados por la inversión, puedes usar la{" "}
-              <Link href="/es/roas-calculator">calculadora ROAS</Link>.
+              <Link href="/es/roas-calculator">calculadora ROAS</Link>. Para combinar
+              coste, conversión, ticket y margen, utiliza el{" "}
+              <Link href="/es/campaign-profitability-simulator">
+                simulador de rentabilidad
+              </Link>
+              .
             </p>
           </section>
 

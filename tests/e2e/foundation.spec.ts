@@ -26,6 +26,9 @@ test("renders the semantic shell and links to all calculators", async ({ page })
   await expect(page.getByRole("main")).toBeVisible();
   await expect(page.getByRole("contentinfo")).toBeVisible();
   await expect(
+    page.getByRole("link", { name: "Simular una campaña" }),
+  ).toHaveAttribute("href", "/es/campaign-profitability-simulator");
+  await expect(
     page.getByRole("link", { name: "Calcular ROAS" }),
   ).toHaveAttribute("href", "/es/roas-calculator");
   await expect(

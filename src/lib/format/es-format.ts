@@ -28,6 +28,11 @@ const fixedEuroFormatter = new Intl.NumberFormat("es-ES", {
   style: "currency",
 });
 
+const expectedCountFormatter = new Intl.NumberFormat("es-ES", {
+  maximumFractionDigits: 2,
+  useGrouping: "always",
+});
+
 function normalizeZero(value: number): number {
   return Object.is(value, -0) ? 0 : value;
 }
@@ -50,4 +55,8 @@ export function formatEuroAmount(value: number): string {
 
 export function formatFixedEuroAmount(value: number): string {
   return fixedEuroFormatter.format(normalizeZero(value));
+}
+
+export function formatExpectedCount(value: number): string {
+  return expectedCountFormatter.format(normalizeZero(value));
 }

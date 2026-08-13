@@ -159,37 +159,54 @@
 - las seis rutas públicas mantienen accesibilidad, rendimiento y contenido singular;
 - no existe motor, registry, factory ni formulario gobernado por schema.
 
-## Phase 7 — Campaign Profitability Simulator
+## Phase 7 — Campaign Profitability Simulator Model Definition
 
-**Objetivo:** construir el producto diferencial que conecta adquisición, conversión, margen y beneficio.
+**Objetivo:** fijar el modelo causal y matemático antes de construir la interfaz pública.
 
-**Estado actual:** definición causal, dominio puro y casos matemáticos completados. La ruta, formulario, contenido público, integración y E2E permanecen pendientes y no forman parte de la subfase de definición del modelo.
+**Estado:** completada.
 
 **Entregables:**
 
 - modelo causal y fuentes de verdad de inputs documentados;
-- simulador base con presupuesto, impresiones/alcance del modelo, CTR, CPC, conversión, ticket, margen y costes;
-- métricas derivadas con desglose y supuestos;
-- manejo de variables redundantes e incoherentes;
-- tests unitarios, de invariantes, integración y E2E;
-- visualización solo si mejora decisiones y cumple accesibilidad;
-- documentación y contenido de metodología.
+- dominio puro cost-driven y métricas no aplicables tipadas;
+- casos canónicos, límites, overflow y underflow cubiertos por tests;
+- variables redundantes, modos futuros y break-even documentados;
+- ADR 006 y `CAMPAIGN_SIMULATOR_MODEL.md`.
 
 **Modelo aprobado:** el MVP será cost-driven con inversión, CPC, tasa de conversión, ticket medio, margen bruto y costes adicionales como fuentes de verdad. Impresiones, CPM y CTR solo podrán entrar mediante un modo funnel-driven futuro separado. Véanse ADR 006 y `CAMPAIGN_SIMULATOR_MODEL.md`.
 
-**Dependencias:** catálogo y motor estables; validación del modelo con especialistas/usuarios; decisión de precisión y unidades.
+**Dependencias:** catálogo estable y decisión de precisión y unidades.
 
 **Criterios de finalización:**
 
 - no existen dos fuentes de verdad silenciosas para una misma variable;
 - resultados se reconcilian con casos manuales revisados;
 - escenarios extremos y divisiones por cero tienen tratamiento definido;
-- usuario entiende qué introduce, qué se deriva y qué se supone;
-- rendimiento y accesibilidad siguen dentro de objetivos.
+- el contrato distingue métricas definidas y no aplicables sin `NaN` o infinito.
+
+## Phase 8 — Campaign Profitability Simulator v1
+
+**Objetivo:** publicar el producto diferencial que conecta adquisición, conversión, margen y beneficio.
+
+**Entregables:**
+
+- ruta pública `/es/campaign-profitability-simulator`;
+- seis inputs cost-driven y submit explícito;
+- beneficio principal y métricas agrupadas de rentabilidad, embudo y economía;
+- estados `notApplicable` explicados;
+- contenido de modelo, ejemplo, limitaciones y enlaces relacionados;
+- metadata, `WebApplication`, tests unitarios de adaptación y E2E.
+
+**Criterios de finalización:**
+
+- la UI reproduce el escenario canónico sin duplicar fórmulas;
+- no existen inputs redundantes ni resultados matemáticamente ficticios;
+- las siete herramientas públicas conservan accesibilidad y rendimiento;
+- no se añaden dependencias ni capacidades avanzadas fuera de alcance.
 
 Comparación de escenarios, sensibilidad y recomendaciones pueden convertirse en subfases posteriores; no son requisito del primer simulador.
 
-## Phase 8 — SEO & Content
+## Phase 9 — SEO & Content
 
 **Objetivo:** reforzar descubrimiento, comprensión y autoridad sin convertir el sitio en contenido masivo.
 
@@ -212,7 +229,7 @@ Comparación de escenarios, sensibilidad y recomendaciones pueden convertirse en
 - schema refleja contenido visible y supera validación;
 - existe responsable/proceso de actualización.
 
-## Phase 9 — Analytics
+## Phase 10 — Analytics
 
 **Objetivo:** medir uso y adquisición con minimización de datos para guiar producto y crecimiento.
 
@@ -235,7 +252,7 @@ Comparación de escenarios, sensibilidad y recomendaciones pueden convertirse en
 - métricas se validan en entorno controlado;
 - scripts no degradan de forma material los Core Web Vitals.
 
-## Phase 10 — AdSense Readiness
+## Phase 11 — AdSense Readiness
 
 **Objetivo:** preparar elegibilidad y layout publicitario sin activar anuncios ni perjudicar la herramienta.
 
@@ -257,7 +274,7 @@ Comparación de escenarios, sensibilidad y recomendaciones pueden convertirse en
 - privacidad/consentimiento están resueltos;
 - existe aprobación explícita separada antes de integrar AdSense.
 
-## Phase 11 — Launch
+## Phase 12 — Launch
 
 **Objetivo:** lanzar de forma controlada un producto observable, rastreable y recuperable.
 
@@ -280,7 +297,7 @@ Comparación de escenarios, sensibilidad y recomendaciones pueden convertirse en
 - rollback está probado o documentado;
 - primera revisión post-lanzamiento está calendarizada por el equipo.
 
-## Phase 12 — Iteration & Growth
+## Phase 13 — Iteration & Growth
 
 **Objetivo:** mejorar utilidad, alcance y sostenibilidad con evidencia real.
 

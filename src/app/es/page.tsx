@@ -30,10 +30,28 @@ export default function SpanishHomePage() {
             <p className="eyebrow">Calculadoras gratuitas</p>
             <h2 id="tools-title">Herramientas disponibles</h2>
             <p>
-              Calcula seis métricas esenciales de campaña con fórmulas transparentes
-              y resultados fáciles de interpretar.
+              Simula la rentabilidad de una campaña o consulta seis calculadoras
+              especializadas con fórmulas transparentes.
             </p>
           </div>
+
+          <article className="featured-tool">
+            <div>
+              <p className="eyebrow">Herramienta destacada</p>
+              <h3>Simulador de rentabilidad de campañas</h3>
+              <p>
+                Conecta inversión, CPC, conversión, ticket, margen y costes para
+                estimar beneficio, ROAS, CPA, ROI y punto de equilibrio.
+              </p>
+            </div>
+            <Link
+              className="tool-link"
+              href="/es/campaign-profitability-simulator"
+            >
+              <span>Simular una campaña</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </article>
 
           <div className="tool-groups">
             <section className="tool-group" aria-labelledby="profitability-tools">

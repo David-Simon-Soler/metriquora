@@ -111,9 +111,9 @@ Solo se añadirá marcado que describa contenido visible y cumpla las políticas
 
 JSON-LD se generará desde datos fiables y se validará. El marcado no garantiza resultados enriquecidos. Se evitarán ratings, precios, autores o FAQs inventados.
 
-### Decisión para las calculadoras públicas
+### Decisión para las herramientas públicas
 
-Las seis rutas de calculadora publican cada una `WebApplication` porque ofrecen una aplicación web gratuita y funcional. Cada JSON-LD se escribe junto a su página y describe únicamente la herramienta visible: nombre, categoría, compatibilidad, gratuidad y una oferta de 0 EUR. No se usa una factory universal ni se añade `FAQPage`. Tampoco se añade `BreadcrumbList` hasta disponer de URL absoluta y dominio definitivo.
+Las seis rutas de calculadora y el simulador publican cada una `WebApplication` porque ofrecen una aplicación web gratuita y funcional. Cada JSON-LD se escribe junto a su página y describe únicamente la herramienta visible: nombre, categoría, compatibilidad, gratuidad y una oferta de 0 EUR. No se usa una factory universal ni se añade `FAQPage`. Tampoco se añade `BreadcrumbList` hasta disponer de URL absoluta y dominio definitivo.
 
 ## Sitemap
 
