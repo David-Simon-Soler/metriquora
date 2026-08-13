@@ -111,9 +111,9 @@ Solo se añadirá marcado que describa contenido visible y cumpla las políticas
 
 JSON-LD se generará desde datos fiables y se validará. El marcado no garantiza resultados enriquecidos. Se evitarán ratings, precios, autores o FAQs inventados.
 
-### Decisión para la calculadora ROAS
+### Decisión para las calculadoras ROAS y CPA
 
-La ruta `/es/roas-calculator` publica `WebApplication` porque ofrece una aplicación web gratuita y funcional. El JSON-LD describe nombre, categoría, compatibilidad, gratuidad y una oferta de 0 EUR, todos coherentes con el contenido visible. No se añade `FAQPage`: aunque hay preguntas visibles, no es necesario para representar la herramienta y su elegibilidad en buscadores es limitada. Tampoco se añade `BreadcrumbList` hasta disponer de URL absoluta y dominio definitivo.
+Las rutas `/es/roas-calculator` y `/es/cpa-calculator` publican cada una `WebApplication` porque ofrecen una aplicación web gratuita y funcional. Cada JSON-LD describe únicamente su herramienta visible: nombre, categoría, compatibilidad, gratuidad y una oferta de 0 EUR. No se añade `FAQPage`: aunque hay preguntas visibles, no es necesario para representar las herramientas y su elegibilidad en buscadores es limitada. Tampoco se añade `BreadcrumbList` hasta disponer de URL absoluta y dominio definitivo.
 
 ## Sitemap
 

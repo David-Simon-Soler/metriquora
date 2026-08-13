@@ -5,7 +5,7 @@
 
 ## Contexto
 
-ROAS aporta el primer flujo completo, pero una sola calculadora no justifica generalizar fórmulas o formularios. Se ha usado CPA (`inversión publicitaria / conversiones`) como contraste interno, sin ruta ni UI pública.
+ROAS aportó el primer flujo completo, pero una sola calculadora no justificaba generalizar fórmulas o formularios. CPA (`inversión publicitaria / conversiones`) se usó primero como contraste interno y Phase 5 permite revisar la decisión con dos interfaces públicas reales.
 
 ## Auditoría de ROAS
 
@@ -21,7 +21,7 @@ ROAS aporta el primer flujo completo, pero una sola calculadora no justifica gen
 - Separar errores de parsing por la API del parser y distinguir `validation` de `domain` mediante un discriminante `kind` en los errores de cada fórmula. No se usan excepciones para flujo normal.
 - Mantener el parser `es-ES` neutral a moneda y fórmula.
 - Consolidar los formateadores generales de presentación `es-ES`; el formato `4,00x` continúa en ROAS porque expresa una decisión de esa métrica.
-- Mantener los mensajes de formulario y el control de foco dentro del cliente ROAS hasta comparar una segunda UI real.
+- Mantener los mensajes de formulario y el control de foco dentro de cada cliente de calculadora.
 - Mantener `Field`, `Button` y `Metric` como primitivas de interfaz, no como generadores de calculadoras.
 - No compartir fixtures: las tablas de casos actuales ya son breves y expresan mejor las reglas de cada dominio.
 
@@ -31,4 +31,10 @@ No se introducen motores, factories, definiciones de fórmula, formularios confi
 
 ## Consecuencias
 
-MarketingCalc comparte infraestructura, no fórmulas. CPA demuestra que el resultado tipado, el parsing y parte del formato se reutilizan sin obligar a unificar reglas distintas. Esta decisión se revisará después de implementar una segunda interfaz pública y observar duplicación real en submit, errores y layout.
+MarketingCalc comparte infraestructura, no fórmulas. CPA demuestra que el resultado tipado, el parsing y las primitivas visuales se reutilizan sin obligar a unificar reglas distintas.
+
+## Revisión después de la segunda interfaz pública
+
+ROAS y CPA repiten una estructura visible: dos campos, submit explícito, parseo, mapeo de errores, foco al primer campo inválido y panel de resultado. Sin embargo, sus reglas de cero, nombres, ayudas, errores e interpretación de la métrica no son equivalentes; ROAS añade además una equivalencia porcentual y CPA un formato monetario fijo.
+
+No se extrae un hook, formulario o adaptador común en Phase 5. La duplicación es clara en parte de la mecánica, pero modelarla exigiría configuración y contratos adicionales, por lo que no se cumplen todavía las tres condiciones de extracción: duplicación sustancial, semántica compartida y reducción de complejidad total. Se conserva local para poder comparar una tercera herramienta real antes de reconsiderarla.

@@ -35,6 +35,12 @@ export function validateCpaInput(input: CpaInput): CpaValidationError[] {
       field: "conversions",
       kind: "validation",
     });
+  } else if (!Number.isInteger(input.conversions)) {
+    errors.push({
+      code: "CONVERSIONS_NOT_INTEGER",
+      field: "conversions",
+      kind: "validation",
+    });
   }
 
   return errors;

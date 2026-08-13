@@ -109,7 +109,8 @@ export default function RoasCalculatorPage() {
               El ROAS compara ingresos atribuibles e inversión publicitaria. El
               ROI evalúa el retorno respecto al coste y suele incorporar beneficio
               y otros gastos. Por eso no deben utilizarse como si fueran la misma
-              métrica.
+              métrica. Si quieres medir el coste medio de cada acción conseguida,
+              utiliza la <Link href="/es/cpa-calculator">calculadora CPA</Link>.
             </p>
           </section>
 

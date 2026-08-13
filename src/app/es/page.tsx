@@ -27,18 +27,38 @@ export default function SpanishHomePage() {
       >
         <div className="site-container">
           <div className="available-tools__heading reading-width">
-            <p className="eyebrow">Primera herramienta disponible</p>
-            <h2 id="tools-title">Calculadora ROAS</h2>
+            <p className="eyebrow">Calculadoras gratuitas</p>
+            <h2 id="tools-title">Herramientas disponibles</h2>
             <p>
-              Relaciona ingresos atribuibles e inversión publicitaria para saber
-              cuántos euros genera cada euro invertido.
+              Calcula dos métricas esenciales de campaña con fórmulas transparentes
+              y resultados fáciles de interpretar.
             </p>
           </div>
 
-          <Link className="tool-link" href="/es/roas-calculator">
-            <span>Calcular ROAS</span>
-            <span aria-hidden="true">→</span>
-          </Link>
+          <div className="tool-list">
+            <article className="tool-card">
+              <h3>Calculadora ROAS</h3>
+              <p>
+                Relaciona ingresos atribuibles e inversión publicitaria para saber
+                cuántos euros genera cada euro invertido.
+              </p>
+              <Link className="tool-link" href="/es/roas-calculator">
+                <span>Calcular ROAS</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+            <article className="tool-card">
+              <h3>Calculadora CPA</h3>
+              <p>
+                Divide la inversión publicitaria entre las conversiones para
+                conocer el coste medio de cada acción objetivo.
+              </p>
+              <Link className="tool-link" href="/es/cpa-calculator">
+                <span>Calcular CPA</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+          </div>
         </div>
       </section>
     </main>

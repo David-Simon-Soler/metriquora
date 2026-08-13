@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { calculateCpa } from "@/domain/cpa/calculate";
 
-describe("calculateCpa architecture prototype", () => {
+describe("calculateCpa", () => {
   it.each([
     {
       input: { adSpend: 1_000, conversions: 20 },
@@ -15,9 +15,9 @@ describe("calculateCpa architecture prototype", () => {
       value: 0,
     },
     {
-      input: { adSpend: 12.5, conversions: 2.5 },
-      name: "preserves decimal precision",
-      value: 5,
+      input: { adSpend: 12.5, conversions: 5 },
+      name: "preserves decimal precision in ad spend",
+      value: 2.5,
     },
     {
       input: { adSpend: 1_000_000_000_000, conversions: 20_000_000 },
@@ -37,6 +37,12 @@ describe("calculateCpa architecture prototype", () => {
       field: "conversions",
       input: { adSpend: 1_000, conversions: 0 },
       name: "rejects zero conversions",
+    },
+    {
+      code: "CONVERSIONS_NOT_INTEGER",
+      field: "conversions",
+      input: { adSpend: 1_000, conversions: 2.5 },
+      name: "rejects fractional conversions",
     },
     {
       code: "AD_SPEND_NEGATIVE",
@@ -71,20 +77,6 @@ describe("calculateCpa architecture prototype", () => {
   ])("$name", ({ code, field, input }) => {
     expect(calculateCpa(input)).toEqual({
       errors: [{ code, field, kind: "validation" }],
-      ok: false,
-    });
-  });
-
-  it("rejects a non-finite result caused by numeric overflow", () => {
-    expect(
-      calculateCpa({
-        adSpend: Number.MAX_VALUE,
-        conversions: Number.MIN_VALUE,
-      }),
-    ).toEqual({
-      errors: [
-        { code: "RESULT_NOT_FINITE", field: "form", kind: "domain" },
-      ],
       ok: false,
     });
   });

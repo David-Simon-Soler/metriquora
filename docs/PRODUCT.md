@@ -61,7 +61,7 @@ No se presupone conocimiento financiero avanzado. La interfaz debe servir tanto 
 | --- | --- | --- |
 | ROAS Calculator | Relacionar ingresos atribuibles y gasto publicitario | MVP, primera herramienta |
 | ROI Calculator | Medir retorno sobre la inversión total | Alta |
-| CPA Calculator | Obtener coste por adquisición/acción | Alta |
+| CPA Calculator | Obtener el coste por conversión | Publicada, segunda herramienta |
 | CPC Calculator | Obtener coste por clic | Alta |
 | CPM Calculator | Obtener coste por mil impresiones | Media |
 | CTR Calculator | Medir proporción de clics | Alta |
@@ -157,9 +157,15 @@ Resueltas para el MVP:
 
 1. Idioma inicial español y mercado inicial España, con rutas localizadas desde el principio.
 2. EUR como moneda inicial de presentación, sin acoplarla a las fórmulas.
-3. Una única calculadora ROAS completa para validar el patrón de calidad.
+3. ROAS y CPA como primeras calculadoras completas para validar el patrón de calidad y expansión.
+
+### Definición editorial de CPA
+
+MarketingCalc interpreta inicialmente CPA (*Cost per Acquisition* o *Cost per Action*) como **coste por conversión**: inversión publicitaria dividida entre las acciones objetivo conseguidas. Una conversión es el evento discreto definido para la campaña, por ejemplo una compra, lead, registro, reserva, descarga u otra acción objetivo. Por ello, la entrada de conversiones admite solo enteros no negativos; para calcular el CPA necesita ser mayor que cero.
+
+CPA no equivale a CAC. CPA mide el coste publicitario de una acción concreta; CAC mide el coste total de adquirir específicamente un cliente y puede incluir costes adicionales a la publicidad. CAC permanece como una métrica futura separada.
 
 Continúan pendientes:
 
-1. Definición exacta de «conversión», «adquisición», «coste» y atribución en cada herramienta.
+1. Definición exacta de «adquisición», «coste» y atribución en cada herramienta futura.
 2. Política futura de privacidad y analytics antes de registrar eventos de uso.

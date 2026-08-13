@@ -285,6 +285,31 @@ h3 {
   color: var(--foreground-muted);
 }
 
+.tool-list {
+  display: grid;
+  max-width: var(--tool-max);
+  gap: var(--space-5);
+}
+
+.tool-card {
+  display: grid;
+  padding: var(--space-6);
+  align-content: start;
+  gap: var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.tool-card p {
+  margin: 0;
+  color: var(--foreground-muted);
+}
+
+.tool-card .tool-link {
+  margin-top: var(--space-2);
+}
+
 .tool-link {
   display: inline-flex;
   min-height: var(--control-min-height);
@@ -707,6 +732,12 @@ h3 {
   .calculator-result {
     border-top: 0;
     border-inline-start: var(--border-width) solid var(--border);
+  }
+}
+
+@media (min-width: 48rem) {
+  .tool-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

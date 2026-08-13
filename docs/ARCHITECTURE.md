@@ -2,7 +2,7 @@
 
 ## Estado de este documento
 
-La arquitectura base está implementada. ROAS valida la separación entre página de servidor, isla interactiva, parseo, dominio y formato. El prototipo interno de CPA confirma el límite de Phase 4: MarketingCalc comparte infraestructura, no fórmulas.
+La arquitectura base está implementada. ROAS y CPA validan la separación entre páginas de servidor, islas interactivas, parseo, dominio y formato. Phase 5 confirma que MarketingCalc comparte infraestructura, no fórmulas ni formularios configurados.
 
 ## Objetivos arquitectónicos
 
@@ -55,6 +55,8 @@ src/
     layout.tsx
     page.tsx
     es/
+      cpa-calculator/
+        page.tsx
       roas-calculator/
         page.tsx
     sitemap.ts
@@ -66,7 +68,7 @@ src/
   domain/
     shared/
       calculation-result.ts # envoltorio tipado mínimo de éxito/error
-    cpa/                # contraste de dominio; sin ruta ni UI pública
+    cpa/                # dominio puro de la calculadora CPA pública
       calculate.ts
       validation.ts
       types.ts
@@ -91,7 +93,7 @@ docs/
 public/
 ```
 
-Se evitan capas vacías y abstracciones anticipadas. La página ROAS es un Server Component y solo `RoasCalculator` cruza el límite de cliente. CPA no se importa desde `src/app` ni desde componentes y, por tanto, no forma parte del producto público o del bundle cliente.
+Se evitan capas vacías y abstracciones anticipadas. Las páginas ROAS y CPA son Server Components; solo `RoasCalculator` y `CpaCalculator` cruzan por separado el límite de cliente. Cada ruta incluye únicamente la isla interactiva de su propia herramienta.
 
 ## Separación entre UI y dominio
 

@@ -14,6 +14,7 @@ export type CpaValidationErrorCode =
   | "AD_SPEND_NOT_FINITE"
   | "CONVERSIONS_NEGATIVE"
   | "CONVERSIONS_NOT_FINITE"
+  | "CONVERSIONS_NOT_INTEGER"
   | "CONVERSIONS_ZERO";
 
 export type CpaValidationError = {
