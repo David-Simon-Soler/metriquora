@@ -1,0 +1,52 @@
+"use client";
+
+import type { FormEvent } from "react";
+import { useRef, useState } from "react";
+
+import { useCalculatorState } from "@/components/calculator/use-calculator-state";
+import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { Metric } from "@/components/ui/metric";
+import { calculateCtr } from "@/domain/ctr/calculate";
+import type { CtrError } from "@/domain/ctr/types";
+import { formatFixedPercentage } from "@/lib/format/es-format";
+import { parseEsNumber } from "@/lib/parsing/parse-es-number";
+
+type FormField = "clicks" | "impressions";
+type FormErrors = Partial<Record<FormField, string>>;
+
+function message(error: CtrError): string {
+  switch (error.code) {
+    case "CLICKS_EXCEED_IMPRESSIONS": return "Los clics no pueden superar las impresiones.";
+    case "CLICKS_NEGATIVE": return "Los clics no pueden ser negativos.";
+    case "IMPRESSIONS_NEGATIVE": return "Las impresiones no pueden ser negativas.";
+    case "IMPRESSIONS_ZERO": return "Introduce un número de impresiones mayor que 0.";
+    case "CLICKS_NOT_INTEGER": return "Los clics deben ser un número entero.";
+    case "IMPRESSIONS_NOT_INTEGER": return "Las impresiones deben ser un número entero.";
+    case "CLICKS_NOT_FINITE": case "IMPRESSIONS_NOT_FINITE": return "Introduce un número entero válido.";
+    case "RESULT_NOT_FINITE": return "No se puede calcular el CTR con estos datos.";
+  }
+}
+
+export function CtrCalculator() {
+  const [clicks, setClicks] = useState(""); const [impressions, setImpressions] = useState("");
+  const state = useCalculatorState<FormField, number>();
+  const clicksRef = useRef<HTMLInputElement>(null); const impressionsRef = useRef<HTMLInputElement>(null);
+  function focus(field: FormField) { requestAnimationFrame(() => (field === "clicks" ? clicksRef.current : impressionsRef.current)?.focus()); }
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); const clickValue = parseEsNumber(clicks); const impressionValue = parseEsNumber(impressions); const errors: FormErrors = {};
+    if (!clickValue.ok) errors.clicks = clickValue.error === "EMPTY" ? "Introduce el número de clics." : "Introduce un número entero válido.";
+    if (!impressionValue.ok) errors.impressions = impressionValue.error === "EMPTY" ? "Introduce el número de impresiones." : "Introduce un número entero válido.";
+    if (!clickValue.ok || !impressionValue.ok) { state.showErrors(errors); focus(!clickValue.ok ? "clicks" : "impressions"); return; }
+    const result = calculateCtr({ clicks: clickValue.value, impressions: impressionValue.value });
+    if (!result.ok) { const fieldErrors: FormErrors = {}; let formError: string | undefined; for (const error of result.errors) { if (error.field === "form") formError = message(error); else fieldErrors[error.field] = message(error); } state.showErrors(fieldErrors, formError); if (fieldErrors.clicks || fieldErrors.impressions) focus(fieldErrors.clicks ? "clicks" : "impressions"); return; }
+    state.showResult(result.value.rate);
+  }
+  return <div className="calculator-shell">
+    <form className="calculator-form" noValidate onSubmit={submit}><div className="panel-heading"><p className="type-label">Datos de campaña</p><h2>Introduce tus datos</h2></div><div className="field-stack">
+      <Field autoComplete="off" error={state.errors.clicks} helperText="Número entero de clics obtenidos." id="ctr-clicks" inputMode="numeric" label="Clics" name="clicks" onChange={(e) => { setClicks(e.target.value); state.clearFieldError("clicks"); state.resetResult(); }} ref={clicksRef} spellCheck={false} type="text" value={clicks} />
+      <Field autoComplete="off" error={state.errors.impressions} helperText="Debe ser igual o mayor que el número de clics." id="ctr-impressions" inputMode="numeric" label="Impresiones" name="impressions" onChange={(e) => { setImpressions(e.target.value); state.clearFieldError("impressions"); state.resetResult(); }} ref={impressionsRef} spellCheck={false} type="text" value={impressions} />
+    </div><Button type="submit">Calcular CTR</Button></form>
+    <section className="calculator-result" aria-labelledby="ctr-result-title"><p className="type-label" id="ctr-result-title">Resultado</p>{state.result === undefined ? <div className="calculator-result__empty" role={state.formError ? "alert" : "status"}><p>{state.formError ?? "Introduce clics e impresiones y pulsa «Calcular CTR»."}</p>{Object.keys(state.errors).length ? <p>Revisa los campos indicados para continuar.</p> : null}</div> : <div className="calculator-result__value"><Metric description={`El ${formatFixedPercentage(state.result)} de las impresiones generaron un clic.`} id="ctr-result" label="CTR" value={formatFixedPercentage(state.result)} /></div>}<p className="result-note">CTR = clics ÷ impresiones. El dominio conserva el resultado como fracción.</p></section>
+  </div>;
+}

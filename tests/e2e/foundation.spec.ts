@@ -12,7 +12,7 @@ test("redirects the root route to the Spanish landing page", async ({ page }) =>
   ).toBeVisible();
 });
 
-test("renders the semantic shell and links to both calculators", async ({ page }) => {
+test("renders the semantic shell and links to all calculators", async ({ page }) => {
   const browserErrors: string[] = [];
 
   page.on("console", (message) => {
@@ -31,5 +31,13 @@ test("renders the semantic shell and links to both calculators", async ({ page }
   await expect(
     page.getByRole("link", { name: "Calcular CPA" }),
   ).toHaveAttribute("href", "/es/cpa-calculator");
+  for (const [name, href] of [
+    ["Calcular CPC", "/es/cpc-calculator"],
+    ["Calcular CPM", "/es/cpm-calculator"],
+    ["Calcular CTR", "/es/ctr-calculator"],
+    ["Calcular tasa de conversión", "/es/conversion-rate-calculator"],
+  ]) {
+    await expect(page.getByRole("link", { name })).toHaveAttribute("href", href);
+  }
   expect(browserErrors).toEqual([]);
 });

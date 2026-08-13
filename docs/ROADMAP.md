@@ -120,29 +120,46 @@
 - no existe un motor dinámico más complejo que las fórmulas;
 - dominio continúa sin imports de React/Next.
 
-## Phase 5 — Calculator Expansion
+## Phase 5 — CPA Calculator
 
-**Objetivo:** ampliar el catálogo con calidad uniforme y aprendizaje incremental.
+**Objetivo:** publicar CPA como segunda herramienta y contrastar la arquitectura con una segunda UI real.
 
 **Entregables:**
 
-- lote priorizado de CPA, CPC, CTR, Conversion Rate y/o Break-even ROAS;
-- páginas completas, lógica probada y contenido original;
-- índice de calculadoras y navegación por relaciones;
-- registro declarativo solo si ya reduce duplicación;
-- sitemap actualizado con herramientas publicadas.
+- dominio CPA público, formulario y contenido original;
+- definición editorial de conversión y diferencia frente a CAC;
+- enlace contextual con ROAS y portada con dos herramientas;
+- revisión documentada de duplicación entre dos UIs.
 
-**Dependencias:** motor compartido; research de intención; capacidad editorial y de revisión.
+**Dependencias:** fundamentos compartidos de Phase 4; definición editorial y revisión.
 
 **Criterios de finalización:**
 
-- cada URL aporta una tarea diferenciada;
-- todas las fórmulas tienen definición, límites, referencias cuando proceda y tests;
-- internal linking y sitemap no incluyen páginas incompletas;
-- accesibilidad y rendimiento se mantienen en todo el lote;
-- no hay canibalización evidente entre páginas.
+- CPA tiene fórmula, límites, ejemplo y tests;
+- CPA se distingue correctamente de CAC;
+- ROAS y CPA conservan accesibilidad y rendimiento;
+- la auditoría no introduce un formulario o motor genérico prematuro.
 
-## Phase 6 — Campaign Profitability Simulator
+## Phase 6 — Campaign Metrics Expansion
+
+**Objetivo:** ampliar el catálogo a seis herramientas públicas con CPC, CPM, CTR y tasa de conversión.
+
+**Entregables:**
+
+- cuatro dominios explícitos con unidades e invariantes documentadas;
+- cuatro páginas completas, metadata, contenido y `WebApplication`;
+- portada organizada por rentabilidad, coste/tráfico y conversión;
+- auditoría de duplicación con seis interfaces reales;
+- tests unitarios y E2E por herramienta.
+
+**Criterios de finalización:**
+
+- porcentajes permanecen fraccionales en dominio y no superan el 100 %;
+- todos los conteos de eventos son enteros y los denominadores son positivos;
+- las seis rutas públicas mantienen accesibilidad, rendimiento y contenido singular;
+- no existe motor, registry, factory ni formulario gobernado por schema.
+
+## Phase 7 — Campaign Profitability Simulator
 
 **Objetivo:** construir el producto diferencial que conecta adquisición, conversión, margen y beneficio.
 
@@ -168,7 +185,7 @@
 
 Comparación de escenarios, sensibilidad y recomendaciones pueden convertirse en subfases posteriores; no son requisito del primer simulador.
 
-## Phase 7 — SEO & Content
+## Phase 8 — SEO & Content
 
 **Objetivo:** reforzar descubrimiento, comprensión y autoridad sin convertir el sitio en contenido masivo.
 
@@ -191,7 +208,7 @@ Comparación de escenarios, sensibilidad y recomendaciones pueden convertirse en
 - schema refleja contenido visible y supera validación;
 - existe responsable/proceso de actualización.
 
-## Phase 8 — Analytics
+## Phase 9 — Analytics
 
 **Objetivo:** medir uso y adquisición con minimización de datos para guiar producto y crecimiento.
 
@@ -214,7 +231,7 @@ Comparación de escenarios, sensibilidad y recomendaciones pueden convertirse en
 - métricas se validan en entorno controlado;
 - scripts no degradan de forma material los Core Web Vitals.
 
-## Phase 9 — AdSense Readiness
+## Phase 10 — AdSense Readiness
 
 **Objetivo:** preparar elegibilidad y layout publicitario sin activar anuncios ni perjudicar la herramienta.
 
@@ -236,7 +253,7 @@ Comparación de escenarios, sensibilidad y recomendaciones pueden convertirse en
 - privacidad/consentimiento están resueltos;
 - existe aprobación explícita separada antes de integrar AdSense.
 
-## Phase 10 — Launch
+## Phase 11 — Launch
 
 **Objetivo:** lanzar de forma controlada un producto observable, rastreable y recuperable.
 
@@ -259,7 +276,7 @@ Comparación de escenarios, sensibilidad y recomendaciones pueden convertirse en
 - rollback está probado o documentado;
 - primera revisión post-lanzamiento está calendarizada por el equipo.
 
-## Phase 11 — Iteration & Growth
+## Phase 12 — Iteration & Growth
 
 **Objetivo:** mejorar utilidad, alcance y sostenibilidad con evidencia real.
 

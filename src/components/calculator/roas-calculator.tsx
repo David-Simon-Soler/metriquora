@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Metric } from "@/components/ui/metric";
+import { useCalculatorState } from "@/components/calculator/use-calculator-state";
 import { calculateRoas } from "@/domain/roas/calculate";
 import type { RoasError } from "@/domain/roas/types";
 import { formatEuroAmount, formatPercentage } from "@/lib/format/es-format";
@@ -44,24 +45,17 @@ function calculationErrorMessage(error: RoasError): string {
 export function RoasCalculator() {
   const [adSpend, setAdSpend] = useState("");
   const [revenue, setRevenue] = useState("");
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [formError, setFormError] = useState<string>();
-  const [ratio, setRatio] = useState<number>();
+  const {
+    clearFieldError,
+    errors,
+    formError,
+    resetResult,
+    result: ratio,
+    showErrors,
+    showResult,
+  } = useCalculatorState<FormField, number>();
   const adSpendRef = useRef<HTMLInputElement>(null);
   const revenueRef = useRef<HTMLInputElement>(null);
-
-  function resetResult() {
-    setRatio(undefined);
-    setFormError(undefined);
-  }
-
-  function clearFieldError(field: FormField) {
-    setErrors((current) => {
-      const next = { ...current };
-      delete next[field];
-      return next;
-    });
-  }
 
   function focusFirstInvalidField(field: FormField) {
     requestAnimationFrame(() => {
@@ -92,9 +86,7 @@ export function RoasCalculator() {
     }
 
     if (!parsedAdSpend.ok || !parsedRevenue.ok) {
-      setErrors(parsingErrors);
-      setFormError(undefined);
-      setRatio(undefined);
+      showErrors(parsingErrors);
       focusFirstInvalidField(!parsedAdSpend.ok ? "adSpend" : "revenue");
       return;
     }
@@ -116,9 +108,7 @@ export function RoasCalculator() {
         }
       }
 
-      setErrors(domainErrors);
-      setFormError(nextFormError);
-      setRatio(undefined);
+      showErrors(domainErrors, nextFormError);
 
       if (domainErrors.adSpend || domainErrors.revenue) {
         const firstInvalidField = domainErrors.adSpend ? "adSpend" : "revenue";
@@ -127,9 +117,7 @@ export function RoasCalculator() {
       return;
     }
 
-    setErrors({});
-    setFormError(undefined);
-    setRatio(calculation.value.ratio);
+    showResult(calculation.value.ratio);
   }
 
   return (

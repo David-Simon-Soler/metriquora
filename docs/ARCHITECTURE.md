@@ -2,7 +2,7 @@
 
 ## Estado de este documento
 
-La arquitectura base está implementada. ROAS y CPA validan la separación entre páginas de servidor, islas interactivas, parseo, dominio y formato. Phase 5 confirma que MarketingCalc comparte infraestructura, no fórmulas ni formularios configurados.
+La arquitectura base está implementada con seis calculadoras públicas. Cada una conserva página de servidor, isla interactiva, parseo, dominio y formato. Phase 6 confirma que MarketingCalc comparte infraestructura y estado mecánico, no fórmulas ni formularios configurados.
 
 ## Objetivos arquitectónicos
 
@@ -57,6 +57,10 @@ src/
     es/
       cpa-calculator/
         page.tsx
+      cpc-calculator/
+      cpm-calculator/
+      ctr-calculator/
+      conversion-rate-calculator/
       roas-calculator/
         page.tsx
     sitemap.ts
@@ -72,6 +76,10 @@ src/
       calculate.ts
       validation.ts
       types.ts
+    cpc/                # dominios equivalentes, explícitos por métrica
+    cpm/
+    ctr/
+    conversion-rate/
     roas/
       calculate.ts       # función pura
       validation.ts      # precondiciones de dominio
@@ -93,7 +101,7 @@ docs/
 public/
 ```
 
-Se evitan capas vacías y abstracciones anticipadas. Las páginas ROAS y CPA son Server Components; solo `RoasCalculator` y `CpaCalculator` cruzan por separado el límite de cliente. Cada ruta incluye únicamente la isla interactiva de su propia herramienta.
+Se evitan capas vacías y abstracciones anticipadas. Las seis páginas son Server Components; únicamente su formulario cruza por separado el límite de cliente. Cada ruta incluye la isla interactiva de su herramienta. `useCalculatorState` comparte solo las transiciones mecánicas de error y resultado observadas en seis UIs; parsing, foco, mensajes, campos y dominio permanecen explícitos.
 
 ## Separación entre UI y dominio
 
@@ -234,7 +242,7 @@ El lanzamiento inicial usa español para España y rutas con prefijo (`/es/...`)
 
 ## Observabilidad y analytics futuros
 
-Se definirá una interfaz pequeña para eventos (`calculator_viewed`, `calculation_completed`, `validation_error`, `related_tool_clicked`) y se implementará el proveedor detrás de ella. Los eventos incluirán identificador de herramienta y contexto técnico, no valores financieros introducidos. Esquema, consentimiento, retención y proveedor se decidirán en Phase 8.
+Se definirá una interfaz pequeña para eventos (`calculator_viewed`, `calculation_completed`, `validation_error`, `related_tool_clicked`) y se implementará el proveedor detrás de ella. Los eventos incluirán identificador de herramienta y contexto técnico, no valores financieros introducidos. Esquema, consentimiento, retención y proveedor se decidirán en la fase de Analytics.
 
 ## Decisiones técnicas importantes
 

@@ -38,3 +38,9 @@ MarketingCalc comparte infraestructura, no fórmulas. CPA demuestra que el resul
 ROAS y CPA repiten una estructura visible: dos campos, submit explícito, parseo, mapeo de errores, foco al primer campo inválido y panel de resultado. Sin embargo, sus reglas de cero, nombres, ayudas, errores e interpretación de la métrica no son equivalentes; ROAS añade además una equivalencia porcentual y CPA un formato monetario fijo.
 
 No se extrae un hook, formulario o adaptador común en Phase 5. La duplicación es clara en parte de la mecánica, pero modelarla exigiría configuración y contratos adicionales, por lo que no se cumplen todavía las tres condiciones de extracción: duplicación sustancial, semántica compartida y reducción de complejidad total. Se conserva local para poder comparar una tercera herramienta real antes de reconsiderarla.
+
+## Revisión con seis interfaces públicas
+
+Phase 6 confirma en al menos tres herramientas que limpiar el error de un campo, invalidar el resultado al editar y alternar entre errores y resultado son transiciones de estado con la misma semántica. Se extraen en `useCalculatorState<TField, TValue>`, un hook pequeño que no conoce campos, fórmulas, parsing, mensajes ni orden de foco.
+
+Se rechaza extraer el submit completo, el mapeo de errores o el foco: aunque su forma se repite, dependen del orden y de invariantes propias de cada dominio. También se rechazan páginas, metadata, formularios y fórmulas configurables. El formatter EUR fijo pasa a infraestructura compartida porque CPA, CPC y CPM presentan exactamente la misma unidad y precisión.

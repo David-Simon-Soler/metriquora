@@ -127,8 +127,9 @@ export default function CpaCalculatorPage() {
               Un CPA menor implica menos inversión media por conversión, pero no
               determina por sí solo si una campaña es rentable. El CPA aceptable
               depende del margen, el ticket, el valor de vida del cliente y el
-              objetivo. Para analizar los ingresos generados por la inversión,
-              puedes usar la{" "}
+              objetivo. Para observar qué parte de los clics convierte, consulta
+              la <Link href="/es/conversion-rate-calculator">tasa de conversión</Link>.
+              Para analizar los ingresos generados por la inversión, puedes usar la{" "}
               <Link href="/es/roas-calculator">calculadora ROAS</Link>.
             </p>
           </section>

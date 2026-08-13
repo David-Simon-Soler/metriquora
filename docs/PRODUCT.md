@@ -62,10 +62,10 @@ No se presupone conocimiento financiero avanzado. La interfaz debe servir tanto 
 | ROAS Calculator | Relacionar ingresos atribuibles y gasto publicitario | MVP, primera herramienta |
 | ROI Calculator | Medir retorno sobre la inversión total | Alta |
 | CPA Calculator | Obtener el coste por conversión | Publicada, segunda herramienta |
-| CPC Calculator | Obtener coste por clic | Alta |
-| CPM Calculator | Obtener coste por mil impresiones | Media |
-| CTR Calculator | Medir proporción de clics | Alta |
-| Conversion Rate Calculator | Medir proporción de conversiones | Alta |
+| CPC Calculator | Obtener coste por clic | Publicada |
+| CPM Calculator | Obtener coste por mil impresiones | Publicada |
+| CTR Calculator | Medir proporción de clics | Publicada |
+| Conversion Rate Calculator | Medir proporción de conversiones sobre clics | Publicada |
 | CAC Calculator | Calcular coste de adquisición de cliente | Alta |
 | LTV Calculator | Estimar valor de vida del cliente con supuestos explícitos | Media |
 | LTV:CAC Calculator | Evaluar relación entre valor y adquisición | Media |
@@ -164,6 +164,17 @@ Resueltas para el MVP:
 MarketingCalc interpreta inicialmente CPA (*Cost per Acquisition* o *Cost per Action*) como **coste por conversión**: inversión publicitaria dividida entre las acciones objetivo conseguidas. Una conversión es el evento discreto definido para la campaña, por ejemplo una compra, lead, registro, reserva, descarga u otra acción objetivo. Por ello, la entrada de conversiones admite solo enteros no negativos; para calcular el CPA necesita ser mayor que cero.
 
 CPA no equivale a CAC. CPA mide el coste publicitario de una acción concreta; CAC mide el coste total de adquirir específicamente un cliente y puede incluir costes adicionales a la publicidad. CAC permanece como una métrica futura separada.
+
+### Definiciones de métricas de campaña — Phase 6
+
+| Métrica | Inputs y unidades | Fórmula / output interno | Unidad de presentación | Restricciones e invariantes |
+| --- | --- | --- | --- | --- |
+| CPC | inversión publicitaria (importe) y clics (eventos) | `adSpend / clicks` | EUR por clic | inversión finita `>= 0`; clics enteros y `> 0` |
+| CPM | inversión publicitaria (importe) e impresiones (eventos) | `(adSpend / impressions) * 1000` | EUR por 1.000 impresiones | inversión finita `>= 0`; impresiones enteras y `> 0` |
+| CTR | clics e impresiones (eventos) | `clicks / impressions`, fracción | porcentaje de impresiones con clic | ambos enteros; clics `>= 0`; impresiones `> 0`; `clicks <= impressions` |
+| Tasa de conversión | conversiones y clics (eventos) | `conversions / clicks`, fracción | porcentaje de clics convertidos | ambos enteros; conversiones `>= 0`; clics `> 0`; `conversions <= clicks` |
+
+Todos los conteos representan eventos discretos y, por tanto, admiten únicamente enteros no negativos. Los denominadores deben ser mayores que cero. El dominio conserva precisión completa; EUR y porcentajes con dos decimales se aplican solo en presentación. En esta primera definición, la tasa de conversión utiliza clics como denominador de campaña de forma explícita, aunque otros contextos puedan utilizar sesiones o usuarios.
 
 Continúan pendientes:
 

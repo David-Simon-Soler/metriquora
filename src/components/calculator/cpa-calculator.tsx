@@ -6,9 +6,10 @@ import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Metric } from "@/components/ui/metric";
+import { useCalculatorState } from "@/components/calculator/use-calculator-state";
 import { calculateCpa } from "@/domain/cpa/calculate";
 import type { CpaError } from "@/domain/cpa/types";
-import { formatCpaAmount } from "@/lib/format/cpa-format";
+import { formatFixedEuroAmount } from "@/lib/format/es-format";
 import { parseEsNumber } from "@/lib/parsing/parse-es-number";
 
 type FormField = "adSpend" | "conversions";
@@ -48,24 +49,17 @@ function calculationErrorMessage(error: CpaError): string {
 export function CpaCalculator() {
   const [adSpend, setAdSpend] = useState("");
   const [conversions, setConversions] = useState("");
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [formError, setFormError] = useState<string>();
-  const [costPerAcquisition, setCostPerAcquisition] = useState<number>();
+  const {
+    clearFieldError,
+    errors,
+    formError,
+    resetResult,
+    result: costPerAcquisition,
+    showErrors,
+    showResult,
+  } = useCalculatorState<FormField, number>();
   const adSpendRef = useRef<HTMLInputElement>(null);
   const conversionsRef = useRef<HTMLInputElement>(null);
-
-  function resetResult() {
-    setCostPerAcquisition(undefined);
-    setFormError(undefined);
-  }
-
-  function clearFieldError(field: FormField) {
-    setErrors((current) => {
-      const next = { ...current };
-      delete next[field];
-      return next;
-    });
-  }
 
   function focusFirstInvalidField(field: FormField) {
     requestAnimationFrame(() => {
@@ -97,9 +91,7 @@ export function CpaCalculator() {
     }
 
     if (!parsedAdSpend.ok || !parsedConversions.ok) {
-      setErrors(parsingErrors);
-      setFormError(undefined);
-      setCostPerAcquisition(undefined);
+      showErrors(parsingErrors);
       focusFirstInvalidField(!parsedAdSpend.ok ? "adSpend" : "conversions");
       return;
     }
@@ -121,9 +113,7 @@ export function CpaCalculator() {
         }
       }
 
-      setErrors(domainErrors);
-      setFormError(nextFormError);
-      setCostPerAcquisition(undefined);
+      showErrors(domainErrors, nextFormError);
 
       if (domainErrors.adSpend || domainErrors.conversions) {
         focusFirstInvalidField(
@@ -133,9 +123,7 @@ export function CpaCalculator() {
       return;
     }
 
-    setErrors({});
-    setFormError(undefined);
-    setCostPerAcquisition(calculation.value.costPerAcquisition);
+    showResult(calculation.value.costPerAcquisition);
   }
 
   return (
@@ -210,10 +198,10 @@ export function CpaCalculator() {
         ) : (
           <div className="calculator-result__value">
             <Metric
-              description={`Cada conversión te cuesta ${formatCpaAmount(costPerAcquisition)} de media.`}
+              description={`Cada conversión te cuesta ${formatFixedEuroAmount(costPerAcquisition)} de media.`}
               id="cpa-result"
               label="CPA"
-              value={formatCpaAmount(costPerAcquisition)}
+              value={formatFixedEuroAmount(costPerAcquisition)}
             />
           </div>
         )}
