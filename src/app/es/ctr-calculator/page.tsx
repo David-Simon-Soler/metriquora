@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CtrCalculator } from "@/components/calculator/ctr-calculator";
-import { socialImages } from "@/config/social-image";
+import { JsonLd } from "@/components/seo/json-ld";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { createToolStructuredData } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = { title: "Calculadora CTR: tasa de clics", description: "Calcula gratis el CTR con los clics y las impresiones de una campaña. Resultado porcentual e interpretación clara.", openGraph: { description: "Calcula qué porcentaje de impresiones generó un clic.", images: socialImages, locale: "es_ES", siteName: "Metriquora", title: "Calculadora CTR", type: "website" } };
-const structuredData = { "@context": "https://schema.org", "@type": "WebApplication", applicationCategory: "BusinessApplication", description: "Calculadora gratuita de tasa de clics.", isAccessibleForFree: true, name: "Calculadora CTR de Metriquora", offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, operatingSystem: "Cualquier navegador web moderno" };
+export const metadata = createPageMetadata({ description: "Calcula gratis el CTR con los clics y las impresiones de una campaña. Resultado porcentual e interpretación clara.", path: "/es/ctr-calculator", socialDescription: "Calcula qué porcentaje de impresiones generó un clic.", socialTitle: "Calculadora CTR", title: "Calculadora CTR: tasa de clics" });
+const structuredData = createToolStructuredData({ breadcrumbName: "Calculadora CTR", description: "Calculadora gratuita de tasa de clics.", name: "Calculadora CTR de Metriquora", path: "/es/ctr-calculator" });
 
 export default function CtrPage() {
   return <main className="calculator-page calculator-page--metric-focus"><article>
@@ -18,5 +19,5 @@ export default function CtrPage() {
       <section aria-labelledby="interpret-ctr"><p className="eyebrow">Interpretación</p><h2 id="interpret-ctr">Respuesta, no coste</h2><p>El CTR ayuda a observar la respuesta al anuncio, pero no indica el precio de la exposición ni del clic. Consulta la <Link href="/es/cpm-calculator">calculadora CPM</Link> y la <Link href="/es/cpc-calculator">calculadora CPC</Link> para esas preguntas.</p></section>
       <section aria-labelledby="faq-ctr"><p className="eyebrow">Preguntas frecuentes</p><h2 id="faq-ctr">Dudas habituales</h2><dl className="faq-list"><div><dt>¿Puede el CTR ser 100 %?</dt><dd>Sí, en el límite donde cada impresión registrada genera un clic.</dd></div><div><dt>¿Puede superar el 100 %?</dt><dd>No con esta definición: Metriquora rechaza más clics que impresiones.</dd></div></dl></section>
     </div>
-  </article><script dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} type="application/ld+json" /></main>;
+  </article><JsonLd data={structuredData} /></main>;
 }

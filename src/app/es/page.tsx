@@ -1,22 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
-import { socialImages } from "@/config/social-image";
+import { createPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
+  path: "/es",
   title: "Calculadoras de marketing gratuitas",
   description:
     "Calcula, analiza y entiende el rendimiento de tus campañas con siete herramientas gratuitas, fórmulas transparentes y resultados claros.",
-  openGraph: {
-    description:
-      "Calcula, analiza y entiende campañas con herramientas gratuitas, fórmulas transparentes y resultados claros.",
-    images: socialImages,
-    locale: "es_ES",
-    siteName: "Metriquora",
-    title: "Calculadoras de marketing gratuitas",
-    type: "website",
-  },
-};
+  socialDescription:
+    "Calcula, analiza y entiende campañas con herramientas gratuitas, fórmulas transparentes y resultados claros.",
+});
 
 const calculatorGroups = [
   {

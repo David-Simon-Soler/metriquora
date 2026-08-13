@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CpmCalculator } from "@/components/calculator/cpm-calculator";
-import { socialImages } from "@/config/social-image";
+import { JsonLd } from "@/components/seo/json-ld";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { createToolStructuredData } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = { title: "Calculadora CPM: coste por mil impresiones", description: "Calcula gratis el CPM de una campaña a partir de la inversión publicitaria y las impresiones.", openGraph: { description: "Calcula el coste medio de cada mil impresiones publicitarias.", images: socialImages, locale: "es_ES", siteName: "Metriquora", title: "Calculadora CPM", type: "website" } };
-const structuredData = { "@context": "https://schema.org", "@type": "WebApplication", applicationCategory: "BusinessApplication", description: "Calculadora gratuita de coste por mil impresiones.", isAccessibleForFree: true, name: "Calculadora CPM de Metriquora", offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, operatingSystem: "Cualquier navegador web moderno" };
+export const metadata = createPageMetadata({ description: "Calcula gratis el CPM de una campaña a partir de la inversión publicitaria y las impresiones.", path: "/es/cpm-calculator", socialDescription: "Calcula el coste medio de cada mil impresiones publicitarias.", socialTitle: "Calculadora CPM", title: "Calculadora CPM: coste por mil impresiones" });
+const structuredData = createToolStructuredData({ breadcrumbName: "Calculadora CPM", description: "Calculadora gratuita de coste por mil impresiones.", name: "Calculadora CPM de Metriquora", path: "/es/cpm-calculator" });
 
 export default function CpmPage() {
   return <main className="calculator-page calculator-page--metric-focus"><article>
@@ -18,5 +19,5 @@ export default function CpmPage() {
       <section aria-labelledby="interpret-cpm"><p className="eyebrow">Interpretación</p><h2 id="interpret-cpm">Del alcance a la respuesta</h2><p>El CPM describe coste de exposición, pero no indica cuántas impresiones provocaron clics. Para medir esa respuesta usa la <Link href="/es/ctr-calculator">calculadora CTR</Link>; para el coste de esos clics, la <Link href="/es/cpc-calculator">calculadora CPC</Link>.</p></section>
       <section aria-labelledby="faq-cpm"><p className="eyebrow">Preguntas frecuentes</p><h2 id="faq-cpm">Dudas habituales</h2><dl className="faq-list"><div><dt>¿Una impresión equivale a una persona?</dt><dd>No. Una persona puede recibir varias impresiones.</dd></div><div><dt>¿El CPM puede ser cero?</dt><dd>Sí, cuando existen impresiones medidas sin inversión publicitaria.</dd></div></dl></section>
     </div>
-  </article><script dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} type="application/ld+json" /></main>;
+  </article><JsonLd data={structuredData} /></main>;
 }

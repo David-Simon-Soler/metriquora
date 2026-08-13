@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ConversionRateCalculator } from "@/components/calculator/conversion-rate-calculator";
-import { socialImages } from "@/config/social-image";
+import { JsonLd } from "@/components/seo/json-ld";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { createToolStructuredData } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = { title: "Calculadora de tasa de conversión", description: "Calcula gratis qué porcentaje de los clics terminó en una conversión con una definición explícita para campañas.", openGraph: { description: "Calcula el porcentaje de clics que terminaron en una conversión.", images: socialImages, locale: "es_ES", siteName: "Metriquora", title: "Calculadora de tasa de conversión", type: "website" } };
-const structuredData = { "@context": "https://schema.org", "@type": "WebApplication", applicationCategory: "BusinessApplication", description: "Calculadora gratuita de tasa de conversión sobre clics.", isAccessibleForFree: true, name: "Calculadora de tasa de conversión de Metriquora", offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, operatingSystem: "Cualquier navegador web moderno" };
+export const metadata = createPageMetadata({ description: "Calcula gratis qué porcentaje de los clics terminó en una conversión con una definición explícita para campañas.", path: "/es/conversion-rate-calculator", socialDescription: "Calcula el porcentaje de clics que terminaron en una conversión.", title: "Calculadora de tasa de conversión" });
+const structuredData = createToolStructuredData({ breadcrumbName: "Tasa de conversión", description: "Calculadora gratuita de tasa de conversión sobre clics.", name: "Calculadora de tasa de conversión de Metriquora", path: "/es/conversion-rate-calculator" });
 
 export default function ConversionRatePage() {
   return <main className="calculator-page calculator-page--metric-focus"><article>
@@ -18,5 +19,5 @@ export default function ConversionRatePage() {
       <section aria-labelledby="denominator-rate"><p className="eyebrow">Definición explícita</p><h2 id="denominator-rate">Esta herramienta utiliza clics</h2><p>Otros análisis pueden usar sesiones o usuarios como denominador. Metriquora utiliza clics para mantener una definición coherente con campañas publicitarias. Para convertir ese rendimiento en coste consulta la <Link href="/es/cpa-calculator">calculadora CPA</Link>; para relacionarlo con ingresos, la <Link href="/es/roas-calculator">calculadora ROAS</Link>. Para combinar estas métricas con ticket y margen, prueba el <Link href="/es/campaign-profitability-simulator">simulador de rentabilidad</Link>.</p></section>
       <section aria-labelledby="faq-rate"><p className="eyebrow">Preguntas frecuentes</p><h2 id="faq-rate">Dudas habituales</h2><dl className="faq-list"><div><dt>¿Puede la tasa ser 0 %?</dt><dd>Sí, cuando hay clics pero ninguna conversión.</dd></div><div><dt>¿Una conversión siempre es una compra?</dt><dd>No. Puede ser cualquier acción objetivo definida y medida para la campaña.</dd></div></dl></section>
     </div>
-  </article><script dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} type="application/ld+json" /></main>;
+  </article><JsonLd data={structuredData} /></main>;
 }

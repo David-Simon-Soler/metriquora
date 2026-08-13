@@ -1,9 +1,21 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  CANONICAL_SITE_URL,
+  getAbsoluteUrl,
+  getCanonicalSiteUrl,
   normalizeSiteUrl,
   SiteUrlConfigurationError,
 } from "@/config/site-url";
+
+describe("canonical site URLs", () => {
+  it("uses metriquora.com when SITE_URL is not configured", () => {
+    expect(getCanonicalSiteUrl()).toBe(CANONICAL_SITE_URL);
+    expect(getAbsoluteUrl("/es/roas-calculator")).toBe(
+      "https://metriquora.com/es/roas-calculator",
+    );
+  });
+});
 
 describe("normalizeSiteUrl", () => {
   it.each([undefined, "", "   "])(

@@ -1,5 +1,7 @@
 type RuntimeEnvironment = "development" | "production" | "test";
 
+export const CANONICAL_SITE_URL = "https://metriquora.com";
+
 const LOCAL_HOSTNAMES = new Set([
   "127.0.0.1",
   "0.0.0.0",
@@ -63,4 +65,12 @@ export function normalizeSiteUrl(
 
 export function getSiteUrl(): string | null {
   return normalizeSiteUrl(process.env.SITE_URL);
+}
+
+export function getCanonicalSiteUrl(): string {
+  return getSiteUrl() ?? CANONICAL_SITE_URL;
+}
+
+export function getAbsoluteUrl(pathname: string): string {
+  return new URL(pathname, `${getCanonicalSiteUrl()}/`).toString();
 }

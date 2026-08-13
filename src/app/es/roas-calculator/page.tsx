@@ -1,39 +1,27 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { RoasCalculator } from "@/components/calculator/roas-calculator";
-import { socialImages } from "@/config/social-image";
+import { JsonLd } from "@/components/seo/json-ld";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { createToolStructuredData } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
+  path: "/es/roas-calculator",
   title: "Calculadora ROAS: retorno de la inversión publicitaria",
   description:
     "Calcula gratis el ROAS de una campaña con la inversión publicitaria y los ingresos atribuibles. Fórmula transparente y resultado fácil de interpretar.",
-  openGraph: {
-    description:
-      "Calcula el retorno de tu inversión publicitaria con una fórmula transparente y un resultado fácil de interpretar.",
-    images: socialImages,
-    locale: "es_ES",
-    siteName: "Metriquora",
-    title: "Calculadora ROAS",
-    type: "website",
-  },
-};
+  socialDescription:
+    "Calcula el retorno de tu inversión publicitaria con una fórmula transparente y un resultado fácil de interpretar.",
+  socialTitle: "Calculadora ROAS",
+});
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  applicationCategory: "BusinessApplication",
+const structuredData = createToolStructuredData({
+  breadcrumbName: "Calculadora ROAS",
   description:
     "Calculadora gratuita para obtener el ROAS a partir de la inversión publicitaria y los ingresos atribuibles.",
-  isAccessibleForFree: true,
   name: "Calculadora ROAS de Metriquora",
-  offers: {
-    "@type": "Offer",
-    price: 0,
-    priceCurrency: "EUR",
-  },
-  operatingSystem: "Cualquier navegador web moderno",
-};
+  path: "/es/roas-calculator",
+});
 
 export default function RoasCalculatorPage() {
   return (
@@ -151,10 +139,7 @@ export default function RoasCalculatorPage() {
         </div>
       </article>
 
-      <script
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        type="application/ld+json"
-      />
+      <JsonLd data={structuredData} />
     </main>
   );
 }

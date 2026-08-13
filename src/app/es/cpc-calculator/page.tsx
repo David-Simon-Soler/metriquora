@@ -1,16 +1,19 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CpcCalculator } from "@/components/calculator/cpc-calculator";
-import { socialImages } from "@/config/social-image";
+import { JsonLd } from "@/components/seo/json-ld";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { createToolStructuredData } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
+  path: "/es/cpc-calculator",
   title: "Calculadora CPC: coste por clic",
   description: "Calcula gratis el coste por clic de una campaña con la inversión publicitaria y los clics obtenidos.",
-  openGraph: { description: "Calcula cuánto cuesta de media cada clic de tu campaña.", images: socialImages, locale: "es_ES", siteName: "Metriquora", title: "Calculadora CPC", type: "website" },
-};
+  socialDescription: "Calcula cuánto cuesta de media cada clic de tu campaña.",
+  socialTitle: "Calculadora CPC",
+});
 
-const structuredData = { "@context": "https://schema.org", "@type": "WebApplication", applicationCategory: "BusinessApplication", description: "Calculadora gratuita de coste por clic.", isAccessibleForFree: true, name: "Calculadora CPC de Metriquora", offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, operatingSystem: "Cualquier navegador web moderno" };
+const structuredData = createToolStructuredData({ breadcrumbName: "Calculadora CPC", description: "Calculadora gratuita de coste por clic.", name: "Calculadora CPC de Metriquora", path: "/es/cpc-calculator" });
 
 export default function CpcPage() {
   return <main className="calculator-page calculator-page--metric-focus"><article>
@@ -23,5 +26,5 @@ export default function CpcPage() {
       <section aria-labelledby="interpret-cpc"><p className="eyebrow">Interpretación</p><h2 id="interpret-cpc">CPC no es CPA</h2><p>El CPC termina en el clic; el CPA mide una acción posterior. Para analizar ese coste utiliza la <Link href="/es/cpa-calculator">calculadora CPA</Link>. Si partes de impresiones, compara también el <Link href="/es/cpm-calculator">coste por mil impresiones</Link>. Un CPC bajo tampoco garantiza tráfico relevante ni conversiones. Para conectarlo con conversión, ticket y margen, prueba el <Link href="/es/campaign-profitability-simulator">simulador de rentabilidad</Link>.</p></section>
       <section aria-labelledby="faq-cpc"><p className="eyebrow">Preguntas frecuentes</p><h2 id="faq-cpc">Dudas habituales</h2><dl className="faq-list"><div><dt>¿Puede el CPC ser 0,00 €?</dt><dd>Sí, si se registran clics sin inversión publicitaria.</dd></div><div><dt>¿Se cuentan clics o personas?</dt><dd>Se cuentan eventos de clic; una misma persona podría generar más de uno según la medición de la plataforma.</dd></div></dl></section>
     </div>
-  </article><script dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} type="application/ld+json" /></main>;
+  </article><JsonLd data={structuredData} /></main>;
 }

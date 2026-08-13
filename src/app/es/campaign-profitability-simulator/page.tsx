@@ -1,39 +1,26 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CampaignProfitabilitySimulator } from "@/components/calculator/campaign-profitability-simulator";
-import { socialImages } from "@/config/social-image";
+import { JsonLd } from "@/components/seo/json-ld";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { createToolStructuredData } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
+  path: "/es/campaign-profitability-simulator",
   title: "Simulador de rentabilidad de campañas",
   description:
     "Estima clics, conversiones, ingresos, beneficio, ROAS, CPA y ROI a partir de inversión, CPC, conversión, ticket, margen y costes.",
-  openGraph: {
-    description:
-      "Simula la rentabilidad de una campaña conectando adquisición, conversión, margen y costes.",
-    images: socialImages,
-    locale: "es_ES",
-    siteName: "Metriquora",
-    title: "Simulador de rentabilidad de campañas",
-    type: "website",
-  },
-};
+  socialDescription:
+    "Simula la rentabilidad de una campaña conectando adquisición, conversión, margen y costes.",
+});
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  applicationCategory: "BusinessApplication",
+const structuredData = createToolStructuredData({
+  breadcrumbName: "Simulador de rentabilidad",
   description:
     "Simulador gratuito para estimar la rentabilidad de una campaña publicitaria a partir de sus principales supuestos económicos.",
-  isAccessibleForFree: true,
   name: "Simulador de rentabilidad de campañas de Metriquora",
-  offers: {
-    "@type": "Offer",
-    price: 0,
-    priceCurrency: "EUR",
-  },
-  operatingSystem: "Cualquier navegador web moderno",
-};
+  path: "/es/campaign-profitability-simulator",
+});
 
 export default function CampaignProfitabilitySimulatorPage() {
   return (
@@ -208,10 +195,7 @@ export default function CampaignProfitabilitySimulatorPage() {
         </div>
       </article>
 
-      <script
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        type="application/ld+json"
-      />
+      <JsonLd data={structuredData} />
     </main>
   );
 }

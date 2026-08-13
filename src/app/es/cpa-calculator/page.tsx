@@ -1,39 +1,27 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CpaCalculator } from "@/components/calculator/cpa-calculator";
-import { socialImages } from "@/config/social-image";
+import { JsonLd } from "@/components/seo/json-ld";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { createToolStructuredData } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
+  path: "/es/cpa-calculator",
   title: "Calculadora CPA: coste por conversión",
   description:
     "Calcula gratis el CPA de una campaña con la inversión publicitaria y el número de conversiones. Fórmula clara y resultado en euros.",
-  openGraph: {
-    description:
-      "Calcula el coste medio de cada conversión con la inversión publicitaria y las conversiones de tu campaña.",
-    images: socialImages,
-    locale: "es_ES",
-    siteName: "Metriquora",
-    title: "Calculadora CPA",
-    type: "website",
-  },
-};
+  socialDescription:
+    "Calcula el coste medio de cada conversión con la inversión publicitaria y las conversiones de tu campaña.",
+  socialTitle: "Calculadora CPA",
+});
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  applicationCategory: "BusinessApplication",
+const structuredData = createToolStructuredData({
+  breadcrumbName: "Calculadora CPA",
   description:
     "Calculadora gratuita para obtener el coste por conversión a partir de la inversión publicitaria y las conversiones.",
-  isAccessibleForFree: true,
   name: "Calculadora CPA de Metriquora",
-  offers: {
-    "@type": "Offer",
-    price: 0,
-    priceCurrency: "EUR",
-  },
-  operatingSystem: "Cualquier navegador web moderno",
-};
+  path: "/es/cpa-calculator",
+});
 
 export default function CpaCalculatorPage() {
   return (
@@ -171,10 +159,7 @@ export default function CpaCalculatorPage() {
         </div>
       </article>
 
-      <script
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        type="application/ld+json"
-      />
+      <JsonLd data={structuredData} />
     </main>
   );
 }

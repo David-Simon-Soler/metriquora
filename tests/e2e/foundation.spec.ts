@@ -53,7 +53,7 @@ test("renders the semantic shell and links to all calculators", async ({
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
-    "http://127.0.0.1:3000/brand/metriquora-og.png",
+    "https://metriquora.com/brand/metriquora-og.png",
   );
   await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute(
     "content",
@@ -73,7 +73,7 @@ test("renders the semantic shell and links to all calculators", async ({
   );
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
     "content",
-    "http://127.0.0.1:3000/brand/metriquora-og.png",
+    "https://metriquora.com/brand/metriquora-og.png",
   );
   const socialImage = await request.get("/brand/metriquora-og.png");
   expect(socialImage.ok()).toBe(true);
@@ -127,5 +127,28 @@ test("serves an explicit crawl policy", async ({ request }) => {
   const response = await request.get("/robots.txt");
 
   expect(response.ok()).toBe(true);
-  await expect(response.text()).resolves.toContain("Allow: /");
+  const robots = await response.text();
+
+  expect(robots).toContain("Allow: /");
+  expect(robots).toContain("Sitemap: https://metriquora.com/sitemap.xml");
+});
+
+test("publishes every canonical tool in the sitemap", async ({ request }) => {
+  const response = await request.get("/sitemap.xml");
+
+  expect(response.ok()).toBe(true);
+  const sitemap = await response.text();
+
+  for (const path of [
+    "/es",
+    "/es/roas-calculator",
+    "/es/cpa-calculator",
+    "/es/cpc-calculator",
+    "/es/cpm-calculator",
+    "/es/ctr-calculator",
+    "/es/conversion-rate-calculator",
+    "/es/campaign-profitability-simulator",
+  ]) {
+    expect(sitemap).toContain(`<loc>https://metriquora.com${path}</loc>`);
+  }
 });

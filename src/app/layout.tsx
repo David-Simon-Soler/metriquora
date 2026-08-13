@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { getSiteUrl } from "@/config/site-url";
+import { JsonLd } from "@/components/seo/json-ld";
+import { getCanonicalSiteUrl } from "@/config/site-url";
 import { socialImages } from "@/config/social-image";
+import { createSiteStructuredData } from "@/lib/seo/structured-data";
 
 import "./globals.css";
 
-const siteUrl = getSiteUrl();
+const siteUrl = getCanonicalSiteUrl();
+const structuredData = createSiteStructuredData();
 
 export const metadata: Metadata = {
-  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Metriquora",
     template: "%s | Metriquora",
@@ -39,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html data-scroll-behavior="smooth" lang="es">
       <body>
+        <JsonLd data={structuredData} />
         <div className="site-shell">
           <SiteHeader />
           {children}
