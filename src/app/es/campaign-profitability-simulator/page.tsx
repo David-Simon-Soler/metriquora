@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CampaignProfitabilitySimulator } from "@/components/calculator/campaign-profitability-simulator";
+import { socialImages } from "@/config/social-image";
 
 export const metadata: Metadata = {
   title: "Simulador de rentabilidad de campañas",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     description:
       "Simula la rentabilidad de una campaña conectando adquisición, conversión, margen y costes.",
+    images: socialImages,
     locale: "es_ES",
     siteName: "Metriquora",
     title: "Simulador de rentabilidad de campañas",

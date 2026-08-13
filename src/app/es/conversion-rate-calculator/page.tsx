@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ConversionRateCalculator } from "@/components/calculator/conversion-rate-calculator";
+import { socialImages } from "@/config/social-image";
 
-export const metadata: Metadata = { title: "Calculadora de tasa de conversión", description: "Calcula gratis qué porcentaje de los clics terminó en una conversión con una definición explícita para campañas.", openGraph: { description: "Calcula el porcentaje de clics que terminaron en una conversión.", locale: "es_ES", siteName: "Metriquora", title: "Calculadora de tasa de conversión", type: "website" } };
+export const metadata: Metadata = { title: "Calculadora de tasa de conversión", description: "Calcula gratis qué porcentaje de los clics terminó en una conversión con una definición explícita para campañas.", openGraph: { description: "Calcula el porcentaje de clics que terminaron en una conversión.", images: socialImages, locale: "es_ES", siteName: "Metriquora", title: "Calculadora de tasa de conversión", type: "website" } };
 const structuredData = { "@context": "https://schema.org", "@type": "WebApplication", applicationCategory: "BusinessApplication", description: "Calculadora gratuita de tasa de conversión sobre clics.", isAccessibleForFree: true, name: "Calculadora de tasa de conversión de Metriquora", offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, operatingSystem: "Cualquier navegador web moderno" };
 
 export default function ConversionRatePage() {

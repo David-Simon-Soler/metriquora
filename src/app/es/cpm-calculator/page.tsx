@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CpmCalculator } from "@/components/calculator/cpm-calculator";
+import { socialImages } from "@/config/social-image";
 
-export const metadata: Metadata = { title: "Calculadora CPM: coste por mil impresiones", description: "Calcula gratis el CPM de una campaña a partir de la inversión publicitaria y las impresiones.", openGraph: { description: "Calcula el coste medio de cada mil impresiones publicitarias.", locale: "es_ES", siteName: "Metriquora", title: "Calculadora CPM", type: "website" } };
+export const metadata: Metadata = { title: "Calculadora CPM: coste por mil impresiones", description: "Calcula gratis el CPM de una campaña a partir de la inversión publicitaria y las impresiones.", openGraph: { description: "Calcula el coste medio de cada mil impresiones publicitarias.", images: socialImages, locale: "es_ES", siteName: "Metriquora", title: "Calculadora CPM", type: "website" } };
 const structuredData = { "@context": "https://schema.org", "@type": "WebApplication", applicationCategory: "BusinessApplication", description: "Calculadora gratuita de coste por mil impresiones.", isAccessibleForFree: true, name: "Calculadora CPM de Metriquora", offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, operatingSystem: "Cualquier navegador web moderno" };
 
 export default function CpmPage() {

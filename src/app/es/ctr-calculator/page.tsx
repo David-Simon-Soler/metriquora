@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CtrCalculator } from "@/components/calculator/ctr-calculator";
+import { socialImages } from "@/config/social-image";
 
-export const metadata: Metadata = { title: "Calculadora CTR: tasa de clics", description: "Calcula gratis el CTR con los clics y las impresiones de una campaña. Resultado porcentual e interpretación clara.", openGraph: { description: "Calcula qué porcentaje de impresiones generó un clic.", locale: "es_ES", siteName: "Metriquora", title: "Calculadora CTR", type: "website" } };
+export const metadata: Metadata = { title: "Calculadora CTR: tasa de clics", description: "Calcula gratis el CTR con los clics y las impresiones de una campaña. Resultado porcentual e interpretación clara.", openGraph: { description: "Calcula qué porcentaje de impresiones generó un clic.", images: socialImages, locale: "es_ES", siteName: "Metriquora", title: "Calculadora CTR", type: "website" } };
 const structuredData = { "@context": "https://schema.org", "@type": "WebApplication", applicationCategory: "BusinessApplication", description: "Calculadora gratuita de tasa de clics.", isAccessibleForFree: true, name: "Calculadora CTR de Metriquora", offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, operatingSystem: "Cualquier navegador web moderno" };
 
 export default function CtrPage() {

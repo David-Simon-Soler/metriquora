@@ -320,9 +320,9 @@ Integra los cuatro SVG maestros aprobados en `public/brand`, sustituye el wordma
 
 ### Phase 10.6E-3 — Identidad social
 
-**Estado:** pendiente.
+**Estado:** completada localmente.
 
-Preparará la imagen Open Graph definitiva y sus variantes sociales a partir de los masters aprobados, con validación de legibilidad, peso y metadata. No debe activar por sí sola dominio, canonical, sitemap, DNS o deployment.
+Añade `public/brand/metriquora-og.png` (1200 × 630; 22.993 B) y su fuente reproducible a partir del logo maestro. La composición se validó a 600, 400 y 300 px de ancho. Open Graph y Twitter/X comparten el raster, con tarjeta `summary_large_image`; sus URLs absolutas se activan de forma condicional solo al configurar una `SITE_URL` válida. El build pre-dominio no inventa localhost y la fase no activa dominio, canonical, sitemap, DNS ni deployment. Impacto cliente: 0 B JS y 0 B CSS.
 
 ## Phase 11 — Domain, Deployment & SEO Activation
 

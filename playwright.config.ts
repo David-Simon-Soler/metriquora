@@ -18,6 +18,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run dev -- --hostname 127.0.0.1",
+    env: { SITE_URL: "http://127.0.0.1:3000" },
     url: "http://127.0.0.1:3000/es",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

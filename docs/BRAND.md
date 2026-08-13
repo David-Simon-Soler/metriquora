@@ -1,6 +1,6 @@
 # Metriquora — Especificación de marca
 
-Estado: identidad aprobada e integrada localmente. Este documento no autoriza todavía configuración de dominio, deployment ni imagen Open Graph.
+Estado: identidad aprobada e integrada localmente, incluida la vista previa social. Este documento no autoriza todavía configuración de dominio ni deployment.
 
 ## Nombre y propósito
 
@@ -88,9 +88,9 @@ No incluir barras ascendentes, velas bursátiles, monedas, flechas de crecimient
 | Isotipo | SVG cuadrado, variantes acid y monocroma | `public/brand/metriquora-mark*.svg` |
 | Favicon | ICO con frames 16, 32 y 48 px derivados del estudio óptico | `src/app/favicon.ico` |
 | Apple Touch Icon | PNG 180 × 180, fondo ink, isotipo acid y safe area | `src/app/apple-icon.png` |
-| Identidad social | 1200 × 630, texto legible y alto contraste | `src/app/opengraph-image.png` |
+| Identidad social | PNG 1200 × 630, texto legible y alto contraste | `public/brand/metriquora-og.png` |
 
-Los cuatro SVG maestros, el favicon y el Apple Touch Icon se integraron en Phase 10.6E-2. La identidad social permanece pendiente de Phase 10.6E-3; no existe todavía `opengraph-image`.
+Los cuatro SVG maestros, el favicon y el Apple Touch Icon se integraron en Phase 10.6E-2. Phase 10.6E-3 añade una única identidad social compartida por Open Graph y Twitter/X, sin crear variantes redundantes.
 
 ### Integración técnica
 
@@ -116,6 +116,20 @@ magick -size 180x180 'xc:#0D0D0D' apple-mark.png -gravity center -composite -str
 ```
 
 `SIZE` se ejecuta con 16, 32 y 48. Pesos integrados: favicon 15.086 B; Apple Touch Icon 1.000 B; logo horizontal 1.608 B; horizontal mono 1.609 B; isotipo acid 445 B; isotipo mono 462 B. No se añadieron dependencias npm.
+
+### Vista previa social
+
+`public/brand/metriquora-og.png` mide 1200 × 630 y pesa 22.993 B. Usa únicamente ink `#0D0D0D`, acid `#C6FF00`, blanco y transparencias de blanco. La composición mantiene dentro del área segura el logo horizontal maestro, «Entiende los números detrás de tus campañas» y «Calculadoras de marketing y simulador de rentabilidad.». La trama, los nodos y las conexiones representan relaciones entre variables sin publicar resultados financieros ficticios.
+
+La fuente reproducible vive en `docs/brand/metriquora-og-source.svg`. El texto usa la pila local aprobada y el logo no se redibuja: se rasteriza desde `public/brand/metriquora-logo-horizontal.svg` antes de componerlo. `librsvg` no incrusta de forma fiable el SVG externo en este entorno, por lo que el paso explícito de ImageMagick conserva el master como fuente de verdad:
+
+```bash
+rsvg-convert --width 1200 --height 630 --output /tmp/metriquora-og-base.png docs/brand/metriquora-og-source.svg
+rsvg-convert --width 350 --height 82 --output /tmp/metriquora-og-logo.png public/brand/metriquora-logo-horizontal.svg
+magick /tmp/metriquora-og-base.png /tmp/metriquora-og-logo.png -geometry +96+66 -composite -strip -colors 128 PNG8:public/brand/metriquora-og.png
+```
+
+El PNG final se validó visualmente a 1200 × 630 y reescalado a 600 × 315, 400 × 210 y 300 × 158. Conserva la jerarquía y no depende de tipografía remota, IA generativa ni dependencias npm.
 
 ## Paleta base
 

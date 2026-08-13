@@ -54,7 +54,7 @@ La condición para retomar DM Sans es disponer del WOFF2 variable latino desde u
 
 El shell muestra el logo horizontal aprobado y navegación real hacia calculadoras y simulador. El SVG se sirve directamente mediante `<img>` sin convertir el header en Client Component. En 320 px la navegación puede ocupar una segunda línea; desde 375 px permanece compacta en una línea.
 
-La metadata global, el `siteName` y los datos estructurados de las herramientas usan Metriquora desde Phase 10.6D. El dominio, canonical, sitemap e identidad social siguen aplazados hasta sus fases específicas.
+La metadata global, el `siteName` y los datos estructurados de las herramientas usan Metriquora desde Phase 10.6D. La identidad social queda integrada en Phase 10.6E-3; dominio, canonical y sitemap siguen aplazados hasta Phase 11.
 
 ## Identidad integrada — Phase 10.6E-2
 
@@ -63,6 +63,12 @@ Los cuatro masters viven en `public/brand/`; ningún preview, estudio o archivo 
 El logo del header mide 32 px en desktop y 28 px hasta 480 px. Mantiene su ratio intrínseco, carga sin salto de layout y su enlace tiene un único nombre accesible. La integración añade sólo reglas CSS de tamaño, sin JavaScript, dependencias, manifest, imagen Open Graph o metadata absoluta.
 
 Medición Webpack frente al baseline de Phase 10.6D: el chunk específico del simulador permanece en 17.636 B raw / 4.971 B gzip; el CSS global pasa de 36.563 B raw / 7.011 B gzip a 36.522 B raw / 7.008 B gzip. El impacto cliente es 0 B de JavaScript y −3 B gzip de CSS.
+
+## Identidad social integrada — Phase 10.6E-3
+
+La preview 1200 × 630 reutiliza el logo horizontal maestro y el vocabulario de geometría de datos: fondo ink, contraste blanco, acento acid limitado y relaciones mediante líneas y nodos. La jerarquía funciona también a 600, 400 y 300 px de ancho, con márgenes de 96 px en el lienzo original y sin elementos esenciales cerca del recorte.
+
+El raster público pesa 22.993 B, muy por debajo del objetivo de 150 KB. No altera CSS ni componentes y añade 0 B de JavaScript y 0 B de CSS al cliente. La metadata utiliza una sola imagen para Open Graph y Twitter/X; `summary_large_image` define el formato de tarjeta.
 
 ## Principios visuales
 

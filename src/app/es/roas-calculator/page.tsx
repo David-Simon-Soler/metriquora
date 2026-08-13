@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { RoasCalculator } from "@/components/calculator/roas-calculator";
+import { socialImages } from "@/config/social-image";
 
 export const metadata: Metadata = {
   title: "Calculadora ROAS: retorno de la inversión publicitaria",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     description:
       "Calcula el retorno de tu inversión publicitaria con una fórmula transparente y un resultado fácil de interpretar.",
+    images: socialImages,
     locale: "es_ES",
     siteName: "Metriquora",
     title: "Calculadora ROAS",

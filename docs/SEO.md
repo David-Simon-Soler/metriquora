@@ -94,7 +94,7 @@ Cada página indexable tendrá:
 - `title` único, descriptivo y acorde a la intención;
 - meta description útil y honesta, sin repetir keywords mecánicamente;
 - canonical absoluto cuando exista un host definitivo;
-- Open Graph con título y descripción; URL e imagen solo cuando existan un host y un activo de calidad;
+- Open Graph con título y descripción; la imagen social aprobada se publica como asset, pero su URL absoluta solo se emite cuando exista una `SITE_URL` válida;
 - metadatos de redes adicionales solo si se mantienen correctamente;
 - idioma, viewport y datos básicos gestionados desde el layout;
 - iconos y nombre de sitio consistentes.
@@ -146,7 +146,9 @@ Las rutas internas futuras (cuenta, API, búsqueda con parámetros) tendrán una
 
 **Pendiente:** activar `metriquora.com` y decidir/validar el host canónico. La política acordada es sin barra final, coincidiendo con el comportamiento predeterminado de Next.js. Hasta completar Phase 11 no se publican canonicals absolutos. `SITE_URL` ya valida y normaliza el origen en servidor, y el layout solo activa `metadataBase` cuando está configurada.
 
-Las URLs que necesitarán autocanonical al cerrar el host son `/es`, `/es/roas-calculator`, `/es/cpa-calculator`, `/es/cpc-calculator`, `/es/cpm-calculator`, `/es/ctr-calculator`, `/es/conversion-rate-calculator` y `/es/campaign-profitability-simulator`. En ese mismo cambio se configurará `metadataBase`, `openGraph.url`, redirects de host/protocolo/barra y el sitemap. No se publica `hreflang` mientras solo exista español.
+La imagen compartida `public/brand/metriquora-og.png` ya está lista en 1200 × 630. Next.js exige una URL absoluta para `openGraph.images`; sin `metadataBase` sustituiría el origen por `http://localhost:3000`. Para no publicar ese host ficticio, `src/config/social-image.ts` omite `og:image` y `twitter:image` mientras `SITE_URL` no exista. Cuando Phase 11 configure el origen real, las ocho rutas emitirán automáticamente la misma URL absoluta, con dimensiones y alt; Twitter/X usa `summary_large_image`. No se duplica un `twitter-image` porque la composición es idéntica.
+
+Las URLs que necesitarán autocanonical al cerrar el host son `/es`, `/es/roas-calculator`, `/es/cpa-calculator`, `/es/cpc-calculator`, `/es/cpm-calculator`, `/es/ctr-calculator`, `/es/conversion-rate-calculator` y `/es/campaign-profitability-simulator`. En ese mismo cambio se configurará `metadataBase`, `openGraph.url`, redirects de host/protocolo/barra y el sitemap; la imagen social condicional quedará activa con ese origen. No se publica `hreflang` mientras solo exista español.
 
 ## Core Web Vitals y rendimiento
 

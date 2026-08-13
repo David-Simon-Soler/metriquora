@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CpaCalculator } from "@/components/calculator/cpa-calculator";
+import { socialImages } from "@/config/social-image";
 
 export const metadata: Metadata = {
   title: "Calculadora CPA: coste por conversión",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     description:
       "Calcula el coste medio de cada conversión con la inversión publicitaria y las conversiones de tu campaña.",
+    images: socialImages,
     locale: "es_ES",
     siteName: "Metriquora",
     title: "Calculadora CPA",

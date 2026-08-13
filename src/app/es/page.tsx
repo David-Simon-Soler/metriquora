@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { socialImages } from "@/config/social-image";
+
 export const metadata: Metadata = {
   title: "Calculadoras de marketing gratuitas",
   description:
@@ -8,6 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     description:
       "Calcula, analiza y entiende campañas con herramientas gratuitas, fórmulas transparentes y resultados claros.",
+    images: socialImages,
     locale: "es_ES",
     siteName: "Metriquora",
     title: "Calculadoras de marketing gratuitas",

@@ -20,7 +20,10 @@ test("redirects the root route permanently to the Spanish landing page", async (
   ).toBeVisible();
 });
 
-test("renders the semantic shell and links to all calculators", async ({ page }) => {
+test("renders the semantic shell and links to all calculators", async ({
+  page,
+  request,
+}) => {
   const browserErrors: string[] = [];
 
   page.on("console", (message) => {
@@ -48,6 +51,36 @@ test("renders the semantic shell and links to all calculators", async ({ page })
     "href",
     /\/apple-icon\.png/,
   );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    "http://127.0.0.1:3000/brand/metriquora-og.png",
+  );
+  await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute(
+    "content",
+    "1200",
+  );
+  await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute(
+    "content",
+    "630",
+  );
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
+    "content",
+    "Metriquora — Entiende los números detrás de tus campañas",
+  );
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    "content",
+    "summary_large_image",
+  );
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+    "content",
+    "http://127.0.0.1:3000/brand/metriquora-og.png",
+  );
+  const socialImage = await request.get("/brand/metriquora-og.png");
+  expect(socialImage.ok()).toBe(true);
+  expect(socialImage.headers()["content-type"]).toBe("image/png");
+  await expect(page.locator("head")).not.toContainText("MarketingCalc", {
+    useInnerText: false,
+  });
   await expect(
     page.getByRole("link", { name: "Simular rentabilidad" }),
   ).toHaveAttribute("href", "/es/campaign-profitability-simulator");
