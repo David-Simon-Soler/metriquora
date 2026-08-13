@@ -48,4 +48,4 @@ Las decisiones de producto y arquitectura están en [`docs/`](docs/), y las deci
 
 ## Estado SEO
 
-Las seis páginas de calculadora incluyen metadata específica y marcado `WebApplication`. No se configuran `metadataBase`, canonical ni sitemap hasta disponer de un dominio definitivo.
+Las seis calculadoras y el simulador incluyen metadata específica y marcado `WebApplication`. `robots.txt` permite rastrear las rutas públicas. No se configuran `metadataBase`, canonical ni sitemap hasta disponer de un dominio definitivo.

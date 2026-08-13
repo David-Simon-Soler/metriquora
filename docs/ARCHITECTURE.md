@@ -64,7 +64,6 @@ src/
       campaign-profitability-simulator/
       roas-calculator/
         page.tsx
-    sitemap.ts
     robots.ts
   components/
     ui/                  # primitivas visuales seleccionadas

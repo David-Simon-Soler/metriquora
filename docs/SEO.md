@@ -6,29 +6,27 @@ El crecimiento orgánico debe ser consecuencia de resolver una intención real. 
 
 ## Arquitectura de información
 
-Arquitectura inicial recomendada:
+Arquitectura pública implementada:
 
 ```text
-/
-/calculators/
-/calculators/roas/
-/calculators/roi/
-/calculators/cpa/
-...
-/simulators/campaign-profitability/   # cuando exista el producto
-/guides/...                           # solo guías originales con demanda real
-/about/
-/methodology/
-/privacy/
+/                                      # redirect a /es
+/es
+/es/roas-calculator
+/es/cpa-calculator
+/es/cpc-calculator
+/es/cpm-calculator
+/es/ctr-calculator
+/es/conversion-rate-calculator
+/es/campaign-profitability-simulator
 ```
 
-No se publicarán rutas de herramientas hasta que estén completas. El índice `/calculators/` será útil para descubrir y comparar herramientas, no una lista de enlaces vacía.
+No se publican rutas de herramientas hasta que estén completas. `/es` funciona como índice útil del catálogo; no existen categorías o landings vacías. Las futuras páginas editoriales o legales solo se crearán cuando tengan contenido y datos reales.
 
 ### Decisiones de URL
 
 - **Idioma inicial:** español para España.
 - **Prefijo de locale:** `/es/...` desde la primera ruta pública; no se publican otros locales todavía.
-- **Primera herramienta futura:** `/es/roas-calculator`, según la decisión de producto aprobada.
+- **Primera herramienta publicada:** `/es/roas-calculator`.
 
 Las URLs usarán minúsculas, guiones, nombres estables y sin parámetros para contenido canónico. Cambiar un slug publicado requiere redirect permanente y actualización de enlaces, sitemap y canonical.
 
@@ -76,12 +74,15 @@ No se establece un mínimo artificial de palabras. La profundidad se adapta a la
 
 Los enlaces internos seguirán relaciones conceptuales y recorridos de decisión:
 
-- desde inicio e índice hacia herramientas prioritarias;
+- desde `/es` hacia las siete herramientas;
 - desde una calculadora hacia métricas necesarias, alternativas y siguiente paso;
-- ROAS ↔ ROI ↔ Break-even ROAS ↔ simulador;
-- CPC ↔ CTR ↔ CPM;
-- CPA ↔ Conversion Rate ↔ CAC;
-- LTV ↔ CAC ↔ LTV:CAC;
+- ROAS ↔ simulador;
+- CPA ↔ tasa de conversión y simulador;
+- CPC ↔ CPA, CPM y simulador;
+- CPM ↔ CTR y CPC;
+- CTR ↔ CPM y CPC;
+- tasa de conversión ↔ CPA, ROAS y simulador;
+- simulador ↔ ROAS, CPA, CPC y tasa de conversión;
 - guías hacia la herramienta que permite actuar, y herramientas hacia la explicación profunda relevante.
 
 Anchors descriptivos, breadcrumbs visibles y navegación consistente ayudarán a personas y buscadores. No se crearán bloques masivos de enlaces repetidos ni enlaces forzados sin relación.
@@ -92,8 +93,8 @@ Cada página indexable tendrá:
 
 - `title` único, descriptivo y acorde a la intención;
 - meta description útil y honesta, sin repetir keywords mecánicamente;
-- canonical absoluto;
-- Open Graph con título, descripción, URL e imagen cuando exista un activo de calidad;
+- canonical absoluto cuando exista un host definitivo;
+- Open Graph con título y descripción; URL e imagen solo cuando existan un host y un activo de calidad;
 - metadatos de redes adicionales solo si se mantienen correctamente;
 - idioma, viewport y datos básicos gestionados desde el layout;
 - iconos y nombre de sitio consistentes.
@@ -113,7 +114,7 @@ JSON-LD se generará desde datos fiables y se validará. El marcado no garantiza
 
 ### Decisión para las herramientas públicas
 
-Las seis rutas de calculadora y el simulador publican cada una `WebApplication` porque ofrecen una aplicación web gratuita y funcional. Cada JSON-LD se escribe junto a su página y describe únicamente la herramienta visible: nombre, categoría, compatibilidad, gratuidad y una oferta de 0 EUR. No se usa una factory universal ni se añade `FAQPage`. Tampoco se añade `BreadcrumbList` hasta disponer de URL absoluta y dominio definitivo.
+Las seis rutas de calculadora y el simulador publican cada una `WebApplication` porque ofrecen una aplicación web gratuita y funcional. Cada JSON-LD se escribe junto a su página y describe únicamente la herramienta visible: nombre, categoría, compatibilidad, gratuidad y una oferta de 0 EUR. No se usa una factory universal: siete objetos explícitos permiten mantener descripciones específicas sin introducir una abstracción prematura. No se añade `FAQPage`, ratings, reviews ni `Product`. Tampoco se añade `BreadcrumbList` hasta disponer de URL absoluta y dominio definitivo; cuando se añada deberá reflejar exactamente las migas visibles.
 
 ## Sitemap
 
@@ -126,9 +127,11 @@ El sitemap incluirá solo URLs canónicas, indexables y con estado correcto. Se 
 
 `lastmod` representará cambios sustanciales reales, no la fecha de cada build. Si el sitio crece, se dividirá por tipo o idioma solo cuando sea necesario.
 
+**Decisión de Phase 9:** no se crea todavía `sitemap.ts`. Un sitemap exige URLs absolutas y el proyecto no conoce dominio, protocolo ni host canónicos. Se añadirá después del despliegue con `/es` y las siete herramientas, nunca con un host ficticio.
+
 ## Robots
 
-`robots.txt` permitirá rastrear las páginas públicas y enlazará el sitemap. No se usará para proteger información sensible ni como sustituto de autenticación. Entornos preview o staging deben impedir indexación mediante controles de plataforma y, como defensa adicional, cabeceras/meta apropiadas; no depender solo de `robots.txt`.
+`robots.txt` permite rastrear todo el sitio mediante `User-agent: *` y `Allow: /`. No enlaza todavía un sitemap porque ese campo exige una URL absoluta y el host no está definido. No se usa para proteger información sensible ni como sustituto de autenticación. Entornos preview o staging deben impedir indexación mediante controles de plataforma y, como defensa adicional, cabeceras/meta apropiadas; no depender solo de `robots.txt`.
 
 Las rutas internas futuras (cuenta, API, búsqueda con parámetros) tendrán una política específica. Bloquear rastreo no equivale a `noindex`.
 
@@ -138,10 +141,12 @@ Las rutas internas futuras (cuenta, API, búsqueda con parámetros) tendrán una
 - una única política de host (`www` o apex), HTTPS y barra final se impone mediante redirects;
 - parámetros de UI no crean nuevas páginas indexables;
 - resultados y escenarios compartibles futuros apuntan a la herramienta base o usan `noindex`, salvo que tengan valor público revisado;
-- versiones de idioma usan canonical propio y `hreflang` recíproco, incluido `x-default` cuando proceda;
+- si se publica otro idioma, cada versión usará canonical propio y se evaluará `hreflang` recíproco, incluido `x-default` cuando proceda;
 - contenido similar se consolida; canonical no será una excusa para publicar duplicados.
 
 **Pendiente:** dominio definitivo, host canónico y política de trailing slash. Hasta entonces no se publican canonicals absolutos ficticios.
+
+Las URLs que necesitarán autocanonical al cerrar el host son `/es`, `/es/roas-calculator`, `/es/cpa-calculator`, `/es/cpc-calculator`, `/es/cpm-calculator`, `/es/ctr-calculator`, `/es/conversion-rate-calculator` y `/es/campaign-profitability-simulator`. En ese mismo cambio se configurará `metadataBase`, `openGraph.url`, redirects de host/protocolo/barra y el sitemap. No se publica `hreflang` mientras solo exista español.
 
 ## Core Web Vitals y rendimiento
 
@@ -200,6 +205,25 @@ Controles preventivos:
 - auditorías periódicas de páginas sin tráfico, sin interacción o solapadas;
 - consolidar, mejorar o retirar contenido que no cumpla el estándar.
 
+## Checklist editorial por herramienta
+
+Antes de publicar o actualizar una URL:
+
+1. confirmar una intención y una tarea distintas;
+2. revisar fórmula, unidades, denominadores, ceros y política de redondeo contra el dominio;
+3. comprobar `title`, descripción, un único `h1` y headings lógicos;
+4. mantener la herramienta antes que el contenido secundario;
+5. incluir definición, ejemplo, interpretación, límites o errores y enlaces relacionados cuando aporten valor;
+6. comprobar que el marcado estructurado describe solo contenido visible;
+7. probar enlaces HTML, móvil, teclado, HTML prerenderizado y ausencia de errores;
+8. registrar revisión y decidir mantener, mejorar, consolidar o retirar según utilidad y datos.
+
+## Homepage y página About
+
+`/es` es una homepage compacta: identifica MarketingCalc, explica la propuesta de calcular, analizar y entender campañas, destaca el simulador, agrupa las seis calculadoras y define brevemente el producto. No intenta sustituir cada landing ni añade narrativa comercial de SaaS.
+
+No se crea una página About en Phase 9. Será recomendable antes de un lanzamiento público si puede identificar de forma verificable al responsable, la metodología, la política editorial y los canales de contacto. No debe publicarse con autoría, credenciales o identidad de relleno.
+
 ## Medición SEO futura
 
 - cobertura e indexación;
@@ -211,3 +235,17 @@ Controles preventivos:
 - distribución por país, idioma y dispositivo con privacidad adecuada.
 
 El éxito no se medirá solo en sesiones: una página que responde una necesidad y produce cálculos válidos es más valiosa que tráfico sin interacción.
+
+## Checklist de Search Console tras el despliegue
+
+1. verificar la propiedad del dominio o prefijo URL canónico;
+2. inspeccionar `/es` y cada una de las siete herramientas con URL Inspection;
+3. comprobar respuesta 200, renderizado, canonical declarado/seleccionado y ausencia de bloqueos;
+4. generar y validar el sitemap con el host real, añadirlo a `robots.txt` y enviarlo;
+5. revisar Page indexing y corregir exclusiones, duplicados o redirects inesperados;
+6. validar datos estructurados y mejoras detectadas sin asumir que producirán rich results;
+7. revisar Core Web Vitals cuando exista suficiente información de campo, separando móvil y escritorio;
+8. usar Performance para analizar consultas, páginas, países y dispositivos, buscando canibalización y oportunidades de mejora;
+9. registrar cambios editoriales y comparar periodos suficientes antes de extraer conclusiones.
+
+La auditoría de referencia y todas las decisiones pendientes viven en `SEO_AUDIT.md`.

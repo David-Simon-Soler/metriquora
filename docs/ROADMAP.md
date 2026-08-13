@@ -210,24 +210,28 @@ Comparación de escenarios, sensibilidad y recomendaciones pueden convertirse en
 
 **Objetivo:** reforzar descubrimiento, comprensión y autoridad sin convertir el sitio en contenido masivo.
 
+**Estado:** completada dentro de los límites previos al dominio.
+
 **Entregables:**
 
-- research de intenciones y mapa keyword→URL revisado;
-- metodología y plantilla editorial;
-- mejoras de contenido basadas en dudas reales;
-- structured data válido donde corresponda;
-- breadcrumbs, sitemap, robots, canonicals y Open Graph auditados;
-- proceso de revisión, actualización, consolidación y retirada.
+- auditoría de intención, metadata, headings, contenido, schema e interlinking para `/es` y las siete herramientas;
+- homepage compacta con propuesta explícita, simulador destacado, catálogo agrupado y definición del producto;
+- grafo interno contextual completo y breadcrumbs visibles revisados;
+- `robots.txt` permisivo y metadata/Open Graph específicos;
+- sitemap, canonical, `metadataBase`, URLs Open Graph y `BreadcrumbList` diferidos explícitamente hasta conocer el host;
+- checklist editorial, auditoría documentada, requisitos legales y checklist de Search Console.
 
-**Dependencias:** herramientas publicadas; dominio/host definitivo; capacidad editorial; acceso a datos SEO cuando existan.
+**Dependencias pendientes de lanzamiento:** dominio/host definitivo, datos legales reales, capacidad editorial responsable y acceso a Search Console cuando exista el despliegue.
 
 **Criterios de finalización:**
 
 - cada página indexable tiene utilidad singular y contenido revisado;
 - no hay páginas placeholder, duplicadas o generadas por variaciones;
-- Search Console puede configurarse y sitemap es válido;
-- schema refleja contenido visible y supera validación;
-- existe responsable/proceso de actualización.
+- Search Console tiene un checklist listo para ejecutarse tras desplegar;
+- schema refleja contenido visible y está disponible en el HTML prerenderizado;
+- el proceso de actualización está documentado y la asignación de responsable queda como gate de lanzamiento.
+
+El sitemap válido, los canonicals absolutos y la configuración efectiva de Search Console no pueden cerrarse antes de conocer el dominio. No bloquean la finalización del trabajo local de Phase 9 y quedan como gates explícitos de lanzamiento.
 
 ## Phase 10 — Analytics
 

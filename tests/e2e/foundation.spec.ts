@@ -7,7 +7,7 @@ test("redirects the root route to the Spanish landing page", async ({ page }) =>
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Métricas claras para decisiones mejores.",
+      name: "MarketingCalc",
     }),
   ).toBeVisible();
 });
@@ -43,4 +43,30 @@ test("renders the semantic shell and links to all calculators", async ({ page })
     await expect(page.getByRole("link", { name })).toHaveAttribute("href", href);
   }
   expect(browserErrors).toEqual([]);
+});
+
+test("navigates between important tools with normal links", async ({ page }) => {
+  await page.goto("/es");
+
+  await page.getByRole("link", { name: "Simular una campaña" }).click();
+  await expect(page).toHaveURL(/\/es\/campaign-profitability-simulator$/);
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Simulador de rentabilidad de campañas",
+    }),
+  ).toBeVisible();
+
+  await page.getByRole("link", { name: "ROAS", exact: true }).click();
+  await expect(page).toHaveURL(/\/es\/roas-calculator$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Calculadora ROAS" }),
+  ).toBeVisible();
+});
+
+test("serves an explicit crawl policy", async ({ request }) => {
+  const response = await request.get("/robots.txt");
+
+  expect(response.ok()).toBe(true);
+  await expect(response.text()).resolves.toContain("Allow: /");
 });

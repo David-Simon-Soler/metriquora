@@ -2,22 +2,31 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Herramientas de marketing gratuitas",
+  title: "Calculadoras de marketing gratuitas",
   description:
-    "Calculadoras gratuitas, rápidas y transparentes para entender campañas y tomar mejores decisiones de marketing.",
+    "Calcula, analiza y entiende el rendimiento de tus campañas con siete herramientas gratuitas, fórmulas transparentes y resultados claros.",
+  openGraph: {
+    description:
+      "Calcula, analiza y entiende campañas con herramientas gratuitas, fórmulas transparentes y resultados claros.",
+    locale: "es_ES",
+    siteName: "MarketingCalc",
+    title: "Calculadoras de marketing gratuitas",
+    type: "website",
+  },
 };
 
 export default function SpanishHomePage() {
   return (
     <main>
       <section className="home-hero site-container" aria-labelledby="page-title">
-        <p className="eyebrow">Herramientas de marketing</p>
+        <p className="eyebrow">Calculadoras de marketing gratuitas</p>
         <h1 className="type-display" id="page-title">
-          Métricas claras para decisiones mejores.
+          MarketingCalc
         </h1>
         <p className="home-hero__summary">
-          Calculadoras gratuitas, rápidas y transparentes para entender el
-          rendimiento de tus campañas sin registro.
+          Calcula, analiza y entiende el rendimiento de tus campañas con
+          herramientas rápidas, fórmulas transparentes y resultados claros,
+          sin registro.
         </p>
       </section>
 
@@ -96,6 +105,22 @@ export default function SpanishHomePage() {
               </div>
             </section>
           </div>
+        </div>
+      </section>
+
+      <section
+        className="site-container section-space"
+        aria-labelledby="about-marketingcalc"
+      >
+        <div className="reading-width">
+          <p className="eyebrow">Sobre la herramienta</p>
+          <h2 id="about-marketingcalc">Qué es MarketingCalc</h2>
+          <p>
+            MarketingCalc reúne calculadoras y simuladores gratuitos para
+            comprobar métricas de campañas y relacionarlas con decisiones de
+            negocio. Cada herramienta muestra su fórmula, sus supuestos y un
+            ejemplo para que puedas verificar e interpretar el resultado.
+          </p>
         </div>
       </section>
     </main>
