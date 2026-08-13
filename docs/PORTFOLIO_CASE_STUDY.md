@@ -1,4 +1,4 @@
-# MarketingCalc — Portfolio Case Study
+# Metriquora — Portfolio Case Study
 
 ## Problema
 
@@ -6,7 +6,7 @@ Marketers, freelancers y pequeños negocios trabajan con ROAS, CPA, CPC, CPM, CT
 
 ## Solución
 
-MarketingCalc combina seis calculadoras transparentes con un simulador causal de rentabilidad. Cada herramienta coloca el cálculo antes que el contenido, muestra fórmula, unidades, ejemplo y límites, y conecta con el siguiente análisis relevante. El simulador usa seis inputs económicos y deriva el resto del escenario sin aceptar variables redundantes.
+Metriquora combina seis calculadoras transparentes con un simulador causal de rentabilidad. Cada herramienta coloca el cálculo antes que el contenido, muestra fórmula, unidades, ejemplo y límites, y conecta con el siguiente análisis relevante. El simulador usa seis inputs económicos y deriva el resto del escenario sin aceptar variables redundantes.
 
 ## Mi trabajo
 

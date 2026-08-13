@@ -11,7 +11,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
           No hemos podido cargar esta página.
         </h1>
         <p className="empty-state__summary">
-          Puedes intentarlo de nuevo o volver al inicio de MarketingCalc.
+          Puedes intentarlo de nuevo o volver al inicio de Metriquora.
         </p>
         <div className="error-actions">
           <button className="button" onClick={reset} type="button">

@@ -1,6 +1,6 @@
-# MarketingCalc
+# Metriquora
 
-MarketingCalc es una suite gratuita de calculadoras y simulación para analizar métricas y rentabilidad de campañas digitales. Las herramientas priorizan el cálculo, muestran sus fórmulas y ayudan a interpretar el resultado sin registro.
+Metriquora es una suite gratuita de calculadoras y simulación para analizar métricas y rentabilidad de campañas digitales. Las herramientas priorizan el cálculo, muestran sus fórmulas y ayudan a interpretar el resultado sin registro.
 
 ## Qué es
 
@@ -105,4 +105,4 @@ Los cálculos se ejecutan localmente en el navegador. Los inputs, escenarios y r
 
 ## Estado
 
-Pre-launch. El código está preparado para seleccionar dominio, activar metadata absoluta y ejecutar un lanzamiento controlado, pero todavía no existe despliegue, dominio, Search Console ni medición.
+Pre-launch. `metriquora.com` está adquirido, pero no está activado ni configurado. El código está preparado para activar metadata absoluta y ejecutar un lanzamiento controlado; todavía no existe despliegue, Search Console ni medición.

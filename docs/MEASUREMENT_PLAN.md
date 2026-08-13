@@ -1,4 +1,4 @@
-# MarketingCalc — Plan de medición posterior al lanzamiento
+# Metriquora — Plan de medición posterior al lanzamiento
 
 ## Principio
 

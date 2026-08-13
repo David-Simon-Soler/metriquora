@@ -11,16 +11,16 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: {
-    default: "MarketingCalc",
-    template: "%s | MarketingCalc",
+    default: "Metriquora",
+    template: "%s | Metriquora",
   },
   description:
     "Herramientas gratuitas para entender métricas y tomar mejores decisiones de marketing.",
   openGraph: {
     type: "website",
     locale: "es_ES",
-    siteName: "MarketingCalc",
-    title: "MarketingCalc",
+    siteName: "Metriquora",
+    title: "Metriquora",
     description:
       "Herramientas gratuitas para entender métricas y tomar mejores decisiones de marketing.",
   },

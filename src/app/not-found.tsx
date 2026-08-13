@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Página no encontrada",
-  description: "La página solicitada no existe en MarketingCalc.",
+  description: "La página solicitada no existe en Metriquora.",
   robots: {
     follow: true,
     index: false,
@@ -19,7 +19,7 @@ export default function NotFoundPage() {
           Esta página no existe.
         </h1>
         <p className="empty-state__summary">
-          Comprueba la dirección o vuelve al inicio de MarketingCalc.
+          Comprueba la dirección o vuelve al inicio de Metriquora.
         </p>
         <p>
           <Link href="/es">Volver al inicio</Link>

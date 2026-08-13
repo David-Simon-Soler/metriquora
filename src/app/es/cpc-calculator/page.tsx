@@ -6,10 +6,10 @@ import { CpcCalculator } from "@/components/calculator/cpc-calculator";
 export const metadata: Metadata = {
   title: "Calculadora CPC: coste por clic",
   description: "Calcula gratis el coste por clic de una campaña con la inversión publicitaria y los clics obtenidos.",
-  openGraph: { description: "Calcula cuánto cuesta de media cada clic de tu campaña.", locale: "es_ES", siteName: "MarketingCalc", title: "Calculadora CPC", type: "website" },
+  openGraph: { description: "Calcula cuánto cuesta de media cada clic de tu campaña.", locale: "es_ES", siteName: "Metriquora", title: "Calculadora CPC", type: "website" },
 };
 
-const structuredData = { "@context": "https://schema.org", "@type": "WebApplication", applicationCategory: "BusinessApplication", description: "Calculadora gratuita de coste por clic.", isAccessibleForFree: true, name: "Calculadora CPC de MarketingCalc", offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, operatingSystem: "Cualquier navegador web moderno" };
+const structuredData = { "@context": "https://schema.org", "@type": "WebApplication", applicationCategory: "BusinessApplication", description: "Calculadora gratuita de coste por clic.", isAccessibleForFree: true, name: "Calculadora CPC de Metriquora", offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, operatingSystem: "Cualquier navegador web moderno" };
 
 export default function CpcPage() {
   return <main className="calculator-page calculator-page--metric-focus"><article>

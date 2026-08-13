@@ -1,4 +1,4 @@
-# MarketingCalc — Bases del sistema visual
+# Metriquora — Bases del sistema visual
 
 ## Alcance
 
@@ -41,7 +41,7 @@ La condición para retomar DM Sans es disponer del WOFF2 variable latino desde u
 
 ### Shell, primitivas y geometría
 
-- Header y footer usan `surface-inverse`, permanecen compactos y conservan la marca visible MarketingCalc. El wordmark textual tiene wrapper propio para poder insertar el futuro isotipo aprobado sin reestructurar el enlace.
+- Header y footer usan `surface-inverse`, permanecen compactos y muestran la marca visible Metriquora. El wordmark textual tiene wrapper propio para poder insertar el futuro isotipo aprobado sin reestructurar el enlace.
 - `Button` usa brand acid con texto ink, borde y sombra de alto contraste, control mínimo de 48 px y disabled inequívoco.
 - `Field` conserva HTML y asociaciones accesibles; añade focus compuesto mediante outline de contraste y halo de marca, error separado y affixes subordinados.
 - `Metric` prioriza label, número tabular, unidad e interpretación mediante peso y ritmo. Un borde semántico de 4 px refuerza el tono sin recolorear el dato ni depender solo del color.
@@ -54,7 +54,7 @@ La condición para retomar DM Sans es disponer del WOFF2 variable latino desde u
 
 El shell muestra el wordmark textual `METRIQUORA` y navegación real hacia calculadoras y simulador. No existe isotipo provisional: el wrapper del wordmark permite incorporar posteriormente el asset aprobado. En 320 px la navegación puede ocupar una segunda línea; desde 375 px permanece compacta en una línea.
 
-La metadata global y el `siteName` de `/es` continúan temporalmente como MarketingCalc. Se preservan de forma intencional para evitar una migración SEO parcial antes del cambio coordinado de metadata, JSON-LD y herramientas previsto para Phase 10.6D.
+La metadata global, el `siteName` y los datos estructurados de las herramientas usan Metriquora desde Phase 10.6D. El dominio, canonical, sitemap y assets definitivos siguen aplazados hasta sus fases específicas.
 
 ## Principios visuales
 
@@ -319,7 +319,7 @@ Se validan además 320 y 375 px aunque no definan un breakpoint propio. La herra
 - `warning`: requiere atención, acompañado por interpretación.
 - `danger`: crítico o inválido, acompañado por texto explícito.
 
-En todos los estados permanecen label, valor, unidad e interpretación. MarketingCalc no asignará colores favorables o desfavorables basándose únicamente en que un número sea alto o bajo.
+En todos los estados permanecen label, valor, unidad e interpretación. Metriquora no asignará colores favorables o desfavorables basándose únicamente en que un número sea alto o bajo.
 
 ## Primitivas aprobadas
 

@@ -1,6 +1,6 @@
-# MarketingCalc — Production & Launch Readiness
+# Metriquora — Production & Launch Readiness
 
-Fecha de auditoría: 2026-08-13. Estado: pre-launch, sin dominio ni despliegue.
+Fecha de auditoría: 2026-08-13. Estado: pre-launch, con `metriquora.com` adquirido pero sin activar, configurar ni desplegar.
 
 ## Auditoría pre-producción
 
@@ -90,7 +90,7 @@ No se muestra un banner de cookies mientras la aplicación no utilice una tecnol
 
 ## GitHub readiness
 
-- El nombre `marketingcalc` coincide con producto y paquete.
+- El package privado usa `metriquora`, coherente con el producto. La carpeta local `marketingcalc` se mantiene como detalle de entorno y puede renombrarse fuera de esta fase.
 - README, documentación técnica, case study, `.gitignore` y CI están preparados.
 - No hay badges que dependan de repositorio, deployment o cobertura inexistentes.
 - No se añade `CONTRIBUTING.md` mientras exista un único mantenedor y no haya flujo de contribuciones.

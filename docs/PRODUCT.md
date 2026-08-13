@@ -1,14 +1,14 @@
-# MarketingCalc — Definición de producto
+# Metriquora — Definición de producto
 
 ## Decisión de marca
 
-El nombre definitivo aprobado es **Metriquora** y el dominio adquirido es `metriquora.com`. El propósito, catálogo, modelo causal y arquitectura de producto no cambian con el rebranding. La producción conserva temporalmente el nombre anterior hasta ejecutar una migración visual y editorial coordinada; dominio, DNS y metadata absoluta permanecen fuera de alcance hasta Phase 11.
+El nombre definitivo aprobado es **Metriquora** y el dominio adquirido es `metriquora.com`. El propósito, catálogo, modelo causal y arquitectura de producto no cambian con el rebranding. La marca visible, la metadata y los datos estructurados ya están coordinados; dominio, DNS y metadata absoluta permanecen fuera de alcance hasta Phase 11.
 
 La idea rectora de marca es «Entiende los números detrás de tus campañas». `BRAND.md` define nombre, voz y restricciones; `VISUAL_DIRECTION.md` define cómo diferenciar homepage, calculadoras y simulador sin comprometer utilidad.
 
 ## Propósito
 
-MarketingCalc es una plataforma web gratuita de calculadoras y herramientas para tomar decisiones de marketing digital y negocio. Su producto principal no es el contenido editorial: son herramientas rápidas, precisas, comprensibles y utilizables sin registro. El contenido explica, contextualiza y ayuda a interpretar cada cálculo.
+Metriquora es una plataforma web gratuita de calculadoras y herramientas para tomar decisiones de marketing digital y negocio. Su producto principal no es el contenido editorial: son herramientas rápidas, precisas, comprensibles y utilizables sin registro. El contenido explica, contextualiza y ayuda a interpretar cada cálculo.
 
 ## Problema
 
@@ -110,7 +110,7 @@ No se fijan objetivos numéricos hasta disponer de una línea base real.
 
 ## Campaign Profitability Simulator
 
-Es la evolución diferencial de MarketingCalc. Conecta presupuesto, impresiones, CTR, CPC, conversión, ticket, margen y costes adicionales para derivar clics, conversiones, ingresos, costes, beneficio, CPA, CPC, ROAS, ROI, punto de equilibrio y margen final.
+Es la evolución diferencial de Metriquora. Conecta presupuesto, impresiones, CTR, CPC, conversión, ticket, margen y costes adicionales para derivar clics, conversiones, ingresos, costes, beneficio, CPA, CPC, ROAS, ROI, punto de equilibrio y margen final.
 
 El modelo causal MVP está aceptado en el ADR 006 y se detalla en `CAMPAIGN_SIMULATOR_MODEL.md`. Será cost-driven: inversión publicitaria, CPC, tasa de conversión, ticket medio, margen bruto y costes adicionales son inputs; el resto se deriva. Impresiones, CPM y CTR pertenecen a un posible modo funnel-driven futuro y no se mezclarán como fuentes de verdad del mismo escenario.
 
@@ -165,7 +165,7 @@ Resueltas para el MVP:
 
 ### Definición editorial de CPA
 
-MarketingCalc interpreta inicialmente CPA (*Cost per Acquisition* o *Cost per Action*) como **coste por conversión**: inversión publicitaria dividida entre las acciones objetivo conseguidas. Una conversión es el evento discreto definido para la campaña, por ejemplo una compra, lead, registro, reserva, descarga u otra acción objetivo. Por ello, la entrada de conversiones admite solo enteros no negativos; para calcular el CPA necesita ser mayor que cero.
+Metriquora interpreta inicialmente CPA (*Cost per Acquisition* o *Cost per Action*) como **coste por conversión**: inversión publicitaria dividida entre las acciones objetivo conseguidas. Una conversión es el evento discreto definido para la campaña, por ejemplo una compra, lead, registro, reserva, descarga u otra acción objetivo. Por ello, la entrada de conversiones admite solo enteros no negativos; para calcular el CPA necesita ser mayor que cero.
 
 CPA no equivale a CAC. CPA mide el coste publicitario de una acción concreta; CAC mide el coste total de adquirir específicamente un cliente y puede incluir costes adicionales a la publicidad. CAC permanece como una métrica futura separada.
 

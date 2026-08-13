@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     description:
       "Calcula el coste medio de cada conversión con la inversión publicitaria y las conversiones de tu campaña.",
     locale: "es_ES",
-    siteName: "MarketingCalc",
+    siteName: "Metriquora",
     title: "Calculadora CPA",
     type: "website",
   },
@@ -24,7 +24,7 @@ const structuredData = {
   description:
     "Calculadora gratuita para obtener el coste por conversión a partir de la inversión publicitaria y las conversiones.",
   isAccessibleForFree: true,
-  name: "Calculadora CPA de MarketingCalc",
+  name: "Calculadora CPA de Metriquora",
   offers: {
     "@type": "Offer",
     price: 0,
@@ -68,7 +68,7 @@ export default function CpaCalculatorPage() {
             <h2 id="what-is-cpa">¿Qué es el CPA?</h2>
             <p>
               CPA significa <em>Cost per Acquisition</em> o{" "}
-              <em>Cost per Action</em>. En MarketingCalc lo usamos como coste por
+              <em>Cost per Action</em>. En Metriquora lo usamos como coste por
               conversión: cuánto inviertes en publicidad, de media, por cada
               acción objetivo conseguida.
             </p>
@@ -115,7 +115,7 @@ export default function CpaCalculatorPage() {
               El CPA mide el coste de conseguir una acción o conversión concreta.
               El CAC mide el coste total de adquirir un cliente, puede incluir más
               costes además de la publicidad y se refiere específicamente a
-              clientes adquiridos. MarketingCalc tratará el CAC como una métrica
+              clientes adquiridos. Metriquora tratará el CAC como una métrica
               separada.
             </p>
           </section>

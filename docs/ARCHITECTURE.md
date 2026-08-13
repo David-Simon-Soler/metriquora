@@ -1,8 +1,8 @@
-# MarketingCalc — Arquitectura técnica propuesta
+# Metriquora — Arquitectura técnica propuesta
 
 ## Estado de este documento
 
-La arquitectura base está implementada con seis calculadoras públicas y un simulador cost-driven. Cada herramienta conserva página de servidor, isla interactiva, parseo, dominio y formato. Phase 6 confirma que MarketingCalc comparte infraestructura y estado mecánico, no fórmulas ni formularios configurados. Phase 7 fijó el dominio puro del simulador y Phase 8 publica su primera UI sin cambiar el modelo causal.
+La arquitectura base está implementada con seis calculadoras públicas y un simulador cost-driven. Cada herramienta conserva página de servidor, isla interactiva, parseo, dominio y formato. Phase 6 confirma que Metriquora comparte infraestructura y estado mecánico, no fórmulas ni formularios configurados. Phase 7 fijó el dominio puro del simulador y Phase 8 publica su primera UI sin cambiar el modelo causal.
 
 El rebranding aprobado a Metriquora es una migración de presentación, contenido y metadata, no de dominio matemático. La siguiente fase visual debe conservar Server Components, islas cliente, rutas, contratos y límites de capa. Assets de marca vivirán en convenciones de metadata de `src/app` o en `public/brand`; no se introducirán loaders, CMS ni librerías visuales para alojarlos.
 

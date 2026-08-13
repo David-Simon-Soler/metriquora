@@ -14,8 +14,8 @@ describe("normalizeSiteUrl", () => {
   );
 
   it("normalizes the origin and trailing slashes", () => {
-    expect(normalizeSiteUrl(" HTTPS://MarketingCalc.es/// ", "production")).toBe(
-      "https://marketingcalc.es",
+    expect(normalizeSiteUrl(" HTTPS://EXAMPLE.TEST/// ", "production")).toBe(
+      "https://example.test",
     );
   });
 
@@ -27,17 +27,17 @@ describe("normalizeSiteUrl", () => {
 
   it.each([
     ["not-a-url", "URL absoluta válida"],
-    ["ftp://marketingcalc.es", "HTTP o HTTPS"],
-    ["https://marketingcalc.es/es", "solo el origen"],
-    ["https://marketingcalc.es?source=test", "query string"],
-    ["https://user:secret@marketingcalc.es", "credenciales"],
+    ["ftp://example.test", "HTTP o HTTPS"],
+    ["https://example.test/es", "solo el origen"],
+    ["https://example.test?source=test", "query string"],
+    ["https://user:secret@example.test", "credenciales"],
   ])("rejects invalid configuration %s", (value, message) => {
     expect(() => normalizeSiteUrl(value, "production")).toThrowError(message);
   });
 
   it("requires HTTPS in production", () => {
     expect(() =>
-      normalizeSiteUrl("http://marketingcalc.es", "production"),
+      normalizeSiteUrl("http://example.test", "production"),
     ).toThrowError("HTTPS en producción");
   });
 

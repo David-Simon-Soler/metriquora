@@ -1,4 +1,4 @@
-# MarketingCalc — Modelo del Campaign Profitability Simulator
+# Metriquora — Modelo del Campaign Profitability Simulator
 
 ## 1. Objetivo del simulador
 

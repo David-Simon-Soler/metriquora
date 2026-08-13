@@ -1,4 +1,4 @@
-# MarketingCalc — Estrategia SEO
+# Metriquora — Estrategia SEO
 
 ## Principio rector
 
@@ -127,11 +127,11 @@ El sitemap incluirá solo URLs canónicas, indexables y con estado correcto. Se 
 
 `lastmod` representará cambios sustanciales reales, no la fecha de cada build. Si el sitio crece, se dividirá por tipo o idioma solo cuando sea necesario.
 
-**Decisión de Phase 9:** no se crea todavía `sitemap.ts`. Un sitemap exige URLs absolutas y el proyecto no conoce dominio, protocolo ni host canónicos. Se añadirá después del despliegue con `/es` y las siete herramientas, nunca con un host ficticio.
+**Decisión vigente:** no se crea todavía `sitemap.ts`. Aunque `metriquora.com` está adquirido, Phase 11 debe activar y validar protocolo, host canónico y despliegue antes de publicar URLs absolutas. Se añadirá entonces con `/es` y las siete herramientas, nunca con un host ficticio.
 
 ## Robots
 
-`robots.txt` permite rastrear todo el sitio mediante `User-agent: *` y `Allow: /`. No enlaza todavía un sitemap porque ese campo exige una URL absoluta y el host no está definido. No se usa para proteger información sensible ni como sustituto de autenticación. Entornos preview o staging deben impedir indexación mediante controles de plataforma y, como defensa adicional, cabeceras/meta apropiadas; no depender solo de `robots.txt`.
+`robots.txt` permite rastrear todo el sitio mediante `User-agent: *` y `Allow: /`. No enlaza todavía un sitemap porque el host adquirido aún no está activado ni validado como origen canónico. No se usa para proteger información sensible ni como sustituto de autenticación. Entornos preview o staging deben impedir indexación mediante controles de plataforma y, como defensa adicional, cabeceras/meta apropiadas; no depender solo de `robots.txt`.
 
 Las rutas internas futuras (cuenta, API, búsqueda con parámetros) tendrán una política específica. Bloquear rastreo no equivale a `noindex`.
 
@@ -144,7 +144,7 @@ Las rutas internas futuras (cuenta, API, búsqueda con parámetros) tendrán una
 - si se publica otro idioma, cada versión usará canonical propio y se evaluará `hreflang` recíproco, incluido `x-default` cuando proceda;
 - contenido similar se consolida; canonical no será una excusa para publicar duplicados.
 
-**Pendiente:** dominio definitivo y host canónico. La política acordada es sin barra final, coincidiendo con el comportamiento predeterminado de Next.js. Hasta conocer el host no se publican canonicals absolutos ficticios. `SITE_URL` ya valida y normaliza el origen en servidor, y el layout solo activa `metadataBase` cuando está configurada.
+**Pendiente:** activar `metriquora.com` y decidir/validar el host canónico. La política acordada es sin barra final, coincidiendo con el comportamiento predeterminado de Next.js. Hasta completar Phase 11 no se publican canonicals absolutos. `SITE_URL` ya valida y normaliza el origen en servidor, y el layout solo activa `metadataBase` cuando está configurada.
 
 Las URLs que necesitarán autocanonical al cerrar el host son `/es`, `/es/roas-calculator`, `/es/cpa-calculator`, `/es/cpc-calculator`, `/es/cpm-calculator`, `/es/ctr-calculator`, `/es/conversion-rate-calculator` y `/es/campaign-profitability-simulator`. En ese mismo cambio se configurará `metadataBase`, `openGraph.url`, redirects de host/protocolo/barra y el sitemap. No se publica `hreflang` mientras solo exista español.
 
@@ -220,7 +220,7 @@ Antes de publicar o actualizar una URL:
 
 ## Homepage y página About
 
-`/es` es una homepage compacta: identifica visualmente Metriquora, explica la propuesta de calcular, conectar y entender campañas, destaca el simulador, agrupa las seis calculadoras y explica la relación entre métricas. No intenta sustituir cada landing ni añade narrativa comercial de SaaS. La metadata y el Open Graph conservan temporalmente MarketingCalc hasta la migración coordinada de Phase 10.6D; no se cambia el host, canonical, sitemap ni `SITE_URL` en el rediseño visual.
+`/es` es una homepage compacta: identifica visualmente Metriquora, explica la propuesta de calcular, conectar y entender campañas, destaca el simulador, agrupa las seis calculadoras y explica la relación entre métricas. No intenta sustituir cada landing ni añade narrativa comercial de SaaS. Desde Phase 10.6D, la marca visible, metadata, Open Graph y los siete `WebApplication` son coherentes con Metriquora; el host, canonical, sitemap y `SITE_URL` permanecen sin activar hasta Phase 11.
 
 No se crea una página About en Phase 9. Será recomendable antes de un lanzamiento público si puede identificar de forma verificable al responsable, la metodología, la política editorial y los canales de contacto. No debe publicarse con autoría, credenciales o identidad de relleno.
 

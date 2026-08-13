@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description:
       "Calcula, analiza y entiende campañas con herramientas gratuitas, fórmulas transparentes y resultados claros.",
     locale: "es_ES",
-    siteName: "MarketingCalc",
+    siteName: "Metriquora",
     title: "Calculadoras de marketing gratuitas",
     type: "website",
   },

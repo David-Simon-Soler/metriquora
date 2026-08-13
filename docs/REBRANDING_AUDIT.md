@@ -1,5 +1,11 @@
 # Metriquora — Auditoría de rebranding
 
+## Estado posterior a Phase 10.6D
+
+El rebranding coordinado está completado en marca visible, metadata, Open Graph, siete objetos `WebApplication`, README, documentación viva, package y tests. `metriquora.com` está adquirido, pero no se ha activado: `SITE_URL`, `metadataBase` efectiva, canonical, sitemap, DNS y deployment permanecen reservados para Phase 11.
+
+Las referencias al nombre anterior que siguen en este documento pertenecen al snapshot previo y se conservan deliberadamente como trazabilidad. También permanecen dos referencias en ADR 001 y ADR 005 porque describen el contexto histórico en el momento de la decisión. La carpeta local conserva su nombre anterior como detalle de entorno; no forma parte del producto publicado.
+
 Snapshot realizado antes de sustituir la marca visible. Búsqueda case-insensitive de `MarketingCalc`, `marketingcalc` y variantes con espacio: 77 coincidencias en 31 archivos versionados, incluyendo dos coincidencias del lockfile. No se realizó reemplazo en esta fase.
 
 ## A. Marca visible que deberá cambiar

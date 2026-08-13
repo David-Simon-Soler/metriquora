@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     description:
       "Calcula el retorno de tu inversión publicitaria con una fórmula transparente y un resultado fácil de interpretar.",
     locale: "es_ES",
-    siteName: "MarketingCalc",
+    siteName: "Metriquora",
     title: "Calculadora ROAS",
     type: "website",
   },
@@ -24,7 +24,7 @@ const structuredData = {
   description:
     "Calculadora gratuita para obtener el ROAS a partir de la inversión publicitaria y los ingresos atribuibles.",
   isAccessibleForFree: true,
-  name: "Calculadora ROAS de MarketingCalc",
+  name: "Calculadora ROAS de Metriquora",
   offers: {
     "@type": "Offer",
     price: 0,

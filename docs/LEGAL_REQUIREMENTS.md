@@ -1,4 +1,4 @@
-# MarketingCalc — Requisitos legales y de lanzamiento
+# Metriquora — Requisitos legales y de lanzamiento
 
 Este documento es una lista operativa para preparar el lanzamiento; no constituye asesoramiento legal. La versión final debe revisarse para los países de operación, la entidad responsable y las tecnologías realmente utilizadas.
 
@@ -48,4 +48,3 @@ No se crean páginas legales con placeholders: nombres, contactos, proveedores o
 ## Condición de salida
 
 Analytics, publicidad y páginas legales definitivas permanecen bloqueados hasta disponer de los datos anteriores y una revisión jurídica contextual. El código actual no instala analytics, consentimiento ni AdSense.
-

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     description:
       "Simula la rentabilidad de una campaña conectando adquisición, conversión, margen y costes.",
     locale: "es_ES",
-    siteName: "MarketingCalc",
+    siteName: "Metriquora",
     title: "Simulador de rentabilidad de campañas",
     type: "website",
   },
@@ -24,7 +24,7 @@ const structuredData = {
   description:
     "Simulador gratuito para estimar la rentabilidad de una campaña publicitaria a partir de sus principales supuestos económicos.",
   isAccessibleForFree: true,
-  name: "Simulador de rentabilidad de campañas de MarketingCalc",
+  name: "Simulador de rentabilidad de campañas de Metriquora",
   offers: {
     "@type": "Offer",
     price: 0,
