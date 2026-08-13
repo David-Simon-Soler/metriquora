@@ -88,6 +88,17 @@ test("renders the semantic shell and links to all calculators", async ({
     page.getByRole("link", { name: "Ver calculadoras" }),
   ).toHaveAttribute("href", "#calculators");
   await expect(
+    page.getByRole("link", { name: "Aviso legal" }),
+  ).toHaveAttribute("href", "/es/aviso-legal");
+  await expect(page.getByRole("link", { name: "Privacidad" })).toHaveAttribute(
+    "href",
+    "/es/privacidad",
+  );
+  await expect(page.getByRole("link", { name: "Cookies" })).toHaveAttribute(
+    "href",
+    "/es/cookies",
+  );
+  await expect(
     page.getByRole("link", { name: "Calcular ROAS" }),
   ).toHaveAttribute("href", "/es/roas-calculator");
   await expect(
@@ -151,4 +162,90 @@ test("publishes every canonical tool in the sitemap", async ({ request }) => {
   ]) {
     expect(sitemap).toContain(`<loc>https://metriquora.com${path}</loc>`);
   }
+
+  expect(sitemap).not.toContain("/es/aviso-legal");
+  expect(sitemap).not.toContain("/es/privacidad");
+  expect(sitemap).not.toContain("/es/cookies");
+});
+
+test("serves accessible legal pages without indexing them", async ({ page }) => {
+  const browserErrors: string[] = [];
+
+  page.on("console", (message) => {
+    if (message.type() === "error") browserErrors.push(message.text());
+  });
+  page.on("pageerror", (error) => browserErrors.push(error.message));
+  await page.setViewportSize({ width: 320, height: 800 });
+
+  for (const [path, heading] of [
+    ["/es/aviso-legal", "Aviso legal"],
+    ["/es/privacidad", "Política de privacidad"],
+    ["/es/cookies", "Política de cookies"],
+  ] as const) {
+    const response = await page.goto(path);
+
+    expect(response?.status()).toBe(200);
+    await expect(
+      page.getByRole("heading", { level: 1, name: heading }),
+    ).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex, follow",
+    );
+    await expect(
+      page.getByRole("navigation", { name: "Información legal" }),
+    ).toBeVisible();
+    await expect(page.locator(".legal-placeholder")).toHaveCount(0);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  }
+
+  await page.goto("/es/aviso-legal");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Metriquora" })).toBeFocused();
+  await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(1);
+  await expect(page.locator('main a[href^="tel:"]')).toHaveCount(1);
+
+  expect(browserErrors).toEqual([]);
+});
+
+test("returns the production security baseline without application cookies", async ({
+  request,
+}) => {
+  const response = await request.get("/es");
+  const headers = response.headers();
+
+  expect(response.ok()).toBe(true);
+  expect(headers["content-security-policy"]).toBe(
+    "base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'",
+  );
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["x-frame-options"]).toBe("DENY");
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  expect(headers["permissions-policy"]).toBe(
+    "camera=(), geolocation=(), microphone=()",
+  );
+  expect(headers["x-powered-by"]).toBeUndefined();
+  expect(headers["set-cookie"]).toBeUndefined();
+});
+
+test("returns a real noindex 404 with a route back home", async ({
+  page,
+}) => {
+  const response = await page.goto("/es/ruta-que-no-existe");
+
+  expect(response?.status()).toBe(404);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Esta página no existe." }),
+  ).toBeVisible();
+  const robotsMetadata = page.locator('meta[name="robots"]');
+  await expect(robotsMetadata).toHaveCount(1);
+  await expect(robotsMetadata).toHaveAttribute("content", "noindex");
+  await expect(page.getByRole("link", { name: "Volver al inicio" })).toHaveAttribute(
+    "href",
+    "/es",
+  );
 });

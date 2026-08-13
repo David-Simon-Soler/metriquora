@@ -328,25 +328,47 @@ Añade `public/brand/metriquora-og.png` (1200 × 630; 22.993 B) y su fuente repr
 
 **Objetivo:** desplegar de forma controlada con dominio definitivo y activar las señales SEO absolutas preparadas.
 
+### Phase 11.1 — Production Readiness & Legal Foundation
+
+**Estado:** implementada localmente, bloqueada para lanzamiento definitivo por datos del propietario.
+
+Añade Aviso legal, Privacidad y Cookies como Server Components estáticos accesibles desde el footer. Los placeholders se identifican visual y semánticamente, las rutas permanecen `noindex` y fuera del sitemap hasta revisión. La privacidad refleja el procesamiento cliente verificado y separa los inputs de los logs potenciales del hosting. No se añaden cookies, banner, CMP, Analytics, AdSense, backend, assets, dependencias ni JavaScript cliente. La arquitectura futura de consentimiento queda documentada con denegación por defecto. Se añaden protección contra embedding y una CSP parcial compatible con el baseline.
+
+### Phase 11.2 — Legal completion & production verification
+
+**Estado:** completada hasta el límite de los datos confirmados; bloqueada para cierre jurídico e integración por información del titular y de la cuenta de Vercel.
+
+Verifica externamente el apex, redirect `www`, HTTPS, metadata, sitemap, robots, assets, JSON-LD, headers y 404. Documenta Vercel como proveedor real y mantiene pendientes plan, contrato, retención efectiva, subencargados y garantías. La release candidate local conserva los placeholders personales y sigue sin deployment manual. Analytics, AdSense, Search Console y cambios DNS permanecen fuera de alcance.
+
 **Entregables:**
 
-- proyecto Vercel vinculado y `SITE_URL` configurada;
-- dominio, DNS, HTTPS, variante de host y redirects definitivos;
-- canonicals, `openGraph.url`, sitemap y referencia desde robots;
-- verificación de producción, headers, 404, HTML y recorridos críticos;
-- Search Console verificada y sitemap enviado;
-- rollback y responsable documentados.
+- Vercel y `SITE_URL=https://metriquora.com` verificados mediante su resultado público;
+- dominio apex, HTTPS y redirects raíz/`www` comprobados sin cambiar DNS;
+- canonical, Open Graph/Twitter, sitemap, robots, iconos y JSON-LD comprobados;
+- inventario de headers, cookies, privacidad y diferencias entre producción y worktree;
+- datos personales y contractuales pendientes enumerados sin inferencias;
+- calidad local completa y release candidate preparada para integración autorizada.
 
-**Dependencias:** dominio adquirido, acceso a Vercel/DNS/Search Console, datos legales y decisiones listadas en `PRODUCTION_READINESS.md`.
+**Dependencias pendientes:** confirmación expresa de datos del titular, plan/contrato/configuración de Vercel, revisión jurídica e integración/deployment autorizados.
 
 **Criterios de finalización:**
 
-- las ocho URLs canónicas responden 200 y `/` redirige 308;
+- las ocho URLs canónicas figuran en sitemap y responden 200;
 - solo una variante de protocolo/host/barra queda accesible sin redirect;
 - sitemap contiene exactamente las ocho URLs indexables;
 - metadata y schema contienen únicamente el dominio real;
-- E2E y checklist manual pasan contra producción;
+- E2E local y checklist externo pasan, con las divergencias pre-deployment documentadas;
 - no se habilita medición sin una decisión separada.
+
+### Phase 11.3 — Legal finalization, controlled release & production audit
+
+**Estado:** preparada para release controlada.
+
+Completa la identidad y los canales del titular con datos confirmados, elimina placeholders visibles, mantiene una formulación prudente bajo marco español y conserva las tres páginas `noindex, follow` hasta revisión jurídica profesional. Valida localmente, integra en un único commit, publica mediante la integración Git existente y audita el resultado real sin modificar DNS, dominio o `SITE_URL`.
+
+**Decisión de indexación:** las páginas legales continúan fuera del sitemap de las ocho URLs SEO principales. Son públicas y accesibles desde el footer, pero no se presentan todavía como textos jurídicamente revisados.
+
+**Siguiente fase recomendada:** Phase 11.4 — Search Console, Indexation & SEO Production Audit. Requiere autorización separada y no incluye Analytics ni AdSense.
 
 ## Phase 12 — Analytics
 

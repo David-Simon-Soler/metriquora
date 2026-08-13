@@ -4,10 +4,6 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Página no encontrada",
   description: "La página solicitada no existe en Metriquora.",
-  robots: {
-    follow: true,
-    index: false,
-  },
 };
 
 export default function NotFoundPage() {

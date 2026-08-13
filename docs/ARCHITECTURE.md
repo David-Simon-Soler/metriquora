@@ -22,7 +22,7 @@ El rebranding aprobado a Metriquora es una migración de presentación, contenid
 - **React Server Components** como opción por defecto; Client Components solo en las islas interactivas de cálculo.
 - **Tailwind CSS** para estilos y tokens, con variables CSS para temas.
 - **shadcn/ui** como fuente selectiva de patrones accesibles, no como dependencia conceptual de todo el dominio.
-- **Vercel** como destino inicial de despliegue.
+- **Vercel** como proveedor real de despliegue, hosting y CDN.
 - **Vitest** para tests unitarios y **Playwright** para pruebas de navegador, según el ADR 003.
 
 No se propone base de datos, API propia, autenticación ni gestor de estado global para la primera versión.
@@ -59,6 +59,9 @@ src/
     not-found.tsx
     page.tsx
     es/
+      aviso-legal/
+      cookies/
+      privacidad/
       cpa-calculator/
         page.tsx
       cpc-calculator/
@@ -69,6 +72,7 @@ src/
       roas-calculator/
         page.tsx
     robots.ts
+    sitemap.ts
   config/
     site-url.ts          # origen público opcional, server-side y validado
   components/
@@ -112,6 +116,14 @@ public/
 ```
 
 Se evitan capas vacías y abstracciones anticipadas. Las siete páginas de herramienta son Server Components; únicamente su formulario cruza por separado el límite de cliente. Cada ruta incluye la isla interactiva de su herramienta. `useCalculatorState` comparte solo las transiciones mecánicas de error y resultado; parsing, foco, mensajes, campos y dominio permanecen explícitos. El simulador reutiliza este hook, pero conserva formulario y presentación propios por su mayor número de inputs y grupos de resultados.
+
+Las tres páginas legales son Server Components estáticos y comparten solo una composición editorial. No añaden backend, persistencia ni JavaScript cliente. Se publican con `noindex, follow` y permanecen fuera del sitemap hasta recibir revisión jurídica profesional.
+
+## Frontera de infraestructura de producción
+
+`https://metriquora.com` se sirve actualmente desde Vercel y `www` redirige al dominio apex. Vercel termina HTTPS, distribuye los artefactos prerenderizados y añade headers de plataforma como HSTS. Esto no convierte la aplicación en un backend: no existen Route Handlers, Server Actions, base de datos, cuentas ni persistencia propia.
+
+El dominio matemático y los valores de formulario no cruzan la frontera cliente. Las solicitudes HTTP ordinarias sí llegan a Vercel y pueden producir datos técnicos de red y observabilidad. Plan, Log Drains, retención efectiva, contrato, subencargados y transferencias pertenecen a la configuración externa de la cuenta y no se infieren desde el repositorio.
 
 ## Separación entre UI y dominio
 
@@ -259,6 +271,8 @@ El lanzamiento inicial usa español para España y rutas con prefijo (`/es/...`)
 ## Observabilidad y analytics futuros
 
 Se definirá una interfaz pequeña para eventos (`calculator_viewed`, `calculation_completed`, `validation_error`, `related_tool_clicked`) y se implementará el proveedor detrás de ella. Los eventos incluirán identificador de herramienta y contexto técnico, no valores financieros introducidos. Esquema, consentimiento, retención y proveedor se decidirán en la fase de Analytics.
+
+La frontera futura tendrá categorías `necessary`, `analytics` y `advertising`, con las dos últimas denegadas por defecto. Los adaptadores se cargarán solo tras una elección válida; no se almacenarán ni reproducirán interacciones previas. `MEASUREMENT_PLAN.md` contiene el contrato completo. No se introduce código hasta conocer proveedor, base, almacenamiento y territorios.
 
 ## Decisiones técnicas importantes
 

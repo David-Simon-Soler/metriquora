@@ -27,7 +27,7 @@ El simulador usa un modelo causal cost-driven. Inversión, CPC, tasa de conversi
 - Dominio matemático puro, separado de React, parsing, formato y contenido.
 - Parsing localizado `es-ES`, porcentajes fraccionales y redondeo solo en presentación.
 - Componentes accesibles propios y Tailwind CSS 4 sin una librería visual adicional.
-- `SITE_URL` opcional y solo de servidor, validada antes de habilitar metadata absoluta.
+- `SITE_URL` opcional y solo de servidor; si falta, el código usa el origen canónico actual `https://metriquora.com`.
 - Sin base de datos, autenticación, analytics, publicidad ni trackers.
 
 ## Calidad
@@ -69,7 +69,7 @@ Playwright necesita Chromium instalado una vez:
 npx playwright install chromium
 ```
 
-`SITE_URL` es opcional durante desarrollo. Cuando exista un dominio, se configurará como un origen HTTPS sin ruta ni barra final:
+`SITE_URL` es opcional y permite sustituir de forma validada el origen canónico configurado. Debe ser un origen HTTPS sin ruta ni barra final en producción:
 
 ```bash
 SITE_URL=https://dominio-real.com
@@ -103,6 +103,8 @@ docs/             producto, arquitectura, SEO, modelo y lanzamiento
 
 Los cálculos se ejecutan localmente en el navegador. Los inputs, escenarios y resultados no se envían ni almacenan. El proyecto no instala analytics, cookies de marketing, consentimiento ni publicidad mientras no exista una necesidad y una revisión legal concretas.
 
+Las peticiones web se sirven mediante Vercel y pueden producir datos técnicos en su infraestructura. El plan, la retención efectiva, los subencargados aplicables y la configuración contractual de la cuenta deben confirmarse mediante revisión jurídica y contractual. Aviso legal, Privacidad y Cookies son accesibles desde el footer y permanecen `noindex` hasta completar esa revisión.
+
 ## Estado
 
-Pre-launch. `metriquora.com` está adquirido, pero no está activado ni configurado. El código está preparado para activar metadata absoluta y ejecutar un lanzamiento controlado; todavía no existe despliegue, Search Console ni medición.
+Release legal integrada. El sitio usa Vercel, `https://metriquora.com` como host canónico, HTTPS y redirect de `www` al apex. No existe activación de Search Console, Analytics, publicidad o consentimiento.

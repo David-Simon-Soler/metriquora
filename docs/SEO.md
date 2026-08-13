@@ -6,7 +6,7 @@ El crecimiento orgánico debe ser consecuencia de resolver una intención real. 
 
 ## Arquitectura de información
 
-Arquitectura pública implementada:
+Arquitectura de la release candidate local:
 
 ```text
 /                                      # redirect a /es
@@ -18,9 +18,12 @@ Arquitectura pública implementada:
 /es/ctr-calculator
 /es/conversion-rate-calculator
 /es/campaign-profitability-simulator
+/es/aviso-legal                       # borrador noindex
+/es/privacidad                        # borrador noindex
+/es/cookies                           # inventario técnico noindex
 ```
 
-No se publican rutas de herramientas hasta que estén completas. `/es` funciona como índice útil del catálogo; no existen categorías o landings vacías. Las futuras páginas editoriales o legales solo se crearán cuando tengan contenido y datos reales.
+No se publican rutas de herramientas hasta que estén completas. `/es` funciona como índice útil del catálogo; no existen categorías o landings vacías. Las páginas legales son una excepción controlada: contienen los datos confirmados del titular, enlazan desde el footer y declaran `noindex, follow` hasta su revisión jurídica profesional.
 
 ### Decisiones de URL
 
@@ -93,8 +96,8 @@ Cada página indexable tendrá:
 
 - `title` único, descriptivo y acorde a la intención;
 - meta description útil y honesta, sin repetir keywords mecánicamente;
-- canonical absoluto cuando exista un host definitivo;
-- Open Graph con título y descripción; la imagen social aprobada se publica como asset, pero su URL absoluta solo se emite cuando exista una `SITE_URL` válida;
+- canonical absoluto sobre el host definitivo `https://metriquora.com`;
+- Open Graph con título, descripción e imagen social absoluta del mismo apex;
 - metadatos de redes adicionales solo si se mantienen correctamente;
 - idioma, viewport y datos básicos gestionados desde el layout;
 - iconos y nombre de sitio consistentes.
@@ -114,7 +117,7 @@ JSON-LD se generará desde datos fiables y se validará. El marcado no garantiza
 
 ### Decisión para las herramientas públicas
 
-Las seis rutas de calculadora y el simulador publican cada una `WebApplication` porque ofrecen una aplicación web gratuita y funcional. Cada JSON-LD se escribe junto a su página y describe únicamente la herramienta visible: nombre, categoría, compatibilidad, gratuidad y una oferta de 0 EUR. No se usa una factory universal: siete objetos explícitos permiten mantener descripciones específicas sin introducir una abstracción prematura. No se añade `FAQPage`, ratings, reviews ni `Product`. Tampoco se añade `BreadcrumbList` hasta disponer de URL absoluta y dominio definitivo; cuando se añada deberá reflejar exactamente las migas visibles.
+Las seis rutas de calculadora y el simulador publican cada una `WebApplication` porque ofrecen una aplicación web gratuita y funcional. Cada JSON-LD se escribe junto a su página y describe únicamente la herramienta visible: nombre, categoría, compatibilidad, gratuidad y una oferta de 0 EUR. No se usa una factory universal: siete objetos explícitos permiten mantener descripciones específicas sin introducir una abstracción prematura. No se añade `FAQPage`, ratings, reviews ni `Product`. Cada herramienta incluye además un `BreadcrumbList` absoluto que refleja sus migas visibles.
 
 ## Sitemap
 
@@ -127,11 +130,11 @@ El sitemap incluirá solo URLs canónicas, indexables y con estado correcto. Se 
 
 `lastmod` representará cambios sustanciales reales, no la fecha de cada build. Si el sitio crece, se dividirá por tipo o idioma solo cuando sea necesario.
 
-**Decisión vigente:** no se crea todavía `sitemap.ts`. Aunque `metriquora.com` está adquirido, Phase 11 debe activar y validar protocolo, host canónico y despliegue antes de publicar URLs absolutas. Se añadirá entonces con `/es` y las siete herramientas, nunca con un host ficticio.
+**Decisión vigente:** `sitemap.ts` fija `https://metriquora.com` mediante la configuración canónica y contiene `/es` y las siete herramientas. Las tres páginas legales permanecen fuera mientras sean `noindex`; se reevaluarán únicamente tras completar la revisión jurídica.
 
 ## Robots
 
-`robots.txt` permite rastrear todo el sitio mediante `User-agent: *` y `Allow: /`. No enlaza todavía un sitemap porque el host adquirido aún no está activado ni validado como origen canónico. No se usa para proteger información sensible ni como sustituto de autenticación. Entornos preview o staging deben impedir indexación mediante controles de plataforma y, como defensa adicional, cabeceras/meta apropiadas; no depender solo de `robots.txt`.
+`robots.txt` permite rastrear todo el sitio mediante `User-agent: *` y `Allow: /` y enlaza el sitemap del host configurado. El `noindex` de las páginas legales está en su metadata, no en `robots.txt`, para permitir que los robots lean la directiva. Entornos preview o staging deben impedir indexación mediante controles de plataforma y, como defensa adicional, cabeceras/meta apropiadas; no depender solo de `robots.txt`.
 
 Las rutas internas futuras (cuenta, API, búsqueda con parámetros) tendrán una política específica. Bloquear rastreo no equivale a `noindex`.
 
@@ -144,11 +147,9 @@ Las rutas internas futuras (cuenta, API, búsqueda con parámetros) tendrán una
 - si se publica otro idioma, cada versión usará canonical propio y se evaluará `hreflang` recíproco, incluido `x-default` cuando proceda;
 - contenido similar se consolida; canonical no será una excusa para publicar duplicados.
 
-**Pendiente:** activar `metriquora.com` y decidir/validar el host canónico. La política acordada es sin barra final, coincidiendo con el comportamiento predeterminado de Next.js. Hasta completar Phase 11 no se publican canonicals absolutos. `SITE_URL` ya valida y normaliza el origen en servidor, y el layout solo activa `metadataBase` cuando está configurada.
+**Verificado:** `https://metriquora.com` es el host canónico, usa HTTPS y política sin barra final. `https://www.metriquora.com/es` redirige 308 al apex, y `/` redirige 308 a `/es`. `SITE_URL=https://metriquora.com` está configurada en Vercel Production y el código conserva el mismo origen como fallback validado.
 
-La imagen compartida `public/brand/metriquora-og.png` ya está lista en 1200 × 630. Next.js exige una URL absoluta para `openGraph.images`; sin `metadataBase` sustituiría el origen por `http://localhost:3000`. Para no publicar ese host ficticio, `src/config/social-image.ts` omite `og:image` y `twitter:image` mientras `SITE_URL` no exista. Cuando Phase 11 configure el origen real, las ocho rutas emitirán automáticamente la misma URL absoluta, con dimensiones y alt; Twitter/X usa `summary_large_image`. No se duplica un `twitter-image` porque la composición es idéntica.
-
-Las URLs que necesitarán autocanonical al cerrar el host son `/es`, `/es/roas-calculator`, `/es/cpa-calculator`, `/es/cpc-calculator`, `/es/cpm-calculator`, `/es/ctr-calculator`, `/es/conversion-rate-calculator` y `/es/campaign-profitability-simulator`. En ese mismo cambio se configurará `metadataBase`, `openGraph.url`, redirects de host/protocolo/barra y el sitemap; la imagen social condicional quedará activa con ese origen. No se publica `hreflang` mientras solo exista español.
+La imagen compartida `public/brand/metriquora-og.png` está publicada en 1200 × 630. Las ocho rutas emiten su URL absoluta sobre el apex, con dimensiones y alt; Twitter/X usa `summary_large_image`. La comprobación pública de `/es` confirmó canonical, `og:url`, `og:image`, Twitter/X, favicon, Apple icon y JSON-LD absolutos, sin localhost. No se publica `hreflang` mientras solo exista español.
 
 ## Core Web Vitals y rendimiento
 
@@ -222,7 +223,7 @@ Antes de publicar o actualizar una URL:
 
 ## Homepage y página About
 
-`/es` es una homepage compacta: identifica visualmente Metriquora, explica la propuesta de calcular, conectar y entender campañas, destaca el simulador, agrupa las seis calculadoras y explica la relación entre métricas. No intenta sustituir cada landing ni añade narrativa comercial de SaaS. Desde Phase 10.6D, la marca visible, metadata, Open Graph y los siete `WebApplication` son coherentes con Metriquora; el host, canonical, sitemap y `SITE_URL` permanecen sin activar hasta Phase 11.
+`/es` es una homepage compacta: identifica visualmente Metriquora, explica la propuesta de calcular, conectar y entender campañas, destaca el simulador, agrupa las seis calculadoras y explica la relación entre métricas. No intenta sustituir cada landing ni añade narrativa comercial de SaaS. Canonical, sitemap, Open Graph y JSON-LD con `https://metriquora.com` están verificados en producción.
 
 No se crea una página About en Phase 9. Será recomendable antes de un lanzamiento público si puede identificar de forma verificable al responsable, la metodología, la política editorial y los canales de contacto. No debe publicarse con autoría, credenciales o identidad de relleno.
 

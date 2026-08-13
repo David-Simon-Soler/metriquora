@@ -4,6 +4,8 @@
 
 La medición debe responder preguntas de producto y adquisición con el mínimo dato posible. No se instrumenta nada en esta fase. Antes de activar un proveedor se decidirán finalidad, base jurídica, consentimiento, retención, regiones de proceso y documentación de privacidad.
 
+El dominio ya está operativo en Vercel, pero la verificación de Phase 11.2 confirma que la aplicación sigue sin Analytics, AdSense, CMP, píxeles, almacenamiento de preferencias ni solicitudes a proveedores de medición. Search Console tampoco se activa en esta fase. El deployment no cambia por sí solo las puertas de decisión siguientes.
+
 ## Preguntas y fuentes
 
 | Pregunta | Fuente principal | Motivo |
@@ -38,6 +40,31 @@ Los nombres y propiedades se cerrarán antes de implementar para evitar eventos 
 - No registrar errores con payloads o formularios completos.
 - Documentar cualquier transferencia internacional y contrato aplicable.
 
+## Arquitectura de consentimiento preparada, no implementada
+
+La futura integración conservará una frontera desacoplada del dominio matemático:
+
+```text
+preferencia verificable
+        │
+        ├── necessary: siempre activa, sin tracker
+        ├── analytics: denegada por defecto → adaptador de medición
+        └── advertising: denegada por defecto → adaptador publicitario
+```
+
+Contrato de activación:
+
+1. ningún SDK, script, píxel, iframe o solicitud de analytics/publicidad se incluye antes de una elección válida cuando sea exigible;
+2. aceptar y rechazar tendrán igual visibilidad y la configuración será granular por finalidad;
+3. los adaptadores de proveedor se cargarán dinámicamente solo tras permiso y no podrán importar el dominio de cálculo;
+4. no se conservarán ni reproducirán eventos ocurridos antes del consentimiento;
+5. retirar la elección impedirá eventos posteriores y eliminará el almacenamiento controlado por Metriquora que corresponda;
+6. una entrada permanente permitirá revisar la elección con la misma facilidad con la que se otorgó;
+7. el estado necesario para recordar preferencias se documentará como tecnología técnica, con nombre, duración y alcance reales;
+8. SSR, HTML y herramientas seguirán funcionando cuando todas las finalidades opcionales estén denegadas.
+
+No se crea todavía interfaz, contexto React, cookie, localStorage, cola de eventos ni adaptador vacío: sin proveedor y requisitos aprobados serían código especulativo y podrían transmitir una garantía falsa.
+
 ## QA previo a activación
 
 1. verificar que cada acción emite como máximo un evento;
@@ -47,6 +74,7 @@ Los nombres y propiedades se cerrarán antes de implementar para evitar eventos 
 5. validar retirada de consentimiento;
 6. comparar conteos con recorridos manuales controlados;
 7. revisar impacto en bundle, solicitudes y Core Web Vitals.
+8. comprobar que el rechazo inicial produce cero solicitudes a proveedores opcionales.
 
 ## Lectura inicial
 
