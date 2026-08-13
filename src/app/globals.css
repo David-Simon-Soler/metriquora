@@ -916,6 +916,14 @@ h4 {
   font-size: 1.125rem;
 }
 
+.error-actions {
+  display: flex;
+  margin-top: var(--space-8);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
+
 @media (hover: hover) {
   .site-brand:hover {
     color: var(--primary);

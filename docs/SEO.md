@@ -144,7 +144,7 @@ Las rutas internas futuras (cuenta, API, búsqueda con parámetros) tendrán una
 - si se publica otro idioma, cada versión usará canonical propio y se evaluará `hreflang` recíproco, incluido `x-default` cuando proceda;
 - contenido similar se consolida; canonical no será una excusa para publicar duplicados.
 
-**Pendiente:** dominio definitivo, host canónico y política de trailing slash. Hasta entonces no se publican canonicals absolutos ficticios.
+**Pendiente:** dominio definitivo y host canónico. La política acordada es sin barra final, coincidiendo con el comportamiento predeterminado de Next.js. Hasta conocer el host no se publican canonicals absolutos ficticios. `SITE_URL` ya valida y normaliza el origen en servidor, y el layout solo activa `metadataBase` cuando está configurada.
 
 Las URLs que necesitarán autocanonical al cerrar el host son `/es`, `/es/roas-calculator`, `/es/cpa-calculator`, `/es/cpc-calculator`, `/es/cpm-calculator`, `/es/ctr-calculator`, `/es/conversion-rate-calculator` y `/es/campaign-profitability-simulator`. En ese mismo cambio se configurará `metadataBase`, `openGraph.url`, redirects de host/protocolo/barra y el sitemap. No se publica `hreflang` mientras solo exista español.
 

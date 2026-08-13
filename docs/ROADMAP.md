@@ -233,75 +233,81 @@ Comparación de escenarios, sensibilidad y recomendaciones pueden convertirse en
 
 El sitemap válido, los canonicals absolutos y la configuración efectiva de Search Console no pueden cerrarse antes de conocer el dominio. No bloquean la finalización del trabajo local de Phase 9 y quedan como gates explícitos de lanzamiento.
 
-## Phase 10 — Analytics
+## Phase 10 — Production & Launch Readiness
+
+**Objetivo:** preparar un lanzamiento profesional sin desplegar ni inventar dominio, metadata absoluta o integraciones.
+
+**Estado:** completada dentro del alcance pre-launch.
+
+**Entregables:**
+
+- fuente de verdad `SITE_URL` solo de servidor, normalizada y probada;
+- soporte condicional de `metadataBase` sin canonical ficticio;
+- mapa canonical, sitemap, robots, host y redirects preparados para activación;
+- headers básicos y estrategia incremental de CSP;
+- 404 con metadata, boundary de error y redirect raíz permanente;
+- auditoría de repositorio, CI, Node, dependencias, privacidad y seguridad;
+- README profesional, case study de portfolio y checklist de producción;
+- plan de medición sin instrumentación ni datos sensibles.
+
+**Criterios de finalización:**
+
+- desarrollo y build funcionan sin dominio;
+- una `SITE_URL` inválida falla antes de publicar metadata;
+- no hay secretos, artefactos locales ni terceros añadidos;
+- calidad automática completa y decisiones pendientes documentadas;
+- no se ha desplegado ni activado analytics, publicidad o cookies.
+
+## Phase 11 — Domain, Deployment & SEO Activation
+
+**Objetivo:** desplegar de forma controlada con dominio definitivo y activar las señales SEO absolutas preparadas.
+
+**Entregables:**
+
+- proyecto Vercel vinculado y `SITE_URL` configurada;
+- dominio, DNS, HTTPS, variante de host y redirects definitivos;
+- canonicals, `openGraph.url`, sitemap y referencia desde robots;
+- verificación de producción, headers, 404, HTML y recorridos críticos;
+- Search Console verificada y sitemap enviado;
+- rollback y responsable documentados.
+
+**Dependencias:** dominio adquirido, acceso a Vercel/DNS/Search Console, datos legales y decisiones listadas en `PRODUCTION_READINESS.md`.
+
+**Criterios de finalización:**
+
+- las ocho URLs canónicas responden 200 y `/` redirige 308;
+- solo una variante de protocolo/host/barra queda accesible sin redirect;
+- sitemap contiene exactamente las ocho URLs indexables;
+- metadata y schema contienen únicamente el dominio real;
+- E2E y checklist manual pasan contra producción;
+- no se habilita medición sin una decisión separada.
+
+## Phase 12 — Analytics
 
 **Objetivo:** medir uso y adquisición con minimización de datos para guiar producto y crecimiento.
 
 **Entregables:**
 
-- plan de medición con preguntas, eventos, propiedades y propietarios;
-- evaluación y elección de proveedor;
-- gestión de consentimiento y documentación de privacidad según mercado;
-- capa desacoplada de instrumentación;
-- dashboard de usuarios, sesiones, landing pages, herramientas, cálculos, navegación interna, país y dispositivo;
-- QA contra eventos duplicados y datos sensibles.
+- proveedor, finalidad, consentimiento, retención y privacidad aprobados;
+- capa desacoplada de instrumentación basada en `MEASUREMENT_PLAN.md`;
+- eventos de uso sin inputs ni resultados financieros;
+- dashboard y QA contra duplicados o datos sensibles.
 
-**Dependencias:** flujos estables; revisión legal/privacidad; proveedor y presupuesto aprobados.
+**Dependencias:** producción estable, revisión legal y proveedor aprobado.
 
-**Criterios de finalización:**
+## Phase 13 — AdSense Readiness
 
-- cada evento responde una pregunta de producto;
-- inputs y resultados financieros no se recopilan;
-- consentimiento y política son coherentes con la implementación;
-- métricas se validan en entorno controlado;
-- scripts no degradan de forma material los Core Web Vitals.
-
-## Phase 11 — AdSense Readiness
-
-**Objetivo:** preparar elegibilidad y layout publicitario sin activar anuncios ni perjudicar la herramienta.
+**Objetivo:** evaluar elegibilidad y layout publicitario sin perjudicar la herramienta.
 
 **Entregables:**
 
-- auditoría de políticas vigentes de AdSense y calidad del sitio;
-- páginas legales, identidad, navegación y contenido revisados;
-- ubicaciones potenciales diseñadas con espacio reservado;
-- presupuesto de rendimiento y plan de consentimiento;
-- criterios go/no-go basados en tráfico, UX y cumplimiento.
+- auditoría de políticas vigentes, privacidad y consentimiento;
+- ubicaciones potenciales sin confusión con controles ni CLS;
+- `ads.txt` cuando corresponda y criterios go/no-go basados en evidencia.
 
-**Dependencias:** sitio con contenido original suficiente, tráfico real, analytics y revisión de políticas actuales.
+**Dependencias:** sitio público con contenido y tráfico reales; aprobación explícita separada.
 
-**Criterios de finalización:**
-
-- la herramienta sigue visible y usable sin interferencias;
-- ubicaciones no se confunden con controles ni inducen clics;
-- no hay layout shifts previstos;
-- privacidad/consentimiento están resueltos;
-- existe aprobación explícita separada antes de integrar AdSense.
-
-## Phase 12 — Launch
-
-**Objetivo:** lanzar de forma controlada un producto observable, rastreable y recuperable.
-
-**Entregables:**
-
-- dominio, DNS, canonical y redirects definitivos;
-- checklist de producción, seguridad, accesibilidad, rendimiento y SEO;
-- monitorización de disponibilidad y errores adecuada al alcance;
-- sitemap enviado y herramientas de webmaster configuradas;
-- plan de rollback y responsables;
-- comunicación de lanzamiento para portfolio/GitHub/LinkedIn basada en hechos.
-
-**Dependencias:** alcance de lanzamiento aprobado; QA; dominio; producción; políticas legales necesarias.
-
-**Criterios de finalización:**
-
-- recorridos críticos pasan en producción y dispositivos representativos;
-- no hay errores críticos de consola, rastreo o metadata;
-- métricas y alertas esenciales funcionan;
-- rollback está probado o documentado;
-- primera revisión post-lanzamiento está calendarizada por el equipo.
-
-## Phase 13 — Iteration & Growth
+## Phase 14 — Iteration & Growth
 
 **Objetivo:** mejorar utilidad, alcance y sostenibilidad con evidencia real.
 

@@ -52,7 +52,9 @@ Los dominios pueden compartir la unión discriminada que representa éxito o err
 ```text
 src/
   app/
+    error.tsx
     layout.tsx
+    not-found.tsx
     page.tsx
     es/
       cpa-calculator/
@@ -65,6 +67,8 @@ src/
       roas-calculator/
         page.tsx
     robots.ts
+  config/
+    site-url.ts          # origen público opcional, server-side y validado
   components/
     ui/                  # primitivas visuales seleccionadas
     layout/              # cabecera, pie, navegación, contenedores

@@ -1,51 +1,108 @@
 # MarketingCalc
 
-MarketingCalc es una plataforma gratuita de herramientas rápidas y transparentes para tomar decisiones de marketing digital. **Phase 6** amplía el catálogo público a ROAS, CPA, CPC, CPM, CTR y tasa de conversión.
+MarketingCalc es una suite gratuita de calculadoras y simulación para analizar métricas y rentabilidad de campañas digitales. Las herramientas priorizan el cálculo, muestran sus fórmulas y ayudan a interpretar el resultado sin registro.
+
+## Qué es
+
+El proyecto conecta métricas que suelen analizarse por separado. Las calculadoras resuelven comprobaciones rápidas y el simulador combina adquisición, conversión, ingresos, margen y costes para estimar la economía de una campaña.
+
+## Herramientas
+
+- ROAS: retorno sobre la inversión publicitaria.
+- CPA: coste por conversión.
+- CPC: coste por clic.
+- CPM: coste por mil impresiones.
+- CTR: tasa de clics.
+- Conversion Rate: conversiones sobre clics.
+- Campaign Profitability Simulator: beneficio, ROI, ROAS, CPA y punto de equilibrio de un escenario.
+
+## Simulador
+
+El simulador usa un modelo causal cost-driven. Inversión, CPC, tasa de conversión, ticket medio, margen bruto y costes adicionales son inputs; clics, conversiones esperadas, ingresos, beneficio, ROAS, CPA, ROI y break-even ROAS se derivan sin fuentes de verdad redundantes. Las métricas cuyo denominador conceptual es cero se presentan como no aplicables, nunca como valores ficticios.
+
+## Arquitectura
+
+- Next.js 16 con App Router, TypeScript strict y Server Components por defecto.
+- Islas cliente pequeñas para formularios y resultados; no existe API para cálculos deterministas.
+- Dominio matemático puro, separado de React, parsing, formato y contenido.
+- Parsing localizado `es-ES`, porcentajes fraccionales y redondeo solo en presentación.
+- Componentes accesibles propios y Tailwind CSS 4 sin una librería visual adicional.
+- `SITE_URL` opcional y solo de servidor, validada antes de habilitar metadata absoluta.
+- Sin base de datos, autenticación, analytics, publicidad ni trackers.
+
+## Calidad
+
+- Unit tests con Vitest para fórmulas, validación, parsing, formato y configuración.
+- Recorridos E2E con Playwright en Chromium.
+- CI en GitHub Actions con `npm ci`, typecheck, lint, unit tests, build y E2E.
+- HTML semántico, navegación por teclado, foco y errores asociados a campos.
+- Layout responsive y contenido crítico prerenderizado.
+- No se afirma conformidad WCAG completa ni puntuaciones Lighthouse sin auditoría formal.
 
 ## Requisitos
 
-- Node.js 24
-- npm 11
+- Node.js 24, según `.nvmrc` y CI.
+- npm 11.
 
-## Desarrollo local
+## Desarrollo
 
 ```bash
 npm ci
 npm run dev
 ```
 
-La raíz redirige a la portada en [http://localhost:3000/es](http://localhost:3000/es), que organiza las seis calculadoras públicas por categoría.
+La aplicación local queda disponible en `http://localhost:3000/es`.
 
-## Comandos de calidad
+Comandos de calidad:
 
 ```bash
 npm run lint
 npm run typecheck
 npm test
-npm run test:e2e
 npm run build
+npm run test:e2e
 ```
 
-Los tests E2E requieren instalar Chromium una vez:
+Playwright necesita Chromium instalado una vez:
 
 ```bash
 npx playwright install chromium
 ```
 
-## Arquitectura
+`SITE_URL` es opcional durante desarrollo. Cuando exista un dominio, se configurará como un origen HTTPS sin ruta ni barra final:
 
-- App Router y Server Components por defecto.
-- Prefijo de idioma desde la primera ruta pública: `/es`.
-- Cada fórmula vive en su propio dominio puro fuera de React y Next.js.
-- CPA entiende una conversión como una acción objetivo discreta y acepta únicamente cantidades enteras mayores que cero.
-- El parseo de entrada y el formato de salida para `es-ES` son capas independientes del dominio.
-- Las calculadoras comparten infraestructura mínima, no fórmulas, validaciones ni formularios generados.
-- Sistema visual propio y pequeño con primitivas `Button`, `Field` y `Metric`.
-- Tema claro; shadcn/ui no se inicializa mientras HTML nativo sea suficiente.
-- Sin base de datos, API, autenticación, analytics ni publicidad en esta fase. Los importes se procesan localmente.
+```bash
+SITE_URL=https://dominio-real.com
+```
 
-Las decisiones de producto y arquitectura están en [`docs/`](docs/), y las decisiones técnicas cerradas en [`docs/adr/`](docs/adr/).
+No se debe usar un prefijo `NEXT_PUBLIC_`: la URL solo participa en renderizado y metadata de servidor.
 
-## Estado SEO
+## Estructura
 
-Las seis calculadoras y el simulador incluyen metadata específica y marcado `WebApplication`. `robots.txt` permite rastrear las rutas públicas. No se configuran `metadataBase`, canonical ni sitemap hasta disponer de un dominio definitivo.
+```text
+src/app/          rutas, metadata, errores y robots
+src/components/   calculadoras, layout y primitivas de interfaz
+src/config/       configuración tipada de producción
+src/domain/       fórmulas, contratos y validación puros
+src/lib/          parsing y formato localizado
+tests/unit/       pruebas de dominio e infraestructura
+tests/e2e/        recorridos públicos en navegador
+docs/             producto, arquitectura, SEO, modelo y lanzamiento
+```
+
+## Decisiones técnicas
+
+- [Producto](docs/PRODUCT.md)
+- [Arquitectura](docs/ARCHITECTURE.md)
+- [Modelo causal del simulador](docs/CAMPAIGN_SIMULATOR_MODEL.md)
+- [ADRs](docs/adr/)
+- [Preparación de producción](docs/PRODUCTION_READINESS.md)
+- [Auditoría SEO](docs/SEO_AUDIT.md)
+
+## Privacidad
+
+Los cálculos se ejecutan localmente en el navegador. Los inputs, escenarios y resultados no se envían ni almacenan. El proyecto no instala analytics, cookies de marketing, consentimiento ni publicidad mientras no exista una necesidad y una revisión legal concretas.
+
+## Estado
+
+Pre-launch. El código está preparado para seleccionar dominio, activar metadata absoluta y ejecutar un lanzamiento controlado, pero todavía no existe despliegue, dominio, Search Console ni medición.

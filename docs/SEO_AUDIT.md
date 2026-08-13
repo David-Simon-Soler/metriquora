@@ -6,7 +6,7 @@ Fecha de revisión: 2026-08-13.
 
 Las ocho URLs públicas en español tienen una intención propia, un único `h1`, contenido útil renderizado en servidor y enlaces HTML rastreables. Las siete herramientas sitúan la interfaz antes del contenido de apoyo e incluyen definición, fórmula o modelo, ejemplo, interpretación o limitaciones, preguntas frecuentes visibles y relaciones contextuales. No existen rutas placeholder, variaciones masivas, `noindex`, canonicals ficticios, `FAQPage`, ratings ni marcado `Product`.
 
-El sitio todavía no tiene un dominio de producción. Por ello se difieren `metadataBase`, canonical absolutos, sitemap, URLs Open Graph y `BreadcrumbList`. Esta ausencia es deliberada y debe resolverse como un único bloque al conocer protocolo y host canónicos.
+El sitio todavía no tiene un dominio de producción. `metadataBase` dispone de soporte condicional mediante `SITE_URL`, pero permanece inactiva; se difieren canonical absolutos, sitemap, URLs Open Graph y `BreadcrumbList`. Esta ausencia es deliberada y debe resolverse como un único bloque al conocer protocolo y host canónicos.
 
 ## Auditoría por URL
 
@@ -48,7 +48,7 @@ Cuando exista un host real se deben definir, en este orden:
 
 1. protocolo HTTPS y host canónico (`www` o apex);
 2. política de barra final y redirects permanentes desde variantes;
-3. `metadataBase` con el origen definitivo;
+3. configurar `SITE_URL`, activando `metadataBase` con el origen definitivo;
 4. canonical absoluto para `/es` y las siete rutas de herramientas;
 5. `openGraph.url` y un activo de imagen real, si se produce;
 6. `sitemap.ts` con esas ocho URLs canónicas y su URL absoluta en `robots.txt`;
@@ -63,4 +63,3 @@ No se añade `hreflang` mientras solo exista español. La raíz `/` sigue rediri
 - La interactividad añade JavaScript cliente, pero el título, contenido, enlaces, fórmula y estado inicial se prerenderizan. Deben vigilarse LCP e INP con datos reales tras desplegar.
 - La fuente es local y no hay imágenes ni scripts de terceros en la ruta crítica. El resultado dinámico debe conservar espacio estable para evitar CLS.
 - Antes de crear una nueva URL se revisarán intención, fórmula, diferenciación y enlaces; después se medirá consulta, landing, interacción y solapamiento en Search Console.
-

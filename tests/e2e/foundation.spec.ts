@@ -1,6 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-test("redirects the root route to the Spanish landing page", async ({ page }) => {
+test("redirects the root route permanently to the Spanish landing page", async ({
+  page,
+  request,
+}) => {
+  const response = await request.get("/", { maxRedirects: 0 });
+
+  expect(response.status()).toBe(308);
+  expect(response.headers().location).toBe("/es");
+
   await page.goto("/");
 
   await expect(page).toHaveURL(/\/es$/);
