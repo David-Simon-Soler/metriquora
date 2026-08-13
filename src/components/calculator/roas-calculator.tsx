@@ -8,11 +8,8 @@ import { Field } from "@/components/ui/field";
 import { Metric } from "@/components/ui/metric";
 import { calculateRoas } from "@/domain/roas/calculate";
 import type { RoasError } from "@/domain/roas/types";
-import {
-  formatEuroAmount,
-  formatRoasMultiple,
-  formatRoasPercentage,
-} from "@/lib/format/roas-format";
+import { formatEuroAmount, formatPercentage } from "@/lib/format/es-format";
+import { formatRoasMultiple } from "@/lib/format/roas-format";
 import { parseEsNumber } from "@/lib/parsing/parse-es-number";
 
 type FormField = "adSpend" | "revenue";
@@ -28,7 +25,7 @@ function parseErrorMessage(field: FormField, isEmpty: boolean): string {
   return "Introduce un importe válido.";
 }
 
-function domainErrorMessage(error: RoasError): string {
+function calculationErrorMessage(error: RoasError): string {
   switch (error.code) {
     case "AD_SPEND_ZERO":
       return "Introduce una inversión publicitaria mayor que 0.";
@@ -113,9 +110,9 @@ export function RoasCalculator() {
 
       for (const error of calculation.errors) {
         if (error.field === "form") {
-          nextFormError = domainErrorMessage(error);
+          nextFormError = calculationErrorMessage(error);
         } else {
-          domainErrors[error.field] = domainErrorMessage(error);
+          domainErrors[error.field] = calculationErrorMessage(error);
         }
       }
 
@@ -213,7 +210,7 @@ export function RoasCalculator() {
             />
             <p className="metric-secondary">
               <span>Equivalencia porcentual</span>
-              <strong>{formatRoasPercentage(ratio)}</strong>
+              <strong>{formatPercentage(ratio)}</strong>
             </p>
           </div>
         )}

@@ -72,7 +72,7 @@ describe("calculateRoas", () => {
     },
   ])("$name", ({ code, field, input }) => {
     expect(calculateRoas(input)).toEqual({
-      errors: [{ code, field }],
+      errors: [{ code, field, kind: "validation" }],
       ok: false,
     });
   });
@@ -81,7 +81,9 @@ describe("calculateRoas", () => {
     expect(
       calculateRoas({ adSpend: Number.MIN_VALUE, revenue: Number.MAX_VALUE }),
     ).toEqual({
-      errors: [{ code: "RESULT_NOT_FINITE", field: "form" }],
+      errors: [
+        { code: "RESULT_NOT_FINITE", field: "form", kind: "domain" },
+      ],
       ok: false,
     });
   });

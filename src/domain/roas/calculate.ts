@@ -15,7 +15,7 @@ export function calculateRoas(input: RoasInput): RoasCalculationResult {
 
   if (!Number.isFinite(ratio)) {
     return {
-      errors: [{ code: "RESULT_NOT_FINITE", field: "form" }],
+      errors: [{ code: "RESULT_NOT_FINITE", field: "form", kind: "domain" }],
       ok: false,
     };
   }

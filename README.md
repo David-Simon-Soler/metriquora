@@ -1,6 +1,6 @@
 # MarketingCalc
 
-MarketingCalc es una plataforma gratuita de herramientas rápidas y transparentes para tomar decisiones de marketing digital. **Phase 3** incorpora la primera herramienta funcional: la calculadora ROAS.
+MarketingCalc es una plataforma gratuita de herramientas rápidas y transparentes para tomar decisiones de marketing digital. **Phase 4** consolida las bases compartidas después de la primera herramienta funcional: la calculadora ROAS.
 
 ## Requisitos
 
@@ -37,7 +37,9 @@ npx playwright install chromium
 - App Router y Server Components por defecto.
 - Prefijo de idioma desde la primera ruta pública: `/es`.
 - El cálculo ROAS (`ingresos atribuibles / inversión publicitaria`) vive en un dominio puro fuera de React y Next.js.
+- CPA existe solo como prototipo de dominio y tests para contrastar la arquitectura; no tiene ruta ni interfaz pública.
 - El parseo de entrada y el formato de salida para `es-ES` son capas independientes del dominio.
+- Las calculadoras comparten infraestructura mínima, no fórmulas, validaciones ni formularios generados.
 - Sistema visual propio y pequeño con primitivas `Button`, `Field` y `Metric`.
 - Tema claro; shadcn/ui no se inicializa mientras HTML nativo sea suficiente.
 - Sin base de datos, API, autenticación, analytics ni publicidad en esta fase. Los importes se procesan localmente.

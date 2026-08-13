@@ -99,24 +99,24 @@
 - objetivos de rendimiento de laboratorio acordados se cumplen;
 - revisión humana confirma claridad y corrección.
 
-## Phase 4 — Shared Calculation Engine
+## Phase 4 — Shared Calculation Foundations
 
-**Objetivo:** extraer únicamente los patrones compartidos demostrados por la primera herramienta y preparar la segunda.
+**Objetivo:** extraer únicamente infraestructura compartida demostrada por la primera herramienta y contrastarla con un segundo dominio sin publicar otra calculadora.
 
 **Entregables:**
 
-- contratos comunes mínimos para inputs, resultados, errores y unidades;
+- contrato común mínimo para resultados tipados, sin unificar inputs ni errores propios;
 - normalización, formateo y política numérica consolidados;
-- patrón reusable de pruebas y fixtures;
-- componentes compartidos extraídos sin acoplar el dominio a la UI;
-- documentación para añadir una calculadora.
+- dominio CPA interno como prueba de contraste;
+- componentes existentes auditados sin generar formularios dinámicos;
+- límites de abstracción documentados.
 
 **Dependencias:** First Calculator terminada y revisión de sus fricciones; idealmente prototipo de una segunda fórmula para probar la abstracción.
 
 **Criterios de finalización:**
 
 - primera calculadora mantiene comportamiento y tests;
-- una segunda calculadora puede usar los contratos sin excepciones artificiales;
+- un segundo dominio usa la infraestructura compartida sin excepciones artificiales;
 - no existe un motor dinámico más complejo que las fórmulas;
 - dominio continúa sin imports de React/Next.
 

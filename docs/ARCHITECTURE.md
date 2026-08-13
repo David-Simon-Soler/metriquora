@@ -2,7 +2,7 @@
 
 ## Estado de este documento
 
-La arquitectura base está implementada. La calculadora ROAS valida por primera vez la separación entre página de servidor, isla interactiva, parseo, dominio y formato.
+La arquitectura base está implementada. ROAS valida la separación entre página de servidor, isla interactiva, parseo, dominio y formato. El prototipo interno de CPA confirma el límite de Phase 4: MarketingCalc comparte infraestructura, no fórmulas.
 
 ## Objetivos arquitectónicos
 
@@ -45,6 +45,8 @@ Formateo localizado para presentación
 
 El dominio no importa React, Next.js, APIs del navegador, componentes ni funciones de analytics.
 
+Los dominios pueden compartir la unión discriminada que representa éxito o errores, pero no comparten automáticamente inputs, códigos, validadores ni fórmula. Parsing tiene su propio resultado tipado; dentro de cada fórmula, `kind` distingue errores de `validation` y `domain` sin excepciones ni clases. Las diferencias semánticas prevalecen sobre una forma sintáctica parecida; por ejemplo, inversión cero es inválida en ROAS y válida en CPA cuando hay conversiones.
+
 ## Estructura implementada y orientativa
 
 ```text
@@ -62,6 +64,12 @@ src/
     layout/              # cabecera, pie, navegación, contenedores
     calculator/          # shell, campos, resultado, fórmula, ejemplos
   domain/
+    shared/
+      calculation-result.ts # envoltorio tipado mínimo de éxito/error
+    cpa/                # contraste de dominio; sin ruta ni UI pública
+      calculate.ts
+      validation.ts
+      types.ts
     roas/
       calculate.ts       # función pura
       validation.ts      # precondiciones de dominio
@@ -83,7 +91,7 @@ docs/
 public/
 ```
 
-Se evitan capas vacías y abstracciones anticipadas. La página ROAS es un Server Component y solo `RoasCalculator` cruza el límite de cliente.
+Se evitan capas vacías y abstracciones anticipadas. La página ROAS es un Server Component y solo `RoasCalculator` cruza el límite de cliente. CPA no se importa desde `src/app` ni desde componentes y, por tanto, no forma parte del producto público o del bundle cliente.
 
 ## Separación entre UI y dominio
 
