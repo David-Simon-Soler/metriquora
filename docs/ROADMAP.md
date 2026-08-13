@@ -306,6 +306,12 @@ El sitemap válido, los canonicals absolutos y la configuración efectiva de Sea
 
 Formaliza tokens semánticos, shell, Button, Field, Metric, geometría CSS, motion reducido y comportamiento responsive sin cambiar marca visible, contenido SEO, metadata, rutas, fórmulas o assets. DM Sans queda bloqueada hasta disponer de una fuente oficial verificable o un build reproducible que permita autoalojarla; la pila del sistema permanece como fallback único y sin coste de transferencia.
 
+### Phase 10.6B — Metriquora Homepage
+
+**Estado:** implementada localmente.
+
+Rediseña únicamente `/es` con hero, representación conceptual de métricas, simulador destacado, catálogo de calculadoras y relación entre métricas. El shell adopta el wordmark textual `METRIQUORA` y navegación real, sin isotipo provisional. La homepage continúa como Server Component, sin JS, fuentes, raster o dependencias nuevas; metadata, JSON-LD, dominio y páginas de herramientas permanecen pendientes de la migración coordinada.
+
 ## Phase 11 — Domain, Deployment & SEO Activation
 
 **Objetivo:** desplegar de forma controlada con dominio definitivo y activar las señales SEO absolutas preparadas.

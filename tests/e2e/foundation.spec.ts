@@ -15,7 +15,7 @@ test("redirects the root route permanently to the Spanish landing page", async (
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "MarketingCalc",
+      name: "Entiende los números detrás de tus campañas.",
     }),
   ).toBeVisible();
 });
@@ -34,8 +34,11 @@ test("renders the semantic shell and links to all calculators", async ({ page })
   await expect(page.getByRole("main")).toBeVisible();
   await expect(page.getByRole("contentinfo")).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Simular una campaña" }),
+    page.getByRole("link", { name: "Simular rentabilidad" }),
   ).toHaveAttribute("href", "/es/campaign-profitability-simulator");
+  await expect(
+    page.getByRole("link", { name: "Ver calculadoras" }),
+  ).toHaveAttribute("href", "#calculators");
   await expect(
     page.getByRole("link", { name: "Calcular ROAS" }),
   ).toHaveAttribute("href", "/es/roas-calculator");
@@ -56,7 +59,7 @@ test("renders the semantic shell and links to all calculators", async ({ page })
 test("navigates between important tools with normal links", async ({ page }) => {
   await page.goto("/es");
 
-  await page.getByRole("link", { name: "Simular una campaña" }).click();
+  await page.getByRole("link", { name: "Simular rentabilidad" }).click();
   await expect(page).toHaveURL(/\/es\/campaign-profitability-simulator$/);
   await expect(
     page.getByRole("heading", {

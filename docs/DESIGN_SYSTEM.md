@@ -48,6 +48,14 @@ La condición para retomar DM Sans es disponer del WOFF2 variable latino desde u
 - Las clases `data-geometry`, `data-grid`, `data-line`, `data-node`, `data-shape` y `data-connection` forman un vocabulario CSS decorativo y reutilizable. No contienen significado, logo, ilustración ni JavaScript; sus consumidores deberán ocultar decoración a tecnologías de asistencia.
 - Las transiciones duran 180 ms y se limitan a hover/focus. `prefers-reduced-motion: reduce` neutraliza transiciones y scroll suave no esenciales.
 
+## Homepage implementada — Phase 10.6B
+
+`/es` utiliza cuatro bloques: hero oscuro, simulador destacado, catálogo de seis calculadoras y relación entre métricas. La composición es HTML/CSS server-rendered, sin imágenes, SVG, fuentes o JavaScript cliente nuevos. El hero representa un escenario conceptual mediante ROAS, ROI y CPA dentro de un bloque `aria-hidden`; la propuesta y la relación entre datos existen también como texto accesible.
+
+El shell muestra el wordmark textual `METRIQUORA` y navegación real hacia calculadoras y simulador. No existe isotipo provisional: el wrapper del wordmark permite incorporar posteriormente el asset aprobado. En 320 px la navegación puede ocupar una segunda línea; desde 375 px permanece compacta en una línea.
+
+La metadata global y el `siteName` de `/es` continúan temporalmente como MarketingCalc. Se preservan de forma intencional para evitar una migración SEO parcial antes del cambio coordinado de metadata, JSON-LD y herramientas previsto para Phase 10.6D.
+
 ## Principios visuales
 
 1. **La herramienta es el foco.** El formulario y el resultado aparecen pronto y dominan la jerarquía.

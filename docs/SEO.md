@@ -220,7 +220,7 @@ Antes de publicar o actualizar una URL:
 
 ## Homepage y página About
 
-`/es` es una homepage compacta: identifica MarketingCalc, explica la propuesta de calcular, analizar y entender campañas, destaca el simulador, agrupa las seis calculadoras y define brevemente el producto. No intenta sustituir cada landing ni añade narrativa comercial de SaaS.
+`/es` es una homepage compacta: identifica visualmente Metriquora, explica la propuesta de calcular, conectar y entender campañas, destaca el simulador, agrupa las seis calculadoras y explica la relación entre métricas. No intenta sustituir cada landing ni añade narrativa comercial de SaaS. La metadata y el Open Graph conservan temporalmente MarketingCalc hasta la migración coordinada de Phase 10.6D; no se cambia el host, canonical, sitemap ni `SITE_URL` en el rediseño visual.
 
 No se crea una página About en Phase 9. Será recomendable antes de un lanzamiento público si puede identificar de forma verificable al responsable, la metodología, la política editorial y los canales de contacto. No debe publicarse con autoría, credenciales o identidad de relleno.
 
