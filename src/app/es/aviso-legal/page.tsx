@@ -29,25 +29,11 @@ export default function LegalNoticePage() {
             <dd>David José Simón Soler</dd>
           </div>
           <div>
-            <dt>NIF</dt>
-            <dd>29525867P</dd>
-          </div>
-          <div>
-            <dt>Domicilio</dt>
-            <dd>Calle la Huerta, 12, 03300 Orihuela, Alicante, España</dd>
-          </div>
-          <div>
             <dt>Correo electrónico</dt>
             <dd>
               <a href="mailto:davidsimonsoler2002@gmail.com">
                 davidsimonsoler2002@gmail.com
               </a>
-            </dd>
-          </div>
-          <div>
-            <dt>Teléfono</dt>
-            <dd>
-              <a href="tel:+34654249039">654 249 039</a>
             </dd>
           </div>
         </dl>

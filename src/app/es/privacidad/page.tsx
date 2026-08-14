@@ -29,7 +29,7 @@ export default function PrivacyPage() {
           <a href="mailto:davidsimonsoler2002@gmail.com">
             davidsimonsoler2002@gmail.com
           </a>
-          . Domicilio: Calle la Huerta, 12, 03300 Orihuela, Alicante, España.
+          .
         </p>
       </section>
 
