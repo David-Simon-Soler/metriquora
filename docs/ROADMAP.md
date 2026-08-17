@@ -370,6 +370,26 @@ Completa la identidad y los canales del titular con datos confirmados, elimina p
 
 **Siguiente fase recomendada:** Phase 11.4 — Search Console, Indexation & SEO Production Audit. Requiere autorización separada y no incluye Analytics ni AdSense.
 
+### Phase 11.4 — Search Console & SEO Production Audit
+
+**Estado:** completada.
+
+Audita en producción las ocho URLs SEO, sitemap, robots, canonicals, metadata, headings, contenido, enlaces, schema, responsive, consola, recursos y variantes de URL. No detecta P0/P1 ni requiere cambios de aplicación. Documenta el procedimiento exacto para crear la propiedad de dominio `metriquora.com`, añadir únicamente el TXT generado por Google en Hostalia, enviar el sitemap e inspeccionar las ocho URLs. Search Console, DNS, Analytics, AdSense y CMP no se han modificado.
+
+### Phase 11.5 — Search Console Verification & Indexation Baseline
+
+**Estado:** configuración operativa completada; estados individuales de indexación pendientes de evidencia.
+
+La propiedad de dominio `metriquora.com` está verificada mediante DNS TXT, el sitemap fue enviado, las ocho URLs se inspeccionaron y se solicitó indexación cuando correspondía. El TXT permanece en DNS y no se registra su token. Estas acciones no se interpretan como confirmación de indexación.
+
+### Phase 11.6 — Search Console Baseline & Organic Growth Framework
+
+**Estado:** completada documentalmente.
+
+Cierra el baseline técnico y operativo sin inventar métricas. Define estados de indexación, métricas por query/página/periodo, oportunidades A–E, puertas para nuevas calculadoras, hipótesis de clusters, rechazo del programmatic SEO prematuro, cadencia 7/14/28, checklist del día 28 y reglas de cambio para snippets y contenido. Analytics y AdSense permanecen desactivados.
+
+**Siguiente acción recomendada:** Phase 11.7 — 28-Day Search Console Evidence Review, solo cuando exista historia suficiente. Debe registrar datos reales, clasificar oportunidades y proponer hipótesis; no implementar cambios en la misma fase de lectura.
+
 ## Phase 12 — Analytics
 
 **Objetivo:** medir uso y adquisición con minimización de datos para guiar producto y crecimiento.

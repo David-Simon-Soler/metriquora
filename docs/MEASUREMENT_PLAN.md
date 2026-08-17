@@ -4,7 +4,7 @@
 
 La medición debe responder preguntas de producto y adquisición con el mínimo dato posible. No se instrumenta nada en esta fase. Antes de activar un proveedor se decidirán finalidad, base jurídica, consentimiento, retención, regiones de proceso y documentación de privacidad.
 
-El dominio ya está operativo en Vercel, pero la verificación de Phase 11.2 confirma que la aplicación sigue sin Analytics, AdSense, CMP, píxeles, almacenamiento de preferencias ni solicitudes a proveedores de medición. Search Console tampoco se activa en esta fase. El deployment no cambia por sí solo las puertas de decisión siguientes.
+El dominio está operativo en Vercel y la aplicación sigue sin Analytics, AdSense, CMP, píxeles, almacenamiento de preferencias ni solicitudes a proveedores de medición. Search Console sí está verificado mediante DNS TXT y se usa exclusivamente como fuente de descubrimiento, indexación y rendimiento orgánico; no introduce scripts en la aplicación. El deployment no cambia por sí solo las puertas de decisión siguientes.
 
 ## Preguntas y fuentes
 
